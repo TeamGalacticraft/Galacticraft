@@ -1022,7 +1022,7 @@ public interface Constant {
 
         int SIDE_BUTTON_U = 134;
         int SIDE_BUTTON_V = 223;
-        int SIDE_BUTTON_WIDTH = 92;
+        int SIDE_BUTTON_WIDTH = 93;
         int SIDE_BUTTON_HEIGHT = 12;
 
         int SIDE_BUTTON_GRADIENT_U = 0;
