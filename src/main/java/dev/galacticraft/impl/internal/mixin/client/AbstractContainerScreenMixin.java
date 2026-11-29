@@ -22,11 +22,13 @@
 
 package dev.galacticraft.impl.internal.mixin.client;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.galacticraft.impl.internal.client.tabs.InventoryTabRegistryImpl;
 import dev.galacticraft.mod.Constant;
-import net.minecraft.client.Minecraft;
+import dev.galacticraft.mod.util.DrawableUtil;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -40,13 +42,15 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(AbstractContainerScreen.class)
 abstract class AbstractContainerScreenMixin<T extends AbstractContainerMenu> extends Screen {
     private AbstractContainerScreenMixin() {
         super(null);
     }
+
+    @Unique
+    private static final ResourceLocation TEXTURE = Constant.id("textures/gui/player_inventory_switch_tabs.png");
 
     @Shadow
     protected int leftPos;
@@ -58,64 +62,58 @@ abstract class AbstractContainerScreenMixin<T extends AbstractContainerMenu> ext
     @Final
     protected T menu;
 
-    @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
-    private void galacticraft$onTabClicked(double mouseX, double mouseY, int button, CallbackInfoReturnable<Boolean> ci) {
-        boolean tabsVisible = false;
-        for (InventoryTabRegistryImpl.TabData data : InventoryTabRegistryImpl.INSTANCE.TABS) {
-            if (this.menu.getClass().equals(data.clazz())) {
-                tabsVisible = true;
-                break;
-            }
-        }
-        if (!tabsVisible)
-            return;
-        int i = 0;
-        for (InventoryTabRegistryImpl.TabData data : InventoryTabRegistryImpl.INSTANCE.TABS) {
-            if (this.menu.getClass().equals(data.clazz())) {
-                i++;
-                continue;
-            }
-            if (data.visiblePredicate().test(Minecraft.getInstance().player)) {
-                if (galacticraft$isCoordinateBetween((int) Math.floor(mouseX), this.leftPos + (30 * i), this.leftPos + (29 * (i + 1)))
-                        && galacticraft$isCoordinateBetween((int) Math.floor(mouseY), this.topPos - 26, this.topPos)) {
-                    data.onClick().run();
-                    ci.setReturnValue(true);
+    @Shadow
+    private boolean skipNextRelease;
+
+    @WrapMethod(method = "mouseClicked")
+    private boolean galacticraft$onTabClicked(double mouseX, double mouseY, int button, Operation<Boolean> original) {
+        if (this.galacticraft$tabsVisible()) {
+            int i = 0;
+            for (InventoryTabRegistryImpl.TabData data : InventoryTabRegistryImpl.INSTANCE.TABS) {
+                if (data.visiblePredicate().test(this.minecraft.player)) {
+                    boolean selected = this.menu.getClass().equals(data.clazz());
+                    int height = selected ? 28 : 26;
+
+                    if (DrawableUtil.mouseIn(mouseX, mouseY, this.leftPos + 29 * i, this.topPos - height, 28, height)) {
+                        if (!selected) {
+                            data.onClick().run();
+                        }
+                        this.skipNextRelease = true;
+                        return true;
+                    }
+                    i++;
                 }
-                i++;
             }
         }
+
+        return original.call(mouseX, mouseY, button);
     }
 
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V", shift = At.Shift.AFTER))
     private void galacticraft$drawBackground(GuiGraphics graphics, int mouseX, int mouseY, float v, CallbackInfo callbackInfo) {
-        boolean tabsVisible = false;
-        for (InventoryTabRegistryImpl.TabData data : InventoryTabRegistryImpl.INSTANCE.TABS) {
-            if (this.menu.getClass().equals(data.clazz())) {
-                tabsVisible = true;
-                break;
-            }
-        }
-        if (!tabsVisible)
+        if (!this.galacticraft$tabsVisible()) {
             return;
+        }
+
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        ResourceLocation texture = Constant.id("textures/gui/player_inventory_switch_tabs.png");
+
         int i = 0;
         for (InventoryTabRegistryImpl.TabData data : InventoryTabRegistryImpl.INSTANCE.TABS) {
             if (this.menu.getClass().equals(data.clazz())) {
                 if (i == 0) {
-                    graphics.blit(texture, this.leftPos, this.topPos - 28, 0.0F, 0.0F, 29, 32, 64, 64);
+                    graphics.blit(TEXTURE, this.leftPos, this.topPos - 28, 0.0F, 0.0F, 29, 32, 64, 64);
                 } else {
-                    graphics.blit(texture, this.leftPos + (29 * i), this.topPos - 28, 29.0F, 32.0F, 29, 32, 64, 64);
+                    graphics.blit(TEXTURE, this.leftPos + (29 * i), this.topPos - 28, 29.0F, 32.0F, 29, 32, 64, 64);
                 }
                 i++;
                 continue;
             }
-            if (data.visiblePredicate().test(Minecraft.getInstance().player)) {
+            if (data.visiblePredicate().test(this.minecraft.player)) {
                 if (i == 0) {
-                    graphics.blit(texture, this.leftPos, this.topPos - 28, 0.0F, 32.0F, 29, 32, 64, 64);
+                    graphics.blit(TEXTURE, this.leftPos, this.topPos - 28, 0.0F, 32.0F, 29, 32, 64, 64);
                 } else {
-                    graphics.blit(texture, this.leftPos + (29 * i), this.topPos - 28, 29.0F, 0.0F, 29, 32, 64, 64);
+                    graphics.blit(TEXTURE, this.leftPos + (29 * i), this.topPos - 28, 29.0F, 0.0F, 29, 32, 64, 64);
                 }
                 i++;
             }
@@ -124,19 +122,14 @@ abstract class AbstractContainerScreenMixin<T extends AbstractContainerMenu> ext
 
     @Inject(method = "render", at = @At("TAIL"))
     private void galacticraft$render(GuiGraphics graphics, int mouseX, int mouseY, float v, CallbackInfo callbackInfo) {
-        boolean tabsVisible = false;
-        for (InventoryTabRegistryImpl.TabData data : InventoryTabRegistryImpl.INSTANCE.TABS) {
-            if (this.menu.getClass().equals(data.clazz())) {
-                tabsVisible = true;
-                break;
-            }
-        }
-        if (!tabsVisible)
+        if (!this.galacticraft$tabsVisible()) {
             return;
+        }
+
         Lighting.setupFor3DItems();
         int i = 0;
         for (InventoryTabRegistryImpl.TabData data : InventoryTabRegistryImpl.INSTANCE.TABS) {
-            if (data.visiblePredicate().test(Minecraft.getInstance().player)) {
+            if (data.visiblePredicate().test(this.minecraft.player)) {
                 graphics.renderItem(data.icon(), (this.leftPos + 6) + (29 * i), this.topPos - 20);
                 i++;
             }
@@ -145,9 +138,13 @@ abstract class AbstractContainerScreenMixin<T extends AbstractContainerMenu> ext
     }
 
     @Unique
-    private static boolean galacticraft$isCoordinateBetween(int coordinate, int min, int max) {
-        int newMin = Math.min(min, max);
-        int newMax = Math.max(min, max);
-        return coordinate >= newMin && coordinate <= newMax;
+    private boolean galacticraft$tabsVisible() {
+        for (InventoryTabRegistryImpl.TabData data : InventoryTabRegistryImpl.INSTANCE.TABS) {
+            if (this.menu.getClass().equals(data.clazz())) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
