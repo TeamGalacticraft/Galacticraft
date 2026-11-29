@@ -56,15 +56,7 @@ abstract class AbstractContainerScreenMixin extends Screen {
         }
     }
 
-    @Inject(
-            method = "render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderLabels(Lnet/minecraft/client/gui/GuiGraphics;II)V",
-                    shift = At.Shift.BEFORE,
-                    ordinal = 0
-            )
-    )
+    @Inject(method = "render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderLabels(Lnet/minecraft/client/gui/GuiGraphics;II)V"))
     private void galacticraft$beforeCarried(GuiGraphics graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         if ((Object) this instanceof AbstractContainerScreenAccessor accessor) {
             accessor.galacticraft$renderSlots(graphics, mouseX, mouseY);
