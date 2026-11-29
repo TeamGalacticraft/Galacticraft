@@ -13,6 +13,7 @@
     "BucketItemMixin",
     "CakeBlockMixin",
     "ChangeOverTimeBlockMixin",
+    "CryoSleepMixin",
     "DimensionTransitionMixin",
     "DimensionTypeMixin",
     "EntityMixin",
