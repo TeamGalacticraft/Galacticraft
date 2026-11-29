@@ -166,11 +166,13 @@ loom {
 
 repositories {
     mavenLocal()
-    maven("http://5.161.199.182/repository/maven-releases/") {
-        isAllowInsecureProtocol = true
-        // https://maven.galacticraft.net/repository/maven-releases
+    maven("https://maven.pkg.github.com/teamgalacticraft/*") {
         content {
             includeGroup("dev.galacticraft")
+        }
+        credentials {
+            username = providers.gradleProperty("gpr.user").getOrNull() ?: System.getenv("GITHUB_ACTOR")
+            password = providers.gradleProperty("gpr.key").getOrNull() ?: System.getenv("GITHUB_TOKEN")
         }
     }
     maven("https://mvn.devos.one/snapshots/") {
@@ -248,7 +250,7 @@ dependencies {
     include(implementation("de.javagl:obj:$objVersion")) {}
 
     "core"("dev.galacticraft:dynamicdimensions-fabric:$dynamicdimensionsVersion")
-    "core"("dev.galacticraft:MachineLib:$machineLibVersion")
+    "core"("dev.galacticraft:machinelib:$machineLibVersion")
     "core"("lol.bai:badpackets:fabric-$badpacketsVersion")
 
     // Optional Dependencies
