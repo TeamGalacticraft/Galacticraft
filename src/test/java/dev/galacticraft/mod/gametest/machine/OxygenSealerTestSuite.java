@@ -80,4 +80,11 @@ public final class OxygenSealerTestSuite extends MachineGameTest<OxygenSealerBlo
         blockEntity.itemStorage().slot(OxygenSealerBlockEntity.OXYGEN_INPUT_SLOT).set(GCItems.INFINITE_OXYGEN_TANK, 1);
         this.notExtinguishedInSealedRoomTest(context);
     }
+
+    @GameTest(batch = "nonBreathable", template = EMPTY_ROOM, skyAccess = true)
+    public void sealableFluidPipeInWallTest(GameTestHelper context) {
+        // Replace part of a wall, the room should still be sealed
+        context.setBlock(new BlockPos(2, 5, 2), GCBlocks.SEALABLE_FLUID_PIPE.defaultBlockState());
+        this.notExtinguishedInSealedRoomTest(context);
+    }
 }
