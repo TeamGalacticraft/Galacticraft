@@ -29,7 +29,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
 
@@ -73,8 +72,12 @@ public class Footprint {
         this.owner = ownerUUID;
     }
 
-    public static Vector3d getFootprintPosition(Level level, float rotation, Vector3d startPosition, Vec3 playerCenter) {
-        Vector3d position = new Vector3d(startPosition);
+    public static Vector3d getFootprintPosition(Vec3 startPosition, float rotation, int sign) {
+        Vector3d position = new Vector3d(
+                startPosition.x + sign * Mth.cos(rotation) * 0.25D,
+                Math.floor(startPosition.y),
+                startPosition.z + sign * Mth.sin(rotation) * 0.25D
+        );
 
         float footprintScale = 0.375F;
         double xMin = Double.POSITIVE_INFINITY;

@@ -214,13 +214,7 @@ abstract class EntityMixin implements EntityAccessor {
             if (this.galacticraft$getDistanceSinceLastStep() > 0.35D) {
                 float rotation = this.getYRot() * Mth.DEG_TO_RAD;
 
-                // Set the footprint position to the block below
-                Vector3d pos = new Vector3d(
-                        this.getX() + this.galacticraft$getLastStep() * Mth.cos(rotation) * 0.25D,
-                        Math.floor(this.getY()),
-                        this.getZ() + this.galacticraft$getLastStep() * Mth.sin(rotation) * 0.25D
-                );
-                pos = Footprint.getFootprintPosition(this.level, rotation - Mth.PI, pos, this.position);
+                Vector3d pos = Footprint.getFootprintPosition(this.position, rotation, this.galacticraft$getLastStep());
 
                 BlockPos blockPos = new BlockPos(Mth.floor(pos.x), Mth.floor(pos.y - 0.05D), Mth.floor(pos.z));
                 BlockState state = this.level.getBlockState(blockPos);
@@ -229,7 +223,10 @@ abstract class EntityMixin implements EntityAccessor {
                 if (state.is(GCBlockTags.FOOTPRINTS)) {
                     long chunkKey = ChunkPos.asLong(SectionPos.blockToSectionCoord(pos.x), SectionPos.blockToSectionCoord(pos.z));
                     short age = (short) (this.level.getGameTime() % 20);
-                    this.level.galacticraft$getFootprintManager().addFootprint(chunkKey, new Footprint(dimensionType.unwrapKey().get().location(), pos, rotation, age, this.getUUID()));
+
+                    dimensionType.unwrapKey().ifPresent(resourceKey ->
+                        this.level.galacticraft$getFootprintManager().addFootprint(chunkKey, new Footprint(resourceKey.location(), pos, rotation, age, this.getUUID()))
+                    );
                 }
 
                 // Change the sign of the lastStep variable
