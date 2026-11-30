@@ -29,6 +29,7 @@ import dev.galacticraft.mod.content.block.entity.machine.FuelLoaderBlockEntity;
 import dev.galacticraft.mod.content.block.special.launchpad.AbstractLaunchPad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -39,14 +40,15 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class FuelLoaderBlock extends MachineBlock {
     public static final BooleanProperty CONNECTED = BooleanProperty.create("connected");
     public static final Property<Integer> AMOUNT = IntegerProperty.create("amount", 0, 9);
-    private static final MapCodec<FuelLoaderBlock> CODEC = simpleCodec(FuelLoaderBlock::new);
+    private static final MapCodec<FuelLoaderBlock> CODEC = baseBlockCodec(FuelLoaderBlock::new);
 
-    public FuelLoaderBlock(Properties settings) {
-        super(settings);
+    public FuelLoaderBlock(Properties settings, @Nullable ResourceLocation interactStat) {
+        super(settings, interactStat);
         registerDefaultState(getStateDefinition().any().setValue(CONNECTED, false).setValue(AMOUNT, 0));
     }
 

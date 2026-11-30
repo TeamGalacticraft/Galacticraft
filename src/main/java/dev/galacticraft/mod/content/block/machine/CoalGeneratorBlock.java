@@ -29,6 +29,7 @@ import dev.galacticraft.mod.content.block.entity.machine.CoalGeneratorBlockEntit
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -40,14 +41,15 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class CoalGeneratorBlock extends MachineBlock {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final BooleanProperty HOT = BooleanProperty.create("hot");
-    private static final MapCodec<CoalGeneratorBlock> CODEC = simpleCodec(CoalGeneratorBlock::new);
+    private static final MapCodec<CoalGeneratorBlock> CODEC = baseBlockCodec(CoalGeneratorBlock::new);
 
-    public CoalGeneratorBlock(Properties settings) {
-        super(settings);
+    public CoalGeneratorBlock(Properties settings, @Nullable ResourceLocation interactStat) {
+        super(settings, interactStat);
         this.registerDefaultState(super.defaultBlockState()
                 .setValue(LIT, false)
                 .setValue(HOT, false));
