@@ -22,7 +22,6 @@
 
 package dev.galacticraft.mod.content.block.special;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
@@ -34,32 +33,23 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/// This class acts as a superclass for the WebTorch and WebString classes, providing common code for handling of
-/// the intersection between the player and the web string and web torches. This is so the player slows down, similar
-/// to the way that a player slows down in a normal web block. It differs to the MC WebBlock in that the collision
-/// box is based on the voxel shape as opposed to a full bounding box for a block. It still inherits the behaviour
-/// from the MC WebBlock though.
-
-public class GCWebBlock extends WebBlock {
-    public static final MapCodec<WebBlock> CODEC = simpleCodec(GCWebBlock::new);
-
-    @Override
-    public MapCodec<WebBlock> codec() {
-        return CODEC;
-    }
-
-    public GCWebBlock(BlockBehaviour.Properties properties) {
+/**
+ * This class acts as a superclass for the WebString and WebTorch classes, providing common code for handling of
+ * the intersection between the player and the web string and web torches. This is so the player slows down, similar
+ * to the way that a player slows down in a normal web block. It differs to the vanilla WebBlock in that the collision
+ * box is based on the voxel shape as opposed to a full bounding box for a block. It still inherits the behaviour
+ * from the vanilla WebBlock though.
+ */
+public abstract class GCWebBlock extends WebBlock {
+    protected GCWebBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
+
+    protected abstract VoxelShape getShape(BlockState state);
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return getShape(state);
-    }
-
-    // Must override this method or an exception will be generated!
-    protected VoxelShape getShape(BlockState state) {
-        return null;
     }
 
     protected AABB getShapeInWorldCoordinates(BlockState state, BlockPos pos) {
