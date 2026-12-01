@@ -532,23 +532,24 @@ public class GCModelProvider extends FabricModelProvider {
         ResourceLocation middleModel = ModelLocationUtils.getModelLocation(GCBlocks.WEB_STRING, "_middle");
         ResourceLocation bottomModel = ModelLocationUtils.getModelLocation(GCBlocks.WEB_STRING, "_bottom");
         ResourceLocation topBottomModel = ModelLocationUtils.getModelLocation(GCBlocks.WEB_STRING, "_top_bottom");
+
+        generator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(webString).with(PropertyDispatch.property(WebStringBlock.WebStringPart.WEB_STRING_PART)
+                .select(WebStringBlock.WebStringPart.TOP, Variant.variant().with(VariantProperties.MODEL, topModel))
+                .select(WebStringBlock.WebStringPart.MIDDLE, Variant.variant().with(VariantProperties.MODEL, middleModel))
+                .select(WebStringBlock.WebStringPart.BOTTOM, Variant.variant().with(VariantProperties.MODEL, bottomModel))
+                .select(WebStringBlock.WebStringPart.TOP_BOTTOM, Variant.variant().with(VariantProperties.MODEL, topBottomModel))
+        ));
         generator.createSimpleFlatItemModel(webString, "_middle");
-        MultiPartGenerator blockState = MultiPartGenerator.multiPart(webString)
-                .with(Condition.condition().term(WebStringBlock.WebStringPart.WEB_STRING_PART, WebStringBlock.WebStringPart.TOP), Variant.variant().with(VariantProperties.MODEL, topModel))
-                .with(Condition.condition().term(WebStringBlock.WebStringPart.WEB_STRING_PART, WebStringBlock.WebStringPart.MIDDLE), Variant.variant().with(VariantProperties.MODEL, middleModel))
-                .with(Condition.condition().term(WebStringBlock.WebStringPart.WEB_STRING_PART, WebStringBlock.WebStringPart.BOTTOM), Variant.variant().with(VariantProperties.MODEL, bottomModel))
-                .with(Condition.condition().term(WebStringBlock.WebStringPart.WEB_STRING_PART, WebStringBlock.WebStringPart.TOP_BOTTOM), Variant.variant().with(VariantProperties.MODEL, topBottomModel));
-        generator.blockStateOutput.accept(blockState);
     }
 
     private static void createWebTorch(BlockModelGenerators generator, Block webTorch) {
         ResourceLocation normalModel = ModelLocationUtils.getModelLocation(GCBlocks.WEB_TORCH);
         ResourceLocation topModel = ModelLocationUtils.getModelLocation(GCBlocks.WEB_TORCH, "_top");
+
+        generator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(webTorch).with(PropertyDispatch.property(WebTorchBlock.TOP)
+                .generate(i -> Variant.variant().with(VariantProperties.MODEL, i ? topModel : normalModel))
+        ));
         generator.createSimpleFlatItemModel(webTorch);
-        MultiPartGenerator blockState = MultiPartGenerator.multiPart(webTorch)
-                .with(Condition.condition().term(WebTorchBlock.TOP, false), Variant.variant().with(VariantProperties.MODEL, normalModel))
-                .with(Condition.condition().term(WebTorchBlock.TOP, true), Variant.variant().with(VariantProperties.MODEL, topModel));
-        generator.blockStateOutput.accept(blockState);
     }
 
     private static void createWalkway(BlockModelGenerators generator, Block walkway, ResourceLocation pipeModel, ResourceLocation centerModel) {
