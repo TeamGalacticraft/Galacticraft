@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,7 +22,9 @@
 
 package dev.galacticraft.mod;
 
+import dev.galacticraft.api.component.GCItemSubPredicates;
 import dev.galacticraft.mod.api.config.Config;
+import dev.galacticraft.mod.attachments.GCAttachments;
 import dev.galacticraft.mod.command.GCCommands;
 import dev.galacticraft.mod.config.ConfigImpl;
 import dev.galacticraft.mod.content.*;
@@ -37,6 +39,8 @@ import dev.galacticraft.mod.events.GCExtinguishable;
 import dev.galacticraft.mod.events.GCSulfuricAcidHandlers;
 import dev.galacticraft.mod.lookup.GCApiLookupProviders;
 import dev.galacticraft.mod.machine.GCMachineStatuses;
+import dev.galacticraft.mod.misc.cape.CapeRegistry;
+import dev.galacticraft.mod.misc.cape.CapesLoader;
 import dev.galacticraft.mod.network.GCPackets;
 import dev.galacticraft.mod.network.GCServerPacketReceivers;
 import dev.galacticraft.mod.particle.GCParticleTypes;
@@ -78,12 +82,14 @@ public class Galacticraft implements ModInitializer {
         GCBlocks.register();
         GCFluids.registerFluidVariantAttributes(); // Must be called after GCBlocks.register() so that grates can work
         GCItems.register();
+        GCItemSubPredicates.init();
         GCTriggers.register();
         GCCreativeModeTabs.register();
         GCApiLookupProviders.register();
         GCRecipes.register();
         GCEntityDataSerializers.register();
         GCEntityTypes.register();
+        GCAttachments.init();
         GCOrePlacedFeatures.register();
         GCPlacedFeatures.register();
         GCStructurePieceTypes.register();
@@ -107,6 +113,8 @@ public class Galacticraft implements ModInitializer {
         GCTeleporterTypes.register();
         GCStats.register();
         GCCelestialHandlers.register();
+        CapeRegistry.bootstrap();
+        CapesLoader.loadAsync();
         GCEventHandlers.init();
         GCCauldronInteraction.init();
         GCExtinguishable.register();

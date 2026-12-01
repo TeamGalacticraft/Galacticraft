@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -55,8 +55,7 @@ public class SealerManager {
 
     private final Level level;
     private final Map<BlockPos, OxygenSealerBlockEntity> sealers = new HashMap<>();
-    private final Set<BlockPos> sealedBlocks = new HashSet<>();
-    private int sealCheckTimer = SEAL_CHECK_TIME;
+    private Set<BlockPos> sealedBlocks = new HashSet<>();
 
     public SealerManager(Level level) {
         this.level = level;
@@ -81,10 +80,6 @@ public class SealerManager {
             Constant.LOGGER.info("World is not fully loaded, skipping sealing calculation");
             return;
         }
-
-        // Reset all sealed blocks from the previous update to not be breathable
-        for (BlockPos pos : sealedBlocks) level.setBreathable(pos, false);
-        sealedBlocks.clear();
 
         Set<SpaceToSeal> spacesToSeal = new HashSet<>();
         for (Map.Entry<BlockPos, OxygenSealerBlockEntity> entry : this.sealers.entrySet()) {
@@ -121,7 +116,11 @@ public class SealerManager {
                 }
                 // If we just combined with a space that was already filled,
                 // we must be in the same space, so we don't need to continue flood fill
-                if (willAlreadySeal) break;
+                if (willAlreadySeal) {
+                    // The remaining blocks are all part of that space or walls, so this space is sealed too
+                    spaceToSeal.floodFillQueue.clear();
+                    break;
+                }
 
                 // If the space has become too large to fill, stop performing flood fill
                 if (spaceToSeal.blocksToSeal.size() > spaceToSeal.sealers.size() * MAX_SEALER_VOLUME) break;
@@ -129,14 +128,24 @@ public class SealerManager {
             spacesToSeal.add(spaceToSeal);
         }
 
+        Set<BlockPos> newSealedBlocks = new HashSet<>();
+
         for (SpaceToSeal spaceToSeal : spacesToSeal) {
             for (OxygenSealerBlockEntity sealer : spaceToSeal.sealers) sealer.setSealed(spaceToSeal.willSealSucceed());
             if (!spaceToSeal.willSealSucceed()) continue;
             for (BlockPos pos : spaceToSeal.blocksToSeal) {
-                sealedBlocks.add(pos);
+                newSealedBlocks.add(pos);
+                sealedBlocks.remove(pos);
                 level.setBreathable(pos, true);
             }
         }
+
+        // Reset all sealed blocks from the previous update to not be breathable
+        for (BlockPos pos : sealedBlocks) {
+            level.setBreathable(pos, false);
+        }
+
+        sealedBlocks = newSealedBlocks;
     }
 
     public void addSealer(OxygenSealerBlockEntity sealer) {

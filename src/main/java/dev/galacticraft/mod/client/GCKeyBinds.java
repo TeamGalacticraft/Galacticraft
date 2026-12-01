@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -42,7 +42,7 @@ public class GCKeyBinds {
         if (client.level != null && client.player != null) {
             if (client.screen == null) {
                 while (OPEN_CELESTIAL_SCREEN.consumeClick()) {
-                    client.setScreen(new CelestialSelectionScreen(true, null, false, null));
+                    client.setScreen(new CelestialSelectionScreen(true, null, false, null, null));
                 }
             }
         }

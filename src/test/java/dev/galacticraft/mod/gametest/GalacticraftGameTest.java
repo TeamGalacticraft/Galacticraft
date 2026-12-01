@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -30,6 +30,7 @@ import org.jetbrains.annotations.Nullable;
 
 public interface GalacticraftGameTest extends FabricGameTest {
     String SINGLE_BLOCK = "galacticraft-test:single_block";
+    String EMPTY_ROOM = "galacticraft-test:empty_room";
 
     default void runNext(GameTestHelper context, Runnable runnable) {
         context.runAtTickTime(context.getTick() + 1, runnable);

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -81,9 +81,14 @@ public record CapeAssignmentsPacket(List<Entry> entries) implements S2CPayload {
     public Runnable handle(@NotNull ClientPlayNetworking.Context context) {
         return () -> {
             var map = new HashMap<String, CapesClientState.Entry>(entries.size());
+
             for (var e : entries) {
-                map.put(e.uuid.toLowerCase(), new CapesClientState.Entry(e.mode, e.gcCapeId));
+                map.put(
+                        e.uuid.toLowerCase(java.util.Locale.ROOT),
+                        new CapesClientState.Entry(e.mode, e.gcCapeId)
+                );
             }
+
             CapesClientState.apply(map);
         };
     }

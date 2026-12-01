@@ -1,6 +1,8 @@
 {
   "values": [
     "galacticraft:black_glass_fluid_pipe",
+    "galacticraft:black_sealable_fluid_pipe",
+    "galacticraft:black_flag",
     "galacticraft:black_parachute"
   ]
 }

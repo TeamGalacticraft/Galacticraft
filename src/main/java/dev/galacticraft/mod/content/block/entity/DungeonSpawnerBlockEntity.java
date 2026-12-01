@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,11 +23,11 @@
 package dev.galacticraft.mod.content.block.entity;
 
 import dev.galacticraft.mod.content.GCBlockEntityTypes;
-import dev.galacticraft.mod.content.entity.EvolvedCreeperEntity;
-import dev.galacticraft.mod.content.entity.EvolvedSkeletonEntity;
-import dev.galacticraft.mod.content.entity.EvolvedSpiderEntity;
-import dev.galacticraft.mod.content.entity.EvolvedZombieEntity;
 import dev.galacticraft.mod.content.entity.boss.AbstractBossEntity;
+import dev.galacticraft.mod.content.entity.evolved.EvolvedCreeperEntity;
+import dev.galacticraft.mod.content.entity.evolved.EvolvedSkeletonEntity;
+import dev.galacticraft.mod.content.entity.evolved.EvolvedSpiderEntity;
+import dev.galacticraft.mod.content.entity.evolved.EvolvedZombieEntity;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -68,12 +68,22 @@ public interface Translations {
     }
 
     interface RecipeCategory {
-        String CIRCUIT_FABRICATOR = "category.recipe_viewer.circuit_fabricator";
-        String COMPRESSOR = "category.recipe_viewer.compressing";
-        String ROCKET_WORKBENCH = "category.recipe_viewer.rocket";
+        String PREFIX = "category.recipe_viewer.";
+        String CIRCUIT_FABRICATOR = PREFIX + "fabrication";
+        String COMPRESSOR = PREFIX + "compressing";
+        String ELECTRIC_COMPRESSOR = PREFIX + "compressing.electric";
+        String ELECTRIC_FURNACE = PREFIX + "smelting.electric";
+        String ELECTRIC_ARC_FURNACE = PREFIX + "blasting.electric";
+        String CANNING = PREFIX + "canning";
+        String ROCKET_WORKBENCH = PREFIX + "rocket";
 
         String REI_TIME = "category.rei.campfire.time";
+        String REI_TIME_AND_XP = "category.rei.cooking.time&xp";
         String JEI_TIME = "gui.jei.category.smelting.time.seconds";
+        String JEI_XP = "gui.jei.category.smelting.experience";
+        String EMI_TIME = "emi.cooking.time";
+        String EMI_XP = "emi.cooking.experience";
+        String ELECTRIC_ARC_FURNACE_BONUS_CHANCE = ELECTRIC_ARC_FURNACE + ".bonus_chance";
     }
 
     interface Waila {
@@ -84,6 +94,18 @@ public interface Translations {
 
     interface BannerPattern {
         String ROCKET = "block.galacticraft.banner.rocket";
+        String ROCKET_INVERTED = "block.galacticraft.banner.rocket_inverted";
+        String ROCKET_SINISTER = "block.galacticraft.banner.rocket_sinister";
+        String ROCKET_SINISTER_INVERTED = "block.galacticraft.banner.rocket_sinister_inverted";
+
+        String CREEPER_SIDEWAYS = "block.galacticraft.banner.creeper_sideways";
+        String FLOW_SIDEWAYS = "block.galacticraft.banner.flow_sideways";
+        String FLOWER_SIDEWAYS = "block.galacticraft.banner.flower_sideways";
+        String GLOBE_SIDEWAYS = "block.galacticraft.banner.globe_sideways";
+        String GUSTER_SIDEWAYS = "block.galacticraft.banner.guster_sideways";
+        String MOJANG_SIDEWAYS = "block.galacticraft.banner.mojang_sideways";
+        String PIGLIN_SIDEWAYS = "block.galacticraft.banner.piglin_sideways";
+        String SKULL_SIDEWAYS = "block.galacticraft.banner.skull_sideways";
     }
 
     interface JukeboxSong {
@@ -107,7 +129,24 @@ public interface Translations {
     }
 
     interface Subtitles {
-        String THROW_METEOR_CHUNK = "subtitles.galacticraft.entity.throwable_meteor_chunk.throw";
+        String AIRLOCK_CLOSE = "subtitles.galacticraft.machine.airlock.close";
+        String AIRLOCK_OPEN = "subtitles.galacticraft.machine.airlock.open";
+        String AMBIENT_SCARYSCAPE = "subtitles.galacticraft.ambient.scaryscape";
+        String AMBIENT_SINGLE_DRIP = "subtitles.galacticraft.ambient.single_drip";
+        String ASTROMINER = "subtitles.galacticraft.entity.astrominer";
+        String CHEST_UNLOCK = "subtitles.galacticraft.player.chest.unlock";
+        String CIRCUIT_SCRITCH = "subtitles.galacticraft.machine.circuit.scritch";
+        String MACHINE_BUZZ = "subtitles.galacticraft.machine.buzz";
+        String MACHINE_WHIR = "subtitles.galacticraft.machine.whir";
+        String METEOR_THROW = "subtitles.galacticraft.entity.meteor_chunk.throw";
+        String OXYGEN_FAN = "subtitles.galacticraft.machine.oxygen.fan";
+        String PARACHUTE = "subtitles.galacticraft.player.parachute";
+        String ROCKET_IGNITE = "subtitles.galacticraft.entity.rocket.ignite";
+        String SKELETON_BOSS_DEATH = "subtitles.galacticraft.entity.skeleton_boss.death";
+        String SKELETON_BOSS_LAUGH = "subtitles.galacticraft.entity.skeleton_boss.laugh";
+        String SKELETON_BOSS_OOH = "subtitles.galacticraft.entity.skeleton_boss.ooh";
+        String SKELETON_BOSS_OUCH = "subtitles.galacticraft.entity.skeleton_boss.ouch";
+        String SLIMELING_DEATH = "subtitles.galacticraft.entity.slimeling.death";
     }
 
     interface RegistryDebug {
@@ -143,11 +182,17 @@ public interface Translations {
         String RESET = "config.galacticraft.reset";
 
         String CLIENT = "config.galacticraft.client";
+        String SQUARE_CANNED_FOOD = "config.galacticraft.client.square_canned_food";
+        String FLUID_CANISTER_CAPACITY = "config.galacticraft.misc.fluid_canister_capacity";
         String SKYBOX = "config.galacticraft.client.skybox";
         String PLAYER = "config.galacticraft.player";
 
         String COMMANDS = "config.galacticraft.commands";
         String ENABLE_GC_HOUSTON = "config.galacticraft.commands.enable_gc_houston";
+
+        String MISC = "config.galacticraft.misc";
+        String CREATIVE = "config.galacticraft.misc.creative";
+        String ENABLE_CREATIVE_GEARINV = "config.galacticraft.misc.creative.enable_gearinv";
 
         String DEBUG = "config.galacticraft.debug";
         String DEBUG_LOGGING = "config.galacticraft.debug.logging";
@@ -170,6 +215,7 @@ public interface Translations {
         String ELECTRIC_ARC_FURNACE_ENERGY_CONSUMPTION_RATE = "config.galacticraft.energy.machines.electric_arc_furnace_energy_consumption_rate";
         String ELECTRIC_ARC_FURNACE_BONUS_CHANCE = "config.galacticraft.energy.machines.electric_arc_furnace_bonus_chance";
         String OXYGEN_COLLECTOR_ENERGY_CONSUMPTION_RATE = "config.galacticraft.energy.machines.oxygen_collector_energy_consumption_rate";
+        String OXYGEN_COLLECTOR_PRODUCTION_LIMIT = "config.galacticraft.energy.machines.oxygen_collector_production_limit";
         String OXYGEN_COMPRESSOR_ENERGY_CONSUMPTION_RATE = "config.galacticraft.energy.machines.oxygen_compressor_energy_consumption_rate";
         String OXYGEN_DECOMPRESSOR_ENERGY_CONSUMPTION_RATE = "config.galacticraft.energy.machines.oxygen_decompressor_energy_consumption_rate";
         String OXYGEN_SEALER_ENERGY_CONSUMPTION_RATE = "config.galacticraft.energy.machines.oxygen_sealer_energy_consumption_rate";
@@ -194,6 +240,22 @@ public interface Translations {
         String METEOR_SPAWN_MULTIPLIER = "config.galacticraft.difficulty.meteor_spawn_multiplier";
         String BOSS_HEALTH_MODIFIER = "config.galacticraft.difficulty.dungeon_boss_health_multiplier";
         String BOSS_HEALTH_MODIFIER_DESC = "config.galacticraft.difficulty.dungeon_boss_health_multiplier.desc";
+
+        String ACCESSIBILITY = "config.galacticraft.accessibility";
+        String REDUCED_MOTIONS = "config.galacticraft.accessibility.reduced_motions";
+        String DISABLE_SPACE_RACE_SCREEN_ANIMATION = "config.galacticraft.accessibility.reduced_motions.disable_space_race_screen_animation";
+        String DISABLE_ROCKET_SHAKE = "config.galacticraft.accessibility.reduced_motions.disable_rocket_shake";
+        String DISABLE_INVALID_OXYGEN_FLASHING = "config.galacticraft.accessibility.reduced_motions.disable_invalid_oxygen_flashing";
+        String DISABLE_CELESTIAL_MAP_ANIMATIONS = "config.galacticraft.accessibility.reduced_motions.disable_celestial_map_animations";
+
+        String ENABLE_SPACE_STATION_CREATION = "config.galacticraft.enable_space_station_creation";
+
+        String DISABLED_DIMENSIONS = "config.galacticraft.disabled_dimensions";
+        String DISABLED_DIMENSIONS_DESC = "config.galacticraft.disabled_dimensions.desc";
+        String DISABLED_CELESTIAL_SCREEN_DIMENSIONS = "config.galacticraft.disabled_celestial_screen_dimensions";
+        String DISABLED_CELESTIAL_SCREEN_DIMENSIONS_DESC = "config.galacticraft.disabled_celestial_screen_dimensions.desc";
+        String SERVER = "config.galacticraft.server";
+        String SERVER_SIDE_DIMENSION = "config.galacticraft.server_side_dimension";
     }
 
     interface Galaxy {
@@ -209,6 +271,8 @@ public interface Translations {
     interface Items {
         String EMPTY_CAN = "item.galacticraft.empty_can";
         String CANNED_FOOD_TEMPLATE = "item.galacticraft.canned_food.template";
+
+        String FLUID_CANISTER_FILLED = "item.galacticraft.fluid_canister.filled";
     }
 
     interface CelestialBody {
@@ -243,14 +307,18 @@ public interface Translations {
     interface Tooltip {
         String CREATIVE_ONLY = "tooltip.galacticraft.creative_only";
         String ENERGY_REMAINING = "tooltip.galacticraft.energy_remaining";
-        String GLOWSTONE_LANTERN = "tooltip.galacticraft.glowstone_lantern";
-        String GLOWSTONE_TORCH = "tooltip.galacticraft.glowstone_torch";
         String INFINITE = "tooltip.galacticraft.infinite";
         String OXYGEN_REMAINING = "tooltip.galacticraft.oxygen_remaining";
         String PRESS_SHIFT = "tooltip.galacticraft.press_shift";
         String STANDARD_WRENCH = "tooltip.galacticraft.standard_wrench";
         String TIME_UNTIL_COOL = "tooltip.galacticraft.time_until_cool";
         String SECONDS_UNIT = "tooltip.galacticraft.seconds_unit";
+        String INCORRECT_NUMBER_OF_SLOTS = "tooltip.galacticraft.incorrect_number_of_slots";
+        String JEI_NOT_INSTALLED_ON_SERVER = "jei.tooltip.error.recipe.transfer.no.server";
+
+        String FLUID_CANISTER_EMPTY = "tooltip.galacticraft.fluid_canister.empty";
+        String FLUID_CANISTER_FLUID_INFO = "tooltip.galacticraft.fluid_canister.fluid_info";
+        String FLUID_CANISTER_LOX = "tooltip.galacticraft.fluid_canister.lox";
     }
 
     interface Gas {
@@ -331,6 +399,8 @@ public interface Translations {
         String COLLECTING = "ui.galacticraft.status.collecting";
         String COMPRESSING_OXYGEN = "ui.galacticraft.status.compressing_oxygen";
         String DECOMPRESSING = "ui.galacticraft.status.decompressing";
+        String OXYGEN_DETECTED = "ui.galacticraft.status.oxygen_detected";
+        String NO_OXYGEN_DETECTED = "ui.galacticraft.status.no_oxygen_detected";
         String MISSING_OXYGEN_TANK = "ui.galacticraft.status.missing_oxygen_tank";
         String OXYGEN_TANK_FULL = "ui.galacticraft.status.oxygen_tank_full";
         String EMPTY_OXYGEN_TANK = "ui.galacticraft.status.empty_oxygen_tank";
@@ -372,11 +442,12 @@ public interface Translations {
         String SURFACE_COMPOSITION = "ui.galacticraft.celestialselection.surface_composition";
         String ATMOSPHERE = "ui.galacticraft.celestialselection.atmosphere";
         String MEAN_SURFACE_TEMP = "ui.galacticraft.celestialselection.mean_surface_temp";
-
         String CLICK_AGAIN = "ui.galacticraft.celestialselection.click_again";
         String CLICK_AGAIN_MOONS = "ui.galacticraft.celestialselection.click_again.moons";
         String CLICK_AGAIN_SATELLITES = "ui.galacticraft.celestialselection.click_again.satellites";
         String CLICK_AGAIN_MOONS_AND_SATELLITES = "ui.galacticraft.celestialselection.click_again.moons_and_satellites";
+        String DISABLED = "ui.galacticraft.celestialselection.disabled";
+
     }
 
     interface Ui {
@@ -405,6 +476,9 @@ public interface Translations {
         String GJT = "ui.galacticraft.machine.gj_per_t";
         String MILLIBUCKETS = "ui.galacticraft.machine.millibuckets";
         String MAX_OXYGEN = "ui.galacticraft.machine.max_oxygen";
+        String DETECTOR_MODE = "ui.galacticraft.machine.detector_mode";
+        String DETECTOR_AND = "ui.galacticraft.machine.detector_and";
+        String DETECTOR_OR = "ui.galacticraft.machine.detector_or";
         String MACHINE_STATUS = "ui.galacticraft.machine.status";
         String OXYGEN_TANK_1_LEVEL = "ui.galacticraft.player_inv_screen.oxygen_tank_1_level";
         String OXYGEN_TANK_2_LEVEL = "ui.galacticraft.player_inv_screen.oxygen_tank_2_level";

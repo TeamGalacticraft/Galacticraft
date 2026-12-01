@@ -88,9 +88,21 @@
       }
     },
     {
+      "name": "maxryan008",
+      "contact": {
+        "homepage": "https://github.com/maxryan008"
+      }
+    },
+    {
       "name": "LemmaEOF",
       "contact": {
         "homepage": "https://github.com/LemmaEOF"
+      }
+    },
+    {
+      "name": "DuckyProgrammer",
+      "contact": {
+        "homepage": "https://github.com/DuckyProgrammer"
       }
     },
     {
@@ -106,33 +118,33 @@
       }
     },
     {
-      "name": "DuckyProgrammer",
-      "contact": {
-        "homepage": "https://github.com/DuckyProgrammer"
-      }
-    },
-    {
       "name": "Littledog1229",
       "contact": {
         "homepage": "https://github.com/Littledog1229"
       }
     },
     {
-      "name": "maxryan008",
+      "name": "olavjens777",
       "contact": {
-        "homepage": "https://github.com/maxryan008"
+        "homepage": "https://github.com/olavjens777"
       }
     },
     {
-      "name": "Jamiscus",
+      "name": "TakeABao23",
       "contact": {
-        "homepage": "https://github.com/Jamiscus"
+        "homepage": "https://github.com/TakeABao23"
       }
     },
     {
       "name": "AlexIIL",
       "contact": {
         "homepage": "https://github.com/AlexIIL"
+      }
+    },
+    {
+      "name": "Jamiscus",
+      "contact": {
+        "homepage": "https://github.com/Jamiscus"
       }
     },
     {
@@ -160,21 +172,15 @@
       }
     },
     {
-      "name": "davo899",
+      "name": "emsar69",
       "contact": {
-        "homepage": "https://github.com/davo899"
+        "homepage": "https://github.com/emsar69"
       }
     },
     {
-      "name": "sebasphereda",
+      "name": "MaverXka",
       "contact": {
-        "homepage": "https://github.com/sebasphereda"
-      }
-    },
-    {
-      "name": "LeMayday",
-      "contact": {
-        "homepage": "https://github.com/LeMayday"
+        "homepage": "https://github.com/MaverXka"
       }
     },
     {
@@ -184,27 +190,21 @@
       }
     },
     {
-      "name": "Domza64",
+      "name": "LeMayday",
       "contact": {
-        "homepage": "https://github.com/Domza64"
+        "homepage": "https://github.com/LeMayday"
       }
     },
     {
-      "name": "GalacticraftDev",
+      "name": "sebasphereda",
       "contact": {
-        "homepage": "https://github.com/GalacticraftDev"
+        "homepage": "https://github.com/sebasphereda"
       }
     },
     {
-      "name": "Geolykt",
+      "name": "davo899",
       "contact": {
-        "homepage": "https://github.com/Geolykt"
-      }
-    },
-    {
-      "name": "IMS212",
-      "contact": {
-        "homepage": "https://github.com/IMS212"
+        "homepage": "https://github.com/davo899"
       }
     },
     {
@@ -220,15 +220,21 @@
       }
     },
     {
+      "name": "Kemmlow",
+      "contact": {
+        "homepage": "https://github.com/Kemmlow"
+      }
+    },
+    {
       "name": "benreid24",
       "contact": {
         "homepage": "https://github.com/benreid24"
       }
     },
     {
-      "name": "marquito73",
+      "name": "claude",
       "contact": {
-        "homepage": "https://github.com/marquito73"
+        "homepage": "https://github.com/claude"
       }
     },
     {
@@ -238,9 +244,39 @@
       }
     },
     {
+      "name": "IMS212",
+      "contact": {
+        "homepage": "https://github.com/IMS212"
+      }
+    },
+    {
       "name": "CoderFroty",
       "contact": {
         "homepage": "https://github.com/CoderFroty"
+      }
+    },
+    {
+      "name": "HarryPotato986",
+      "contact": {
+        "homepage": "https://github.com/HarryPotato986"
+      }
+    },
+    {
+      "name": "gregorixG",
+      "contact": {
+        "homepage": "https://github.com/gregorixG"
+      }
+    },
+    {
+      "name": "marquito73",
+      "contact": {
+        "homepage": "https://github.com/marquito73"
+      }
+    },
+    {
+      "name": "Geolykt",
+      "contact": {
+        "homepage": "https://github.com/Geolykt"
       }
     },
     {
@@ -250,15 +286,27 @@
       }
     },
     {
-      "name": "ScottRox",
+      "name": "Domza64",
       "contact": {
-        "homepage": "https://github.com/ScottRox"
+        "homepage": "https://github.com/Domza64"
       }
     },
     {
       "name": "danilwhale",
       "contact": {
         "homepage": "https://github.com/danilwhale"
+      }
+    },
+    {
+      "name": "ScottRox",
+      "contact": {
+        "homepage": "https://github.com/ScottRox"
+      }
+    },
+    {
+      "name": "GalacticraftDev",
+      "contact": {
+        "homepage": "https://github.com/GalacticraftDev"
       }
     }
   ],
@@ -286,6 +334,9 @@
     ],
     "jei_mod_plugin": [
       "dev.galacticraft.mod.compat.jei.GCJEIPlugin"
+    ],
+    "emi": [
+      "dev.galacticraft.mod.compat.emi.GalacticraftEmiPlugin"
     ],
     "appleskin": [
       "dev.galacticraft.mod.compat.AppleSkinEventHandler"
@@ -323,8 +374,9 @@
     }
   },
   "depends": {
-    "minecraft": ">=1.21",
-    "fabricloader": ">=0.15.3"
+    "minecraft": "=$minecraftVersion",
+    "fabricloader": ">=0.15.3",
+    "fabric-api": ">=$fabricVersion"
   },
   "suggests": {
     "modmenu": "*",

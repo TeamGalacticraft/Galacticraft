@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -36,7 +36,7 @@ public class OxygenTankSubtypeInterpreter implements ISubtypeInterpreter<ItemSta
     public String getSubtypeData(ItemStack itemStack, UidContext context) {
         if (context == UidContext.Recipe) return "";
         StorageView<FluidVariant> storage = OxygenTankItem.getStorage(itemStack);
-        return String.valueOf(storage.getAmount()) + "/" + String.valueOf(storage.getCapacity());
+        return storage.getAmount() + "/" + storage.getCapacity();
     }
 
     @Override

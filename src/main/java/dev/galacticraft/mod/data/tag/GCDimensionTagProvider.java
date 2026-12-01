@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -46,7 +46,10 @@ public class GCDimensionTagProvider extends FabricTagProvider<DimensionType> {
                 .add(GCDimensionTypes.MOON)
                 .add(GCDimensionTypes.VENUS)
                 .add(GCDimensionTypes.ASTEROID);
-        tag(GCDimensionTypeTags.VACUUM)
+        this.tag(GCDimensionTypeTags.VACUUM)
+                .add(GCDimensionTypes.MOON)
+                .add(GCDimensionTypes.ASTEROID);
+        this.tag(GCDimensionTypeTags.NO_WEATHER)
                 .add(GCDimensionTypes.MOON)
                 .add(GCDimensionTypes.ASTEROID);
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -28,6 +28,7 @@ import dev.galacticraft.mod.Galacticraft;
 import dev.galacticraft.mod.accessor.PetInventoryOpener;
 import dev.galacticraft.mod.content.GCAccessorySlots;
 import dev.galacticraft.mod.content.item.CannedFoodItem;
+import dev.galacticraft.mod.tag.GCEntityTypeTags;
 import dev.galacticraft.mod.util.Translations;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
@@ -45,8 +46,8 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.animal.Parrot;
+import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
@@ -79,7 +80,7 @@ public class GCInteractionEventHandlers {
     }
 
     public static InteractionResult onPlayerUseEntity(Player player, Level level, InteractionHand hand, Entity entity, @Nullable EntityHitResult hitResult) {
-        if (entity instanceof TamableAnimal animal && animal.isTame() && animal.isOwnedBy(player)) {
+        if (entity instanceof TamableAnimal animal && animal.isTame() && animal.isOwnedBy(player) && animal.getType().is(GCEntityTypeTags.HAS_PET_INVENTORY)) {
             ItemStack itemStack = player.getItemInHand(hand);
             if (player.isSecondaryUseActive() || player.isSpectator()) {
                 ((PetInventoryOpener) player).galacticraft$sendOpenPetInventory(animal.getId());

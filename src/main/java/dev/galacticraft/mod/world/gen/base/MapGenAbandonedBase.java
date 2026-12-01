@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -30,12 +30,12 @@ import net.minecraft.world.level.block.Blocks;
 import java.util.Random;
 
 public class MapGenAbandonedBase {
-    public static void generateStructure(ServerLevel world, Random rand, BlockPos pos) {
+    public static void generateStructure(ServerLevel level, Random rand, BlockPos pos) {
         // Example: Simple 3x3x3 cube of stone
         for (int x = 0; x < 3; x++) {
             for (int y = 0; y < 3; y++) {
                 for (int z = 0; z < 3; z++) {
-                    world.setBlock(pos.offset(x, y, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+                    level.setBlock(pos.offset(x, y, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
                 }
             }
         }

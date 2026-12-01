@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -56,11 +56,19 @@ public class GCEntityTypeTagProvider extends FabricTagProvider.EntityTypeTagProv
         this.getOrCreateTagBuilder(EntityTypeTags.CAN_BREATHE_UNDER_WATER)
                 .addTag(GCEntityTypeTags.HAS_OXYGEN_SETUP);
 
+        this.getOrCreateTagBuilder(GCEntityTypeTags.HAS_PET_INVENTORY)
+                .add(EntityType.WOLF)
+                .add(EntityType.CAT)
+                .add(EntityType.PARROT);
+
         this.getOrCreateTagBuilder(GCEntityTypeTags.IMMUNE_TO_ACID)
                 .add(EntityType.TRIDENT)
                 .add(GCEntityTypes.THROWABLE_METEOR_CHUNK);
         this.getOrCreateTagBuilder(GCEntityTypeTags.SENSITIVE_TO_ACID)
                 .add(EntityType.TNT);
+
+        this.getOrCreateTagBuilder(GCEntityTypeTags.CAN_REENTER_ATMOSPHERE)
+                .add(EntityType.PLAYER);
 
         this.getOrCreateTagBuilder(EntityTypeTags.IMPACT_PROJECTILES)
                 .add(GCEntityTypes.THROWABLE_METEOR_CHUNK);

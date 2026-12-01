@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -70,7 +70,7 @@ public abstract class BucketItemMixin extends Item {
         var blockState = level.getBlockState(blockPos);
         var block = blockState.getBlock();
 
-        if (block instanceof FluidLoggable fluidLoggable) {
+        if (block instanceof FluidLoggable fluidLoggable && fluidLoggable.canPlaceLiquid(player, level, blockPos, blockState, this.content)) {
             fluidLoggable.placeLiquid(level, blockPos, blockState, ((FlowingFluid) this.content).getSource(false));
             this.playEmptySound(player, level, blockPos);
             info.setReturnValue(true);

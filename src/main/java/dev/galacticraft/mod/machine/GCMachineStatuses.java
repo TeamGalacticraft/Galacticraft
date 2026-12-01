@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -58,6 +58,9 @@ public final class GCMachineStatuses {
     public static final MachineStatus SEALED = MachineStatus.create(Translations.MachineStatus.SEALED, ChatFormatting.GREEN, MachineStatus.Type.WORKING);
     // Oxygen - Bubble Distributor
     public static final MachineStatus DISTRIBUTING = MachineStatus.create(Translations.MachineStatus.DISTRIBUTING, ChatFormatting.GREEN, MachineStatus.Type.WORKING);
+    // Oxygen - Detector
+    public static final MachineStatus OXYGEN_DETECTED = MachineStatus.create(Translations.MachineStatus.OXYGEN_DETECTED, ChatFormatting.AQUA, MachineStatus.Type.WORKING);
+    public static final MachineStatus NO_OXYGEN_DETECTED = MachineStatus.create(Translations.MachineStatus.NO_OXYGEN_DETECTED, ChatFormatting.BLUE, MachineStatus.Type.MISSING_RESOURCE);
 
     // Refinery
     public static final MachineStatus REFINING = MachineStatus.create(Translations.MachineStatus.REFINING, ChatFormatting.GREEN, MachineStatus.Type.WORKING);

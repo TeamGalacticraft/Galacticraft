@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,8 @@
  */
 
 package dev.galacticraft.mod.api.config;
+
+import java.util.List;
 
 public interface Config {
     boolean isAlphaWarningHidden();
@@ -51,6 +53,8 @@ public interface Config {
 
     long oxygenCollectorEnergyConsumptionRate();
 
+    long oxygenCollectorProductionLimit();
+
     long oxygenCompressorEnergyConsumptionRate();
 
     long oxygenDecompressorEnergyConsumptionRate();
@@ -66,6 +70,10 @@ public interface Config {
     long fuelLoaderEnergyConsumptionRate();
 
     long foodCannerEnergyConsumptionRate();
+
+    boolean squareCannedFood();
+
+    long fluidCanisterCapacity();
 
     long smallOxygenTankCapacity();
 
@@ -90,6 +98,22 @@ public interface Config {
     double bossHealthMultiplier();
 
     boolean enableGcHouston();
+
+    boolean enableCreativeGearInv();
+
+    boolean disableSpaceRaceScreenAnimation();
+
+    boolean disableRocketShake();
+
+    boolean disableInvalidOxygenFlashing();
+
+    boolean disableCelestialMapAnimations();
+
+    boolean enableSpaceStationCreation();
+
+    List<String> disabledCelestialScreenDimensions();
+
+    List<String> disabledDimensions();
 
     void load();
 

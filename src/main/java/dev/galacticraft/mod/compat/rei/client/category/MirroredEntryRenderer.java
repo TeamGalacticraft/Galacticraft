@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -37,7 +37,7 @@ import net.minecraft.world.item.ItemStack;
 
 @Environment(EnvType.CLIENT)
 public class MirroredEntryRenderer implements EntryRenderer<ItemStack> {
-    public static EntryRenderer INSTANCE = new MirroredEntryRenderer();
+    public static EntryRenderer<ItemStack> INSTANCE = new MirroredEntryRenderer();
 
     @Override
     public void render(EntryStack<ItemStack> entryStack, GuiGraphics graphics, Rectangle bounds, int mouseX, int mouseY, float delta) {

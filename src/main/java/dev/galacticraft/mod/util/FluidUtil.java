@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -37,6 +37,8 @@ public class FluidUtil {
 
     public static final String SUFFIX_MILLIBUCKETS = "mB";
     public static final String SUFFIX_BUCKETS = "B";
+
+    public static final long MILLIBUCKET = FluidConstants.BUCKET / 1000;
 
     public static long bucketsToDroplets(int buckets) {
         return buckets * FluidConstants.BUCKET;
