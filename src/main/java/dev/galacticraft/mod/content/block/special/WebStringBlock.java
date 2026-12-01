@@ -54,18 +54,15 @@ import static dev.galacticraft.mod.content.GCBlocks.WEB_TORCH;
 import static dev.galacticraft.mod.content.item.GCItems.GLOWSTONE_TORCH;
 
 public class WebStringBlock extends GCWebBlock {
-
     public static final MapCodec<WebBlock> CODEC = simpleCodec(WebStringBlock::new);
-
     public static final EnumProperty<WebStringPart> WEB_STRING_PART = WebStringPart.WEB_STRING_PART;
+    private static final VoxelShape FULL_VOXEL = Block.box(5.0, 0.0, 5.0, 11.0, 16.0, 11.0);
+    private static final VoxelShape BOTTOM_VOXEL = Block.box(5.0, 3.0, 5.0, 11.0, 16.0, 11.0);
 
     public WebStringBlock(BlockBehaviour.Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(WEB_STRING_PART, WebStringPart.MIDDLE));
     }
-
-    protected static final VoxelShape FULL_VOXEL = Block.box(5.0, 0.0, 5.0, 11.0, 16.0, 11.0);
-    protected static final VoxelShape BOTTOM_VOXEL = Block.box(5.0, 3.0, 5.0, 11.0, 16.0, 11.0);
 
     @Override
     protected VoxelShape getShape(BlockState state) {

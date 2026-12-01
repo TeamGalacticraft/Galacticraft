@@ -42,17 +42,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import static dev.galacticraft.mod.content.GCBlocks.WEB_STRING;
 
 public class WebTorchBlock extends GCWebBlock {
-
     public static final MapCodec<WebBlock> CODEC = simpleCodec(WebTorchBlock::new);
-
     public static final BooleanProperty TOP = BooleanProperty.create("top");
+    private static final VoxelShape TORCH_VOXEL = Block.box(5.0, 3.0, 5.0, 11.0, 16.0, 11.0);
 
     public WebTorchBlock(BlockBehaviour.Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(TOP, false));
     }
-
-    protected static final VoxelShape TORCH_VOXEL = Block.box(5.0, 3.0, 5.0, 11.0, 16.0, 11.0);
 
     @Override
     protected VoxelShape getShape(BlockState state) {
