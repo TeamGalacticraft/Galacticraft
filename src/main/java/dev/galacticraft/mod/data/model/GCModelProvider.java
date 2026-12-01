@@ -117,9 +117,9 @@ public class GCModelProvider extends FabricModelProvider {
         generator.createLantern(GCBlocks.UNLIT_LANTERN);
         generator.createLantern(GCBlocks.UNLIT_SOUL_LANTERN);
 
-        // WEB TORCH/STRING
-        createWebTorch(generator, GCBlocks.WEB_TORCH);
+        // WEB STRING/TORCH
         createWebString(generator, GCBlocks.WEB_STRING);
+        createWebTorch(generator, GCBlocks.WEB_TORCH);
 
         // MOON NATURAL
         this.createMoonTurf(generator);

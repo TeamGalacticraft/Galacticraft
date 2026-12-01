@@ -238,8 +238,6 @@ public interface Constant {
         String WIRE_WALKWAY = "wire_walkway";
         String HEAVY_WIRE_WALKWAY = "heavy_wire_walkway";
         String FLUID_PIPE_WALKWAY = "fluid_pipe_walkway";
-        String WEB_TORCH = "web_torch";
-        String WEB_STRING = "web_string";
 
         String OLIVINE_GLASS = "olivine_glass";
         String OLIVINE_GLASS_PANE = "olivine_glass_pane";
@@ -258,6 +256,8 @@ public interface Constant {
         String UNLIT_SOUL_TORCH = "unlit_soul_torch";
         String UNLIT_SOUL_WALL_TORCH = "unlit_soul_wall_torch";
         String UNLIT_SOUL_LANTERN = "unlit_soul_lantern";
+        String WEB_STRING = "web_string";
+        String WEB_TORCH = "web_torch";
         String CAVERNOUS_VINES = "cavernous_vines";
         String CAVERNOUS_VINES_PLANT = "cavernous_vines_plant";
         String FALLEN_METEOR = "fallen_meteor";

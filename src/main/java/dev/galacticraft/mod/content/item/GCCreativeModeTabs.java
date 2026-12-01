@@ -224,9 +224,9 @@ public class GCCreativeModeTabs {
                 output.accept(GCItems.UNLIT_LANTERN);
                 output.accept(GCItems.UNLIT_SOUL_LANTERN);
 
-                // WEB TORCH/STRING
-                output.accept(WEB_TORCH);
+                // WEB STRING/TORCH
                 output.accept(WEB_STRING);
+                output.accept(WEB_TORCH);
 
                 // FLAGS
                 for (Item flag : GCItems.FLAGS.colorMap().values()) {
