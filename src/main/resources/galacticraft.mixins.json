@@ -32,6 +32,7 @@
     "PlayerMixin",
     "ServerLevelMixin",
     "ServerPlayerMixin",
+    "ShearsItemMixin",
     "SpiderMixin"
   ],
   "client": [
