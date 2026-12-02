@@ -41,6 +41,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * from the vanilla WebBlock though.
  */
 public abstract class GCWebBlock extends WebBlock {
+    public static final float BREAKING_SPEED = 15.0F;
+
     protected GCWebBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }

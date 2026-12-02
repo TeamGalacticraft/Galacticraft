@@ -33,7 +33,8 @@
     "ServerLevelMixin",
     "ServerPlayerMixin",
     "ShearsItemMixin",
-    "SpiderMixin"
+    "SpiderMixin",
+    "SwordItemMixin"
   ],
   "client": [
     "client.AbstractClientPlayerMixin",

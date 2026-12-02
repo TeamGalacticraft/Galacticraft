@@ -24,6 +24,7 @@ package dev.galacticraft.mod.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import dev.galacticraft.mod.content.block.special.GCWebBlock;
 import dev.galacticraft.mod.tag.GCBlockTags;
 import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.component.Tool;
@@ -41,7 +42,7 @@ abstract class ShearsItemMixin {
     private static List<Tool.Rule> galacticraft$createToolProperties(List<Tool.Rule> original) {
         // DO NOT ADD BLOCKS DIRECTLY AS THEY PROBABLY HAVEN'T BEEN REGISTERED YET!
         List<Tool.Rule> toolRules = new ArrayList<>(original);
-        toolRules.add(Tool.Rule.minesAndDrops(GCBlockTags.WEB_STRINGS, 15.0F));
+        toolRules.add(Tool.Rule.minesAndDrops(GCBlockTags.WEB_STRINGS, GCWebBlock.BREAKING_SPEED));
         return toolRules;
     }
 
