@@ -42,6 +42,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -75,8 +76,8 @@ public class GCBlockLootTableProvider extends FabricBlockLootTableProvider {
         this.dropSelf(GCBlocks.UNLIT_LANTERN);
         this.dropSelf(GCBlocks.UNLIT_SOUL_LANTERN);
 
-        this.dropSelf(GCBlocks.WEB_STRING);
-        this.dropSelf(GCBlocks.WEB_TORCH);
+        this.addWebDrop(GCBlocks.WEB_STRING, Items.STRING);
+        this.addWebDrop(GCBlocks.WEB_TORCH, Items.STRING);
 
         for (DecorationSet decorationSet : GCBlocks.BLOCKS.getDecorations()) {
             this.dropSelf(decorationSet.block());
@@ -411,5 +412,14 @@ public class GCBlockLootTableProvider extends FabricBlockLootTableProvider {
             )));
         }
         return LootTable.lootTable().withPool(this.applyExplosionCondition(block, pool));
+    }
+
+    public void addWebDrop(Block webString, ItemLike drop) {
+        this.add(
+                webString,
+                block -> this.createSilkTouchOrShearsDispatchTable(
+                        block, this.applyExplosionCondition(block, LootItem.lootTableItem(drop))
+                )
+        );
     }
 }
