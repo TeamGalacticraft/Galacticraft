@@ -27,6 +27,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WebBlock;
@@ -71,6 +72,14 @@ public abstract class GCWebBlock extends WebBlock {
         if (shapeBB.intersects(entityBB)) {
             super.entityInside(state, level, pos, entityGoalInfo);
         }
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (direction == Direction.UP && !neighborState.is(WEB_STRING)) {
+            return Blocks.AIR.defaultBlockState();
+        }
+        return state;
     }
 
     @Override

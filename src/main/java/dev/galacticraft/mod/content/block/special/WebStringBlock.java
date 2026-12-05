@@ -35,7 +35,6 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WebBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -63,11 +62,7 @@ public class WebStringBlock extends GCWebBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state) {
-        if (state.getValue(WEB_STRING_PART) == WebStringPart.BOTTOM) {
-            return BOTTOM_VOXEL;
-        } else {
-            return FULL_VOXEL;
-        }
+        return state.getValue(WEB_STRING_PART).isBottom() ? BOTTOM_VOXEL : FULL_VOXEL;
     }
 
     @Override
@@ -104,9 +99,7 @@ public class WebStringBlock extends GCWebBlock {
     }
 
     private ItemInteractionResult convertToWebTorch(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player) {
-        BlockState newState = WEB_TORCH.defaultBlockState().setValue(WebTorchBlock.TOP,
-                state.getValue(WEB_STRING_PART) == WebStringPart.TOP
-                        || state.getValue(WEB_STRING_PART) == WebStringPart.TOP_BOTTOM);
+        BlockState newState = WEB_TORCH.defaultBlockState().setValue(WebTorchBlock.TOP, state.getValue(WEB_STRING_PART).isTop());
         level.setBlockAndUpdate(pos, newState);
         level.playSound(null, pos, newState.getSoundType().getPlaceSound(), SoundSource.BLOCKS,
                 (newState.getSoundType().getVolume() + 1.0F) / 2.0F, newState.getSoundType().getPitch() * 0.8F);
@@ -153,27 +146,17 @@ public class WebStringBlock extends GCWebBlock {
     /// if the block above is broken.
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        // If above changed and it isn't a web string block (and in theory not a solid block) then it breaks.
-        if (direction == Direction.UP && !neighborState.is(WEB_STRING)) {
-            return Blocks.AIR.defaultBlockState();
-        } else if (direction == Direction.DOWN) { // If block below changed
-            WebStringPart webStringState = state.getValue(WEB_STRING_PART);
-            if (neighborState.is(WEB_STRING) || neighborState.is(WEB_TORCH)) { // If below is a web string or a web torch
-                if (webStringState == WebStringPart.TOP_BOTTOM || webStringState == WebStringPart.TOP) { // If it was at the top
-                    return state.setValue(WEB_STRING_PART, WebStringPart.TOP); // Then still top
-                } else {
-                    return state.setValue(WEB_STRING_PART, WebStringPart.MIDDLE); // Otherwise middle
-                }
+        if (direction == Direction.DOWN) {
+            // The block below has changed, so update the shape
+            WebStringPart part = state.getValue(WEB_STRING_PART);
+            if (neighborState.is(WEB_STRING) || neighborState.is(WEB_TORCH)) {
+                return state.setValue(WEB_STRING_PART, part.isTop() ? WebStringPart.TOP : WebStringPart.MIDDLE);
             } else {
-                if (webStringState == WebStringPart.TOP) { // If it was at the top
-                    return state.setValue(WEB_STRING_PART, WebStringPart.TOP_BOTTOM); // Then top and bottom
-                } else {
-                    return state.setValue(WEB_STRING_PART, WebStringPart.BOTTOM); // Otherwise bottom
-                }
+                return state.setValue(WEB_STRING_PART, part.isTop() ? WebStringPart.TOP_BOTTOM : WebStringPart.BOTTOM);
             }
         }
-        // No change
-        return state;
+
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
     @Override
@@ -189,7 +172,7 @@ public class WebStringBlock extends GCWebBlock {
 
         private final String name;
 
-        private WebStringPart(final String name) {
+        WebStringPart(String name) {
             this.name = name;
         }
 
@@ -200,6 +183,14 @@ public class WebStringBlock extends GCWebBlock {
         @Override
         public String getSerializedName() {
             return this.name;
+        }
+
+        public boolean isTop() {
+            return this == TOP || this == TOP_BOTTOM;
+        }
+
+        public boolean isBottom() {
+            return this == BOTTOM || this == TOP_BOTTOM;
         }
 
         public static final EnumProperty<WebStringPart> WEB_STRING_PART = EnumProperty.create("web_string_part", WebStringPart.class);

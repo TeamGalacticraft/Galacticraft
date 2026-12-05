@@ -24,11 +24,8 @@ package dev.galacticraft.mod.content.block.special;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WebBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -66,17 +63,6 @@ public class WebTorchBlock extends GCWebBlock {
             return defaultBlockState().setValue(TOP, true);
         }
         return defaultBlockState().setValue(TOP, false);
-    }
-
-    // Manages the updates to the web torch to determine if this block is attached to a solid face or a web string.
-    @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        // If above changed and it isn't a web torch block (and in theory not a solid block) then it breaks.
-        if (direction == Direction.UP && !neighborState.is(WEB_STRING)) {
-            return Blocks.AIR.defaultBlockState();
-        }
-        // No change
-        return state;
     }
 
     @Override
