@@ -23,15 +23,21 @@
 package dev.galacticraft.mod.content.block.special;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WebBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import static dev.galacticraft.mod.content.GCBlocks.WEB_STRING;
 
 /**
  * This class acts as a superclass for the WebString and WebTorch classes, providing common code for handling of
@@ -65,5 +71,16 @@ public abstract class GCWebBlock extends WebBlock {
         if (shapeBB.intersects(entityBB)) {
             super.entityInside(state, level, pos, entityGoalInfo);
         }
+    }
+
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        BlockState checkState = level.getBlockState(pos);
+        return this.canAttachTo(level, pos.above(), Direction.DOWN) && (checkState.getFluidState().is(Fluids.EMPTY) || !checkState.is(Blocks.WATER));
+    }
+
+    protected boolean canAttachTo(BlockGetter world, BlockPos pos, Direction side) {
+        BlockState blockState = world.getBlockState(pos);
+        return blockState.isFaceSturdy(world, pos, side) || blockState.is(WEB_STRING);
     }
 }
