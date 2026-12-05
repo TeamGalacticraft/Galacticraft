@@ -31,10 +31,11 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import org.jetbrains.annotations.Nullable;
 
 public class ElectricGrillBlock extends SimpleMachineBlock {
-    public ElectricGrillBlock(Properties settings, ResourceLocation id) {
-        super(settings.lightLevel(state -> state.getValue(SimpleMachineBlock.ACTIVE) ? 10 : 0), id);
+    public ElectricGrillBlock(Properties settings, ResourceLocation id, @Nullable ResourceLocation interactStat) {
+        super(settings.lightLevel(state -> state.getValue(SimpleMachineBlock.ACTIVE) ? 10 : 0), id, interactStat);
     }
 
     @Override
