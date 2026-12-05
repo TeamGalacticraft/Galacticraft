@@ -1332,13 +1332,33 @@ public class GCTranslationProvider extends TranslationProvider {
     protected void generateStatsTranslations() {
         this.stat(GCStats.CLEAN_PARACHUTE, "Parachutes Cleaned");
         this.stat(GCStats.OPEN_PARACHEST, "Parachests Opened");
-        this.stat(GCStats.INTERACT_WITH_MAGNETIC_CRAFTING_TABLE, "Interactions with Magnetic Crafting Table");
-        this.stat(GCStats.INTERACT_WITH_ROCKET_WORKBENCH, "Interactions with Rocket Workbench");
         this.stat(GCStats.LAUNCH_ROCKET, "Rockets Launched");
         this.stat(GCStats.CRASH_LANDING, "Crash Landings");
         this.stat(GCStats.SAFE_LANDING, "Safe Landings");
         this.stat(GCStats.EAT_CHEESE_WHEEL_SLICE, "Cheese Wheel Slices Eaten");
         this.stat(GCStats.CHEESE_SLICED, "Cheese Wheels Sliced");
+
+        this.stat(GCStats.INTERACT_WITH_MAGNETIC_CRAFTING_TABLE, "Interactions with Magnetic Crafting Table");
+        this.stat(GCStats.INTERACT_WITH_ROCKET_WORKBENCH, "Interactions with Rocket Workbench");
+        this.stat(GCStats.INTERACT_WITH_CIRCUIT_FABRICATOR, "Interactions with Circuit Fabricator");
+        this.stat(GCStats.INTERACT_WITH_COMPRESSOR, "Interactions with Compressor");
+        this.stat(GCStats.INTERACT_WITH_ELECTRIC_COMPRESSOR, "Interactions with Electric Compressor");
+        this.stat(GCStats.INTERACT_WITH_COAL_GENERATOR, "Interactions with Coal Generator");
+        this.stat(GCStats.INTERACT_WITH_BASIC_SOLAR_PANEL, "Interactions with Basic Solar Panel");
+        this.stat(GCStats.INTERACT_WITH_ADVANCED_SOLAR_PANEL, "Interactions with Advanced Solar Panel");
+        this.stat(GCStats.INTERACT_WITH_ENERGY_STORAGE_MODULE, "Interactions with Energy Storage Module");
+        this.stat(GCStats.INTERACT_WITH_ELECTRIC_FURNACE, "Interactions with Electric Furnace");
+        this.stat(GCStats.INTERACT_WITH_ELECTRIC_ARC_FURNACE, "Interactions with Electric Arc Furnace");
+        this.stat(GCStats.INTERACT_WITH_REFINERY, "Interactions with Refinery");
+        this.stat(GCStats.INTERACT_WITH_FUEL_LOADER, "Interactions with Fuel Loader");
+        this.stat(GCStats.INTERACT_WITH_OXYGEN_COLLECTOR, "Interactions with Oxygen Collector");
+        this.stat(GCStats.INTERACT_WITH_OXYGEN_SEALER, "Interactions with Oxygen Sealer");
+        this.stat(GCStats.INTERACT_WITH_OXYGEN_BUBBLE_DISTRIBUTOR, "Interactions with Oxygen Bubble Distributor");
+        this.stat(GCStats.INTERACT_WITH_OXYGEN_DECOMPRESSOR, "Interactions with Oxygen Decompressor");
+        this.stat(GCStats.INTERACT_WITH_OXYGEN_COMPRESSOR, "Interactions with Oxygen Compressor");
+        this.stat(GCStats.INTERACT_WITH_OXYGEN_DETECTOR, "Interactions with Oxygen Detector");
+        this.stat(GCStats.INTERACT_WITH_OXYGEN_STORAGE_MODULE, "Interactions with Oxygen Storage Module");
+        this.stat(GCStats.INTERACT_WITH_FOOD_CANNER, "Interactions with Food Canner");
     }
 
     protected void generateAdvancementsTranslations() {

@@ -28,6 +28,7 @@ import dev.galacticraft.machinelib.api.block.entity.MachineBlockEntity;
 import dev.galacticraft.mod.content.block.entity.machine.OxygenCollectorBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -37,10 +38,10 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 public class OxygenCollectorBlock extends MachineBlock {
-    private static final MapCodec<OxygenCollectorBlock> CODEC = simpleCodec(OxygenCollectorBlock::new);
+    private static final MapCodec<OxygenCollectorBlock> CODEC = baseBlockCodec(OxygenCollectorBlock::new);
 
-    public OxygenCollectorBlock(Properties settings) {
-        super(settings);
+    public OxygenCollectorBlock(Properties settings, @Nullable ResourceLocation interactStat) {
+        super(settings, interactStat);
     }
 
     @Override
