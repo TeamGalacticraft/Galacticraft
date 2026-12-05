@@ -28,9 +28,9 @@ import dev.galacticraft.mod.Constant;
 import dev.galacticraft.mod.mixin.client.AnimalModelAgeableListModel;
 import net.minecraft.client.model.EndermanModel;
 import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.model.IllagerModel;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.IllagerModel;
 import net.minecraft.client.model.SpiderModel;
 import net.minecraft.client.model.WitchModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -49,6 +49,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Zombie;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class OxygenTanksRenderLayer<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
@@ -62,7 +63,7 @@ public class OxygenTanksRenderLayer<T extends LivingEntity, M extends EntityMode
         float x = 0.0F;
         float y = context.getModel() instanceof EndermanModel ? 2.0F : 1.0F;
         float z = context.getModel() instanceof IllagerModel || context.getModel() instanceof WitchModel ? 3.01F : 2.01F;
-        if (context.getModel() instanceof SpiderModel model) {
+        if (context.getModel() instanceof SpiderModel<?> model) {
             this.body = model.root().getChild("body1");
             this.xRot = Mth.HALF_PI;
             y = -5.0F;
@@ -87,7 +88,6 @@ public class OxygenTanksRenderLayer<T extends LivingEntity, M extends EntityMode
             partDefinition.addOrReplaceChild(Constant.Item.MEDIUM_OXYGEN_TANK, CubeListBuilder.create().texOffs(16, 0).addBox(x, y, z, 4, 8, 4, CubeDeformation.NONE), PartPose.ZERO);
             partDefinition.addOrReplaceChild(Constant.Item.LARGE_OXYGEN_TANK, CubeListBuilder.create().texOffs(0, 16).addBox(x, y, z, 4, 8, 4, CubeDeformation.NONE), PartPose.ZERO);
             partDefinition.addOrReplaceChild(Constant.Item.INFINITE_OXYGEN_TANK, CubeListBuilder.create().texOffs(16, 16).addBox(x, y, z, 4, 8, 4, CubeDeformation.NONE), PartPose.ZERO);
-
         }
 
         this.tanks = partDefinition.bake(32, 32);
@@ -95,7 +95,7 @@ public class OxygenTanksRenderLayer<T extends LivingEntity, M extends EntityMode
 
     @Override
     public void render(PoseStack matrices, MultiBufferSource vertexConsumers, int light, T entity, float limbAngle, float limbDistance, float tickDelta, float animationProgress, float headYaw, float headPitch) {
-        if (this.tanks == null) return;
+        if (this.tanks == null || this.body == null) return;
 
         VertexConsumer vertexConsumer = vertexConsumers.getBuffer(RenderType.entityCutoutNoCull(this.getTextureLocation(entity), true));
 
@@ -121,7 +121,7 @@ public class OxygenTanksRenderLayer<T extends LivingEntity, M extends EntityMode
             matrices.translate(-0.25F, 0.0F, 0.0F);
             tank2.copyFrom(this.body);
             if (this.xRot != 0.0F) {
-                tank1.xRot = this.xRot;
+                tank2.xRot = this.xRot;
             }
             tank2.render(matrices, vertexConsumer, light, OverlayTexture.NO_OVERLAY);
         }
@@ -129,7 +129,7 @@ public class OxygenTanksRenderLayer<T extends LivingEntity, M extends EntityMode
     }
 
     @Override
-    protected ResourceLocation getTextureLocation(T entity) {
+    protected @NotNull ResourceLocation getTextureLocation(T entity) {
         return TEXTURE;
     }
 }
