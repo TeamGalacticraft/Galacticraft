@@ -256,10 +256,10 @@ public interface Constant {
         String UNLIT_SOUL_TORCH = "unlit_soul_torch";
         String UNLIT_SOUL_WALL_TORCH = "unlit_soul_wall_torch";
         String UNLIT_SOUL_LANTERN = "unlit_soul_lantern";
-        String WEB_STRING = "web_string";
-        String WEB_TORCH = "web_torch";
         String CAVERNOUS_VINES = "cavernous_vines";
         String CAVERNOUS_VINES_PLANT = "cavernous_vines_plant";
+        String WEB_STRING = "web_string";
+        String WEB_TORCH = "web_torch";
         String FALLEN_METEOR = "fallen_meteor";
         String SLIMELING_EGG = "slimeling_egg";
         String CREEPER_EGG = "creeper_egg";

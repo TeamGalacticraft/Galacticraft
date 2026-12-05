@@ -117,10 +117,6 @@ public class GCModelProvider extends FabricModelProvider {
         generator.createLantern(GCBlocks.UNLIT_LANTERN);
         generator.createLantern(GCBlocks.UNLIT_SOUL_LANTERN);
 
-        // WEB STRING/TORCH
-        createWebString(generator, GCBlocks.WEB_STRING);
-        createWebTorch(generator, GCBlocks.WEB_TORCH);
-
         // MOON NATURAL
         this.createMoonTurf(generator);
         generator.createTrivialCube(GCBlocks.MOON_DIRT);
@@ -292,6 +288,8 @@ public class GCModelProvider extends FabricModelProvider {
 
         // MISC WORLD GEN
         this.createCavernousVines(generator);
+        createWebString(generator, GCBlocks.WEB_STRING);
+        createWebTorch(generator, GCBlocks.WEB_TORCH);
         this.createMoonShrubs(generator);
         this.createMoonWeed(generator);
         this.createMoonTangle(generator);

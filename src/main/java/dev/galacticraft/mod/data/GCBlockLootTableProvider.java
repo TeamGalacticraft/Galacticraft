@@ -76,9 +76,6 @@ public class GCBlockLootTableProvider extends FabricBlockLootTableProvider {
         this.dropSelf(GCBlocks.UNLIT_LANTERN);
         this.dropSelf(GCBlocks.UNLIT_SOUL_LANTERN);
 
-        this.addWebDrop(GCBlocks.WEB_STRING, Items.STRING);
-        this.addWebDrop(GCBlocks.WEB_TORCH, Items.STRING);
-
         for (DecorationSet decorationSet : GCBlocks.BLOCKS.getDecorations()) {
             this.dropSelf(decorationSet.block());
             this.dropSelf(decorationSet.stairs());
@@ -327,6 +324,8 @@ public class GCBlockLootTableProvider extends FabricBlockLootTableProvider {
         this.dropSelf(GCBlocks.LUNAR_CARTOGRAPHY_TABLE);
 
         this.add(GCBlocks.CAVERNOUS_VINES, BlockLootSubProvider::createShearsOnlyDrop);
+        this.addWebDrop(GCBlocks.WEB_STRING, Items.STRING);
+        this.addWebDrop(GCBlocks.WEB_TORCH, Items.STRING);
         this.add(GCBlocks.BOSS_SPAWNER, noDrop());
 
         this.add(GCBlocks.FUELING_PAD, this::createLaunchPadTable);
