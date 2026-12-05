@@ -360,6 +360,8 @@ public class GCTranslationProvider extends TranslationProvider {
         // MISC WORLD GEN
         this.block(GCBlocks.CAVERNOUS_VINES, "Cavernous Vines");
         this.block(GCBlocks.CAVERNOUS_VINES_PLANT, "Cavernous Vines Plant");
+        this.block(GCBlocks.WEB_STRING, "Web String");
+        this.block(GCBlocks.WEB_TORCH, "Web Torch");
         this.block(GCBlocks.BOSS_SPAWNER, "Boss Spawner");
 
         // MULTIBLOCK PARTS

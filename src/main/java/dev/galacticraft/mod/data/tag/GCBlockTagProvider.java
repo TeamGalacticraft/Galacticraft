@@ -428,10 +428,16 @@ public class GCBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
         this.addColorSet(GCBlocks.FLAGS, GCBlockTags.FLAGS);
 
+        this.tag(GCBlockTags.WEB_STRINGS)
+                .add(GCBlocks.WEB_STRING)
+                .add(GCBlocks.WEB_TORCH);
+
         this.tag(BlockTags.CLIMBABLE)
                 .add(GCBlocks.TIN_LADDER)
                 .add(GCBlocks.CAVERNOUS_VINES)
-                .add(GCBlocks.CAVERNOUS_VINES_PLANT);
+                .add(GCBlocks.CAVERNOUS_VINES_PLANT)
+                .add(GCBlocks.WEB_STRING)
+                .add(GCBlocks.WEB_TORCH);
 
         this.tag(BlockTags.WALL_POST_OVERRIDE)
                 .add(GCBlocks.GLOWSTONE_TORCH)

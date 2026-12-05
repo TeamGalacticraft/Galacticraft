@@ -23,6 +23,9 @@
 package dev.galacticraft.mod.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import dev.galacticraft.mod.content.GCBlocks;
 import dev.galacticraft.mod.content.GCEntityTypes;
 import dev.galacticraft.mod.content.entity.evolved.EvolvedSkeletonEntity;
 import dev.galacticraft.mod.content.entity.evolved.EvolvedSpiderEntity;
@@ -32,6 +35,8 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -62,6 +67,13 @@ abstract class SpiderMixin extends LivingEntity {
                 skeleton.finalizeSpawn(serverLevelAccessor, difficultyInstance, mobSpawnType, null);
                 skeleton.startRiding(spider);
             }
+        }
+    }
+
+    @WrapMethod(method = "makeStuckInBlock")
+    private void galacticraft$makeStuckInBlock(BlockState state, Vec3 multiplier, Operation<Boolean> original) {
+        if (!state.is(GCBlocks.WEB_STRING) && !state.is(GCBlocks.WEB_TORCH)) {
+            original.call(state, multiplier);
         }
     }
 }
