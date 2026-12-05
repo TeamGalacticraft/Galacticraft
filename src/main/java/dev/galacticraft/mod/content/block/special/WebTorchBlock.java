@@ -32,6 +32,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.NotNull;
 
 import static dev.galacticraft.mod.content.GCBlocks.WEB_STRING;
 
@@ -46,13 +47,13 @@ public class WebTorchBlock extends GCWebBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state) {
-        return TORCH_VOXEL;
+    public @NotNull MapCodec<WebBlock> codec() {
+        return CODEC;
     }
 
     @Override
-    public MapCodec<WebBlock> codec() {
-        return CODEC;
+    protected VoxelShape getShape(BlockState state) {
+        return TORCH_VOXEL;
     }
 
     @Override

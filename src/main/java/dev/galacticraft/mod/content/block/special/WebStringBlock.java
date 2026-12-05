@@ -45,6 +45,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import static dev.galacticraft.mod.content.GCBlocks.WEB_STRING;
@@ -63,13 +64,13 @@ public class WebStringBlock extends GCWebBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state) {
-        return state.getValue(WEB_STRING_PART).isBottom() ? BOTTOM_VOXEL : FULL_VOXEL;
+    public @NotNull MapCodec<WebBlock> codec() {
+        return CODEC;
     }
 
     @Override
-    public MapCodec<WebBlock> codec() {
-        return CODEC;
+    protected VoxelShape getShape(BlockState state) {
+        return state.getValue(WEB_STRING_PART).isBottom() ? BOTTOM_VOXEL : FULL_VOXEL;
     }
 
     @Override
