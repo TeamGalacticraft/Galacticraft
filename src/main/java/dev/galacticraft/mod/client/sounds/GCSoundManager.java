@@ -83,14 +83,15 @@ public class GCSoundManager implements SoundCallback {
     }
 
     public static void onStatusChanged(Minecraft minecraft, LocalPlayer player, BlockPos pos, MachineStatus status, MachineStatus oldStatus) {
-        MachineBlockEntity machine = (MachineBlockEntity) minecraft.level.getBlockEntity(pos);
-        if (machine == null) return;
+        if (minecraft.level == null || !(minecraft.level.getBlockEntity(pos) instanceof MachineBlockEntity machine)) {
+            return;
+        }
 
         GCSoundManager manager = GCSoundManager.getInstance();
         boolean isActive = status.getType().isActive();
         float maxVolume = isActive ? 1.0F : 0.2F;
         // Stop old sound (if there is one)
-        manager.getSoundFromEntity(machine, oldStatus, isActive).ifPresent(oldSound -> oldSound.end());
+        manager.getSoundFromEntity(machine, oldStatus, isActive).ifPresent(MachineSound::end);
         // Play new sound (if there is one)
         SoundEvent newSound = GCSoundMap.get(status, machine);
         if (newSound != null) {
