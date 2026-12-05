@@ -26,6 +26,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -35,6 +36,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.WebBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -77,64 +79,52 @@ public class WebStringBlock extends GCWebBlock {
         return defaultBlockState().setValue(WEB_STRING_PART, state.is(WEB_STRING) ? WebStringPart.BOTTOM : WebStringPart.TOP_BOTTOM);
     }
 
-    @Nullable
-    private ItemInteractionResult checkCanBlockBePlaced(Level level, BlockPos checkPos, Player player, ItemStack itemStack, BlockState newState) {
-        BlockState checkState = level.getBlockState(checkPos);
-        if (checkState.canBeReplaced() && newState.canSurvive(level, checkPos)) {
-            level.setBlockAndUpdate(checkPos, newState);
-            level.playSound(null, checkPos, newState.getSoundType().getPlaceSound(), SoundSource.BLOCKS, (newState.getSoundType().getVolume() + 1.0F) / 2.0F, newState.getSoundType().getPitch() * 0.8F);
-            level.gameEvent(GameEvent.BLOCK_PLACE, checkPos, GameEvent.Context.of(player, newState));
-
-            if (!player.getAbilities().instabuild) {
-                itemStack.shrink(1);
-            }
-            return ItemInteractionResult.SUCCESS;
-        } else if (!checkState.is(this)) {
-            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
-        }
-        return null;
-    }
-
-    private ItemInteractionResult convertToWebTorch(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player) {
-        BlockState newState = WEB_TORCH.defaultBlockState().setValue(WebTorchBlock.TOP, state.getValue(WEB_STRING_PART).isTop());
-        level.setBlockAndUpdate(pos, newState);
-        level.playSound(null, pos, newState.getSoundType().getPlaceSound(), SoundSource.BLOCKS,
-                (newState.getSoundType().getVolume() + 1.0F) / 2.0F, newState.getSoundType().getPitch() * 0.8F);
-        level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, newState));
-        if (!player.getAbilities().instabuild) {
-            stack.shrink(1);
-        }
-        return ItemInteractionResult.SUCCESS;
-    }
-
-    private ItemInteractionResult extendBlockDown(ItemStack stack, Level level, BlockPos pos, Player player, BlockState newState) {
-        // Find a pos directly below the existing block (this) but above world bottom where the new block can be placed.
-        for (BlockPos checkPos = new BlockPos.MutableBlockPos(pos.getX(), pos.getY(), pos.getZ()); checkPos.getY() > level.getMinBuildHeight(); checkPos = checkPos.offset(0, -1, 0)) {
-            ItemInteractionResult result = checkCanBlockBePlaced(level, checkPos, player, stack, newState);
-            if (result != null) return result;
-        }
-        return null;
-    }
-
     /// This method is called when the player tries to use something on a Web String block.
     /// The default behaviour is extended by checking if that item is a glowstone torch, which
     /// automatically hands the torch in the web. Web strings below the torch are broken.
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        ItemInteractionResult result = null;
         // If using a glowstone torch on a web string, then it gets hung in the web string becoming a web torch block.
         if (stack.is(GLOWSTONE_TORCH)) {
-            result = convertToWebTorch(stack, state, level, pos, player);
-        } else if (stack.is(WEB_STRING.asItem())) { // If using a Web string on the web string, then extend the whole column of web strings down if we can.
-            result = extendBlockDown(stack, level, pos, player, defaultBlockState().setValue(WEB_STRING_PART, WebStringPart.BOTTOM));
-        } else if (stack.is(WEB_TORCH.asItem())) { // If using a web torch on the web string, then extend the whole column of web strings down if we can.
-            result = extendBlockDown(stack, level, pos, player, WEB_TORCH.defaultBlockState());
+            BlockState newState = WEB_TORCH.defaultBlockState().setValue(WebTorchBlock.TOP, state.getValue(WEB_STRING_PART).isTop());
+            this.placeBlock(level, pos, player, stack, newState);
+            return ItemInteractionResult.SUCCESS;
         }
 
-        if (result == null) {
-            result = super.useItemOn(stack, state, level, pos, player, hand, hit);
+        // If using a web string or web torch on the web string, then extend the whole column of web strings down if we can.
+        ItemInteractionResult result = null;
+        if (stack.is(WEB_STRING.asItem())) {
+            result = extendBlockDown(stack, defaultBlockState().setValue(WEB_STRING_PART, WebStringPart.BOTTOM), level, pos, player);
+        } else if (stack.is(WEB_TORCH.asItem())) {
+            result = extendBlockDown(stack, WEB_TORCH.defaultBlockState(), level, pos, player);
         }
-        return result;
+
+        return result != null ? result : super.useItemOn(stack, state, level, pos, player, hand, hit);
+    }
+
+    private @Nullable ItemInteractionResult extendBlockDown(ItemStack stack, BlockState newState, Level level, BlockPos pos, Player player) {
+        // Find a pos directly below the existing block (this) but above world bottom where the new block can be placed.
+        for (BlockPos checkPos = new BlockPos.MutableBlockPos(pos.getX(), pos.getY(), pos.getZ()); checkPos.getY() > level.getMinBuildHeight(); checkPos = checkPos.offset(0, -1, 0)) {
+            BlockState checkState = level.getBlockState(checkPos);
+            if (checkState.canBeReplaced() && newState.canSurvive(level, checkPos)) {
+                this.placeBlock(level, checkPos, player, stack, newState);
+                return ItemInteractionResult.SUCCESS;
+            } else if (!checkState.is(this)) {
+                return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+            }
+        }
+        return null;
+    }
+
+    private void placeBlock(Level level, BlockPos pos, Player player, ItemStack stack, BlockState newState) {
+        SoundType soundType = newState.getSoundType();
+        level.playSound(null, pos, soundType.getPlaceSound(), SoundSource.BLOCKS, (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
+
+        level.setBlockAndUpdate(pos, newState);
+        level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, newState));
+
+        player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
+        stack.consume(1, player);
     }
 
     /// Manages the appearance of the web strings via the web string part property. Effectively top means it's attached
