@@ -74,10 +74,7 @@ public class WebStringBlock extends GCWebBlock {
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         BlockPos pos = ctx.getClickedPos().above();
         BlockState state = ctx.getLevel().getBlockState(pos);
-        if (state.is(WEB_STRING)) {
-            return defaultBlockState().setValue(WEB_STRING_PART, WebStringPart.BOTTOM);
-        }
-        return defaultBlockState().setValue(WEB_STRING_PART, WebStringPart.TOP_BOTTOM);
+        return defaultBlockState().setValue(WEB_STRING_PART, state.is(WEB_STRING) ? WebStringPart.BOTTOM : WebStringPart.TOP_BOTTOM);
     }
 
     @Nullable

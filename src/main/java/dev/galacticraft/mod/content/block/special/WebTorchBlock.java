@@ -59,10 +59,7 @@ public class WebTorchBlock extends GCWebBlock {
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         BlockPos pos = ctx.getClickedPos();
         BlockState state = ctx.getLevel().getBlockState(pos);
-        if (!state.is(WEB_STRING)) {
-            return defaultBlockState().setValue(TOP, true);
-        }
-        return defaultBlockState().setValue(TOP, false);
+        return defaultBlockState().setValue(TOP, !state.is(WEB_STRING));
     }
 
     @Override
