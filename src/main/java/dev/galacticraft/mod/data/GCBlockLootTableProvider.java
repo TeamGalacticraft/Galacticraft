@@ -42,6 +42,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -323,6 +324,8 @@ public class GCBlockLootTableProvider extends FabricBlockLootTableProvider {
         this.dropSelf(GCBlocks.LUNAR_CARTOGRAPHY_TABLE);
 
         this.add(GCBlocks.CAVERNOUS_VINES, BlockLootSubProvider::createShearsOnlyDrop);
+        this.addWebDrop(GCBlocks.WEB_STRING, Items.STRING);
+        this.addWebDrop(GCBlocks.WEB_TORCH, Items.STRING);
         this.add(GCBlocks.BOSS_SPAWNER, noDrop());
 
         this.add(GCBlocks.FUELING_PAD, this::createLaunchPadTable);
@@ -408,5 +411,14 @@ public class GCBlockLootTableProvider extends FabricBlockLootTableProvider {
             )));
         }
         return LootTable.lootTable().withPool(this.applyExplosionCondition(block, pool));
+    }
+
+    public void addWebDrop(Block webString, ItemLike drop) {
+        this.add(
+                webString,
+                block -> this.createSilkTouchOrShearsDispatchTable(
+                        block, this.applyExplosionCondition(block, LootItem.lootTableItem(drop))
+                )
+        );
     }
 }

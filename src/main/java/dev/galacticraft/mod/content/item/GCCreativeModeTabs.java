@@ -277,6 +277,8 @@ public class GCCreativeModeTabs {
 
                 // MISC WORLD GEN
                 output.accept(CAVERNOUS_VINES);
+                output.accept(WEB_STRING);
+                output.accept(WEB_TORCH);
             }).build();
 
     public static final CreativeModeTab MACHINES_GROUP = FabricItemGroup
