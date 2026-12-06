@@ -455,13 +455,15 @@ public class GCBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(GCBlocks.REINFORCED_AIRLOCK_FRAME)
                 .add(GCBlocks.STRUCTURE_AIRLOCK_FRAME);
 
-        this.tag(BlockTags.WITHER_IMMUNE)
+        this.tag(BlockTags.DRAGON_IMMUNE)
                 .add(GCBlocks.STRUCTURE_AIRLOCK_CONTROLLER)
                 .add(GCBlocks.STRUCTURE_AIRLOCK_FRAME)
                 .add(GCBlocks.AIRLOCK_SEAL);
 
-        this.tag(ConventionalBlockTags.VILLAGER_JOB_SITES)
-                .add(GCBlocks.LUNAR_CARTOGRAPHY_TABLE);
+        this.tag(BlockTags.WITHER_IMMUNE)
+                .add(GCBlocks.STRUCTURE_AIRLOCK_CONTROLLER)
+                .add(GCBlocks.STRUCTURE_AIRLOCK_FRAME)
+                .add(GCBlocks.AIRLOCK_SEAL);
 
         this.tag(GCBlockTags.WEB_STRINGS)
                 .add(GCBlocks.WEB_STRING)
@@ -478,12 +480,6 @@ public class GCBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(GCBlocks.GLOWSTONE_TORCH)
                 .add(GCBlocks.UNLIT_TORCH)
                 .add(GCBlocks.UNLIT_SOUL_TORCH);
-
-        this.tag(BlockTags.DRAGON_IMMUNE)
-                .add(GCBlocks.AIRLOCK_SEAL);
-
-        this.tag(BlockTags.WITHER_IMMUNE)
-                .add(GCBlocks.AIRLOCK_SEAL);
 
         this.tag(BlockTags.ENDERMAN_HOLDABLE)
                 .add(GCBlocks.MOON_TURF)
