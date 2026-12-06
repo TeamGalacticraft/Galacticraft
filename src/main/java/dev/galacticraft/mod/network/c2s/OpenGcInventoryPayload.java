@@ -31,7 +31,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 public record OpenGcInventoryPayload() implements C2SPayload {
@@ -42,16 +47,37 @@ public record OpenGcInventoryPayload() implements C2SPayload {
 
     @Override
     public void handle(ServerPlayNetworking.@NotNull Context context) {
-        context.player().openMenu(new SimpleMenuProvider(GCPlayerInventoryMenu::new, Component.empty()) {
-            @Override
-            public boolean shouldCloseCurrentScreen() {
-                return false;
-            }
-        });
+        ServerPlayer player = context.player();
+        var menu = player.containerMenu;
+        ItemStack carried = menu.getCarried().copy();
+
+        menu.setCarried(ItemStack.EMPTY);
+        player.openMenu(new GCPlayerInventoryMenuProvider(carried));
     }
 
     @Override
     public @NotNull Type<? extends CustomPacketPayload> type() {
         return TYPE;
+    }
+
+    private record GCPlayerInventoryMenuProvider(ItemStack carried) implements MenuProvider {
+
+        @Override
+        public AbstractContainerMenu createMenu(int syncId, Inventory inventory, Player player) {
+            var menu = new GCPlayerInventoryMenu(syncId, inventory, player);
+            menu.setCarried(carried);
+            return menu;
+        }
+
+        @Override
+        public Component getDisplayName() {
+            return Component.empty();
+        }
+
+
+        @Override
+        public boolean shouldCloseCurrentScreen() {
+            return false;
+        }
     }
 }
