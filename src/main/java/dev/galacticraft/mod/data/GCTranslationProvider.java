@@ -96,6 +96,7 @@ public class GCTranslationProvider extends TranslationProvider {
         this.add(RecipeCategory.ELECTRIC_ARC_FURNACE, "Blasting (Electric)");
         this.add(RecipeCategory.CANNING, "Canning");
         this.add(RecipeCategory.ROCKET_WORKBENCH, "Rocket Crafting");
+        this.add(RecipeCategory.ELECTRIC_ARC_FURNACE_BONUS_CHANCE, "%s%% Chance");
     }
 
     protected void generateBlockTranslations() {
@@ -242,9 +243,14 @@ public class GCTranslationProvider extends TranslationProvider {
         this.block(GCBlocks.HEAVY_ALUMINUM_WIRE, "Heavy Aluminum Wire");
         this.block(GCBlocks.SEALABLE_ALUMINUM_WIRE, "Sealable Aluminum Wire");
         this.block(GCBlocks.HEAVY_SEALABLE_ALUMINUM_WIRE, "Heavy Sealable Aluminum Wire");
+        for (Map.Entry<PipeColor, Block> entry : GCBlocks.SEALABLE_FLUID_PIPES.entrySet()) {
+            PipeColor color = entry.getKey();
+            this.block(entry.getValue(), color == PipeColor.CLEAR ? "Sealable Fluid Pipe" : TranslationProvider.normalizeName(color.getName()) + " Sealable Fluid Pipe");
+        }
         this.block(GCBlocks.GLASS_FLUID_PIPE, "Glass Fluid Pipe");
         this.block(GCBlocks.FUELING_PAD, "Fueling Pad");
         this.block(GCBlocks.ROCKET_LAUNCH_PAD, "Rocket Launch Pad");
+        this.block(GCBlocks.MAGNETIC_CRAFTING_TABLE, "Magnetic Crafting Table");
         this.block(GCBlocks.ROCKET_WORKBENCH, "Rocket Workbench");
         this.block(GCBlocks.PARACHEST, "Parachest");
 
@@ -354,6 +360,8 @@ public class GCTranslationProvider extends TranslationProvider {
         // MISC WORLD GEN
         this.block(GCBlocks.CAVERNOUS_VINES, "Cavernous Vines");
         this.block(GCBlocks.CAVERNOUS_VINES_PLANT, "Cavernous Vines Plant");
+        this.block(GCBlocks.WEB_STRING, "Web String");
+        this.block(GCBlocks.WEB_TORCH, "Web Torch");
         this.block(GCBlocks.BOSS_SPAWNER, "Boss Spawner");
 
         // MULTIBLOCK PARTS
@@ -663,6 +671,8 @@ public class GCTranslationProvider extends TranslationProvider {
 
         this.tag(GCItemTags.GLASS_FLUID_PIPES, "Glass Fluid Pipes");
         this.tag(GCItemTags.STAINED_GLASS_FLUID_PIPES, "Stained Glass Fluid Pipes");
+        this.tag(GCItemTags.SEALABLE_FLUID_PIPES, "Sealable Fluid Pipes");
+        this.tag(GCItemTags.STAINED_SEALABLE_FLUID_PIPES, "Stained Sealable Fluid Pipes");
 
         this.tag(GCItemTags.FLAGS, "Flags");
 
@@ -1039,6 +1049,7 @@ public class GCTranslationProvider extends TranslationProvider {
         this.blockDesc(GCBlocks.FUEL_LOADER, "Loads fuel into a rocket placed on an adjacent launch pad.");
         this.blockDesc(GCBlocks.GLOWSTONE_LANTERN, "Provides light, even in areas without oxygen.");
         this.blockDesc(GCBlocks.GLOWSTONE_TORCH, "Provides light, even in areas without oxygen.");
+        this.blockDesc(GCBlocks.MAGNETIC_CRAFTING_TABLE, "Holds items in its crafting grid when closed. Hoppers can insert ingredients.");
         this.blockDesc(GCBlocks.MOON_CHEESE_WHEEL, "Can be placed and eaten like a cake. Made with all-natural Moon cheese.");
         this.blockDesc(GCBlocks.OXYGEN_BUBBLE_DISTRIBUTOR, "Creates a breathable bubble of oxygen in a small area.");
         this.blockDesc(GCBlocks.OXYGEN_DECOMPRESSOR, "Empties oxygen tanks.");
@@ -1151,6 +1162,13 @@ public class GCTranslationProvider extends TranslationProvider {
 
         this.add(Config.SERVER, "Server");
         this.add(Config.SERVER_SIDE_DIMENSION, "Server Side Dimension Config");
+
+        this.add(Config.ACCESSIBILITY, "Accessibility");
+        this.add(Config.REDUCED_MOTIONS, "Reduced Motions");
+        this.add(Config.DISABLE_SPACE_RACE_SCREEN_ANIMATION, "Disable Space Race Screen Animation");
+        this.add(Config.DISABLE_ROCKET_SHAKE, "Disable Rocket Shake");
+        this.add(Config.DISABLE_INVALID_OXYGEN_FLASHING, "Disable Invalid Oxygen Setup Flashing Text");
+        this.add(Config.DISABLE_CELESTIAL_MAP_ANIMATIONS, "Disable Celestial Map Animations");
 
         this.add(Keybindings.ROCKET_INVENTORY, "Open Rocket Inventory");
         this.add(Keybindings.OPEN_CELESTIAL_SCREEN, "Open Celestial Map");
@@ -1351,12 +1369,33 @@ public class GCTranslationProvider extends TranslationProvider {
     protected void generateStatsTranslations() {
         this.stat(GCStats.CLEAN_PARACHUTE, "Parachutes Cleaned");
         this.stat(GCStats.OPEN_PARACHEST, "Parachests Opened");
-        this.stat(GCStats.INTERACT_WITH_ROCKET_WORKBENCH, "Interactions with Rocket Workbench");
         this.stat(GCStats.LAUNCH_ROCKET, "Rockets Launched");
         this.stat(GCStats.CRASH_LANDING, "Crash Landings");
         this.stat(GCStats.SAFE_LANDING, "Safe Landings");
         this.stat(GCStats.EAT_CHEESE_WHEEL_SLICE, "Cheese Wheel Slices Eaten");
         this.stat(GCStats.CHEESE_SLICED, "Cheese Wheels Sliced");
+
+        this.stat(GCStats.INTERACT_WITH_MAGNETIC_CRAFTING_TABLE, "Interactions with Magnetic Crafting Table");
+        this.stat(GCStats.INTERACT_WITH_ROCKET_WORKBENCH, "Interactions with Rocket Workbench");
+        this.stat(GCStats.INTERACT_WITH_CIRCUIT_FABRICATOR, "Interactions with Circuit Fabricator");
+        this.stat(GCStats.INTERACT_WITH_COMPRESSOR, "Interactions with Compressor");
+        this.stat(GCStats.INTERACT_WITH_ELECTRIC_COMPRESSOR, "Interactions with Electric Compressor");
+        this.stat(GCStats.INTERACT_WITH_COAL_GENERATOR, "Interactions with Coal Generator");
+        this.stat(GCStats.INTERACT_WITH_BASIC_SOLAR_PANEL, "Interactions with Basic Solar Panel");
+        this.stat(GCStats.INTERACT_WITH_ADVANCED_SOLAR_PANEL, "Interactions with Advanced Solar Panel");
+        this.stat(GCStats.INTERACT_WITH_ENERGY_STORAGE_MODULE, "Interactions with Energy Storage Module");
+        this.stat(GCStats.INTERACT_WITH_ELECTRIC_FURNACE, "Interactions with Electric Furnace");
+        this.stat(GCStats.INTERACT_WITH_ELECTRIC_ARC_FURNACE, "Interactions with Electric Arc Furnace");
+        this.stat(GCStats.INTERACT_WITH_REFINERY, "Interactions with Refinery");
+        this.stat(GCStats.INTERACT_WITH_FUEL_LOADER, "Interactions with Fuel Loader");
+        this.stat(GCStats.INTERACT_WITH_OXYGEN_COLLECTOR, "Interactions with Oxygen Collector");
+        this.stat(GCStats.INTERACT_WITH_OXYGEN_SEALER, "Interactions with Oxygen Sealer");
+        this.stat(GCStats.INTERACT_WITH_OXYGEN_BUBBLE_DISTRIBUTOR, "Interactions with Oxygen Bubble Distributor");
+        this.stat(GCStats.INTERACT_WITH_OXYGEN_DECOMPRESSOR, "Interactions with Oxygen Decompressor");
+        this.stat(GCStats.INTERACT_WITH_OXYGEN_COMPRESSOR, "Interactions with Oxygen Compressor");
+        this.stat(GCStats.INTERACT_WITH_OXYGEN_DETECTOR, "Interactions with Oxygen Detector");
+        this.stat(GCStats.INTERACT_WITH_OXYGEN_STORAGE_MODULE, "Interactions with Oxygen Storage Module");
+        this.stat(GCStats.INTERACT_WITH_FOOD_CANNER, "Interactions with Food Canner");
     }
 
     protected void generateAdvancementsTranslations() {

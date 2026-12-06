@@ -37,6 +37,7 @@ import dev.galacticraft.mod.content.block.special.aluminumwire.tier1.SealableAlu
 import dev.galacticraft.mod.content.block.special.aluminumwire.tier2.HeavyAluminumWireBlock;
 import dev.galacticraft.mod.content.block.special.aluminumwire.tier2.HeavySealableAluminumWireBlock;
 import dev.galacticraft.mod.content.block.special.fluidpipe.GlassFluidPipeBlock;
+import dev.galacticraft.mod.content.block.special.fluidpipe.SealableFluidPipeBlock;
 import dev.galacticraft.mod.content.block.special.launchpad.FuelPadBlock;
 import dev.galacticraft.mod.content.block.special.launchpad.LaunchPadBlock;
 import dev.galacticraft.mod.content.block.special.walkway.GlassFluidPipeWalkwayBlock;
@@ -281,7 +282,8 @@ public class GCBlocks {
     // SPECIAL
     public static final Block ROCKET_LAUNCH_PAD = BLOCKS.registerWithItem(Constant.Block.ROCKET_LAUNCH_PAD, new LaunchPadBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).strength(1.5F, 10.0F).requiresCorrectToolForDrops()));
     public static final Block FUELING_PAD = BLOCKS.registerWithItem(Constant.Block.FUELING_PAD, new FuelPadBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASEDRUM).strength(1.5F, 10.0F).requiresCorrectToolForDrops()));
-    public static final Block ROCKET_WORKBENCH = BLOCKS.registerWithItem(Constant.Block.ROCKET_WORKBENCH, new RocketWorkbench(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASEDRUM).strength(1.5F, 6.0F).requiresCorrectToolForDrops()));
+    public static final Block MAGNETIC_CRAFTING_TABLE = BLOCKS.registerWithItem(Constant.Block.MAGNETIC_CRAFTING_TABLE, new MagneticCraftingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM).strength(3.5F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
+    public static final Block ROCKET_WORKBENCH = BLOCKS.registerWithItem(Constant.Block.ROCKET_WORKBENCH, new RocketWorkbench(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASEDRUM).strength(3.5F).requiresCorrectToolForDrops()));
     public static final Block PARACHEST = BLOCKS.registerWithItem(Constant.Block.PARACHEST, new ParachestBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CHEST)));
     public static final Block ALUMINUM_WIRE = BLOCKS.registerWithItem(Constant.Block.ALUMINUM_WIRE, new AluminumWireBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL).forceSolidOn()));
     public static final Block HEAVY_ALUMINUM_WIRE = BLOCKS.registerWithItem(Constant.Block.HEAVY_ALUMINUM_WIRE, new HeavyAluminumWireBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL).forceSolidOn()));
@@ -327,6 +329,45 @@ public class GCBlocks {
         map.put(PipeColor.BLACK, BLACK_GLASS_FLUID_PIPE);
     });
 
+    // SEALABLE FLUID PIPES
+    public static final Block SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(BlockBehaviour.Properties.ofFullCopy(TIN_DECORATION.block()), PipeColor.CLEAR));
+    public static final Block WHITE_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.WHITE_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.WHITE));
+    public static final Block ORANGE_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.ORANGE_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.ORANGE));
+    public static final Block MAGENTA_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.MAGENTA_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.MAGENTA));
+    public static final Block LIGHT_BLUE_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.LIGHT_BLUE_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.LIGHT_BLUE));
+    public static final Block YELLOW_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.YELLOW_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.YELLOW));
+    public static final Block LIME_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.LIME_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.LIME));
+    public static final Block PINK_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.PINK_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.PINK));
+    public static final Block GRAY_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.GRAY_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.GRAY));
+    public static final Block LIGHT_GRAY_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.LIGHT_GRAY_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.LIGHT_GRAY));
+    public static final Block CYAN_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.CYAN_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.CYAN));
+    public static final Block PURPLE_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.PURPLE_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.PURPLE));
+    public static final Block BLUE_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.BLUE_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.BLUE));
+    public static final Block BROWN_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.BROWN_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.BROWN));
+    public static final Block GREEN_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.GREEN_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.GREEN));
+    public static final Block RED_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.RED_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.RED));
+    public static final Block BLACK_SEALABLE_FLUID_PIPE = BLOCKS.registerWithItem(Constant.Block.BLACK_SEALABLE_FLUID_PIPE, new SealableFluidPipeBlock(SEALABLE_FLUID_PIPE.properties(), PipeColor.BLACK));
+
+    public static final Map<PipeColor, Block> SEALABLE_FLUID_PIPES = Util.make(new EnumMap<>(PipeColor.class), map -> {
+        map.put(PipeColor.CLEAR, SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.WHITE, WHITE_SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.ORANGE, ORANGE_SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.MAGENTA, MAGENTA_SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.LIGHT_BLUE, LIGHT_BLUE_SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.YELLOW, YELLOW_SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.LIME, LIME_SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.PINK, PINK_SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.GRAY, GRAY_SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.LIGHT_GRAY, LIGHT_GRAY_SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.CYAN, CYAN_SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.PURPLE, PURPLE_SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.BLUE, BLUE_SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.BROWN, BROWN_SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.GREEN, GREEN_SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.RED, RED_SEALABLE_FLUID_PIPE);
+        map.put(PipeColor.BLACK, BLACK_SEALABLE_FLUID_PIPE);
+    });
+
     // MISC DECOR
     public static final Block WALKWAY = BLOCKS.registerWithItem(Constant.Block.WALKWAY, new WalkwayBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0f, 5.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()));
     public static final Block FLUID_PIPE_WALKWAY = BLOCKS.registerWithItem(Constant.Block.FLUID_PIPE_WALKWAY, new GlassFluidPipeWalkwayBlock(BlockBehaviour.Properties.ofFullCopy(WALKWAY), PipeColor.CLEAR));
@@ -352,6 +393,10 @@ public class GCBlocks {
     // MISC WORLD GEN
     public static final Block CAVERNOUS_VINES = BLOCKS.registerWithItem(Constant.Block.CAVERNOUS_VINES, new CavernousVinesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).randomTicks().noCollission().lightLevel(CavernousVines.emission(8)).instabreak().sound(SoundType.CAVE_VINES).pushReaction(PushReaction.DESTROY)));
     public static final Block CAVERNOUS_VINES_PLANT = BLOCKS.register(Constant.Block.CAVERNOUS_VINES_PLANT, new CavernousVinesPlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).noCollission().lightLevel(CavernousVines.emission(8)).instabreak().sound(SoundType.CAVE_VINES).pushReaction(PushReaction.DESTROY).dropsLike(CAVERNOUS_VINES)));
+
+    public static final Block WEB_STRING = BLOCKS.registerWithItem(Constant.Block.WEB_STRING, new WebStringBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).sound(SoundType.COBWEB).noCollission().strength(3.0F).pushReaction(PushReaction.DESTROY)));
+    public static final Block WEB_TORCH = BLOCKS.registerWithItem(Constant.Block.WEB_TORCH, new WebTorchBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).sound(SoundType.COBWEB).noCollission().strength(3.0F).pushReaction(PushReaction.DESTROY).lightLevel(state -> 10)));
+
     public static final Block BOSS_SPAWNER = BLOCKS.registerWithItem(Constant.Block.BOSS_SPAWNER, new BossSpawner(BlockBehaviour.Properties.ofFullCopy(Blocks.SPAWNER).noLootTable().noCollission()));
 
     // MUTLIBLOCK PARTS
@@ -363,25 +408,25 @@ public class GCBlocks {
     public static final Block PLAYER_TRANSPORT_TUBE = BLOCKS.registerWithItem(Constant.Block.PLAYER_TRANSPORT_TUBE, new TransportTube(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 5.0F).sound(SoundType.METAL).noCollission().forceSolidOn()));
 
     // MACHINES
-    public static final Block CIRCUIT_FABRICATOR = BLOCKS.registerWithItem(Constant.Block.CIRCUIT_FABRICATOR, new ElectricGrillBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.CIRCUIT_FABRICATOR)));
-    public static final Block COMPRESSOR = BLOCKS.registerWithItem(Constant.Block.COMPRESSOR, new CompressorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().lightLevel(state -> state.getValue(CompressorBlock.LIT) ? 13 : 0)));
-    public static final Block ELECTRIC_COMPRESSOR = BLOCKS.registerWithItem(Constant.Block.ELECTRIC_COMPRESSOR, new ElectricGrillBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.ELECTRIC_COMPRESSOR)));
-    public static final Block COAL_GENERATOR = BLOCKS.registerWithItem(Constant.Block.COAL_GENERATOR, new CoalGeneratorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().lightLevel(state -> state.getValue(CoalGeneratorBlock.LIT) ? 13 : 0)));
-    public static final Block BASIC_SOLAR_PANEL = BLOCKS.registerWithItem(Constant.Block.BASIC_SOLAR_PANEL, SimpleMultiBlockMachineBlock.create(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.BASIC_SOLAR_PANEL), MultiBlockUtil.generateSolarPanelParts(), SOLAR_PANEL_PART));
-    public static final Block ADVANCED_SOLAR_PANEL = BLOCKS.registerWithItem(Constant.Block.ADVANCED_SOLAR_PANEL, SimpleMultiBlockMachineBlock.create(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.ADVANCED_SOLAR_PANEL), MultiBlockUtil.generateSolarPanelParts(), SOLAR_PANEL_PART));
-    public static final Block ENERGY_STORAGE_MODULE = BLOCKS.registerWithItem(Constant.Block.ENERGY_STORAGE_MODULE, new ResourceStorageBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.ENERGY_STORAGE_MODULE)));
-    public static final Block ELECTRIC_FURNACE = BLOCKS.registerWithItem(Constant.Block.ELECTRIC_FURNACE, new SimpleMachineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.ELECTRIC_FURNACE)));
-    public static final Block ELECTRIC_ARC_FURNACE = BLOCKS.registerWithItem(Constant.Block.ELECTRIC_ARC_FURNACE, new SimpleMachineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.ELECTRIC_ARC_FURNACE)));
-    public static final Block REFINERY = BLOCKS.registerWithItem(Constant.Block.REFINERY, new RefineryBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
-    public static final Block FUEL_LOADER = BLOCKS.registerWithItem(Constant.Block.FUEL_LOADER, new FuelLoaderBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
-    public static final Block OXYGEN_COLLECTOR = BLOCKS.registerWithItem(Constant.Block.OXYGEN_COLLECTOR, new OxygenCollectorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
-    public static final Block OXYGEN_SEALER = BLOCKS.registerWithItem(Constant.Block.OXYGEN_SEALER, new SimpleMachineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.OXYGEN_SEALER)));
-    public static final Block OXYGEN_BUBBLE_DISTRIBUTOR = BLOCKS.registerWithItem(Constant.Block.OXYGEN_BUBBLE_DISTRIBUTOR, new SimpleMachineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.OXYGEN_BUBBLE_DISTRIBUTOR)));
-    public static final Block OXYGEN_DECOMPRESSOR = BLOCKS.registerWithItem(Constant.Block.OXYGEN_DECOMPRESSOR, new SimpleMachineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.OXYGEN_DECOMPRESSOR)));
-    public static final Block OXYGEN_COMPRESSOR = BLOCKS.registerWithItem(Constant.Block.OXYGEN_COMPRESSOR, new SimpleMachineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.OXYGEN_COMPRESSOR)));
-    public static final Block OXYGEN_DETECTOR = BLOCKS.registerWithItem(Constant.Block.OXYGEN_DETECTOR, new OxygenDetectorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
-    public static final Block OXYGEN_STORAGE_MODULE = BLOCKS.registerWithItem(Constant.Block.OXYGEN_STORAGE_MODULE, new ResourceStorageBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.OXYGEN_STORAGE_MODULE)));
-    public static final Block FOOD_CANNER = BLOCKS.registerWithItem(Constant.Block.FOOD_CANNER, new FoodCannerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 5.0F).sound(SoundType.METAL).mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops()));
+    public static final Block CIRCUIT_FABRICATOR = BLOCKS.registerWithItem(Constant.Block.CIRCUIT_FABRICATOR, new ElectricGrillBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.CIRCUIT_FABRICATOR), GCStats.INTERACT_WITH_CIRCUIT_FABRICATOR));
+    public static final Block COMPRESSOR = BLOCKS.registerWithItem(Constant.Block.COMPRESSOR, new CompressorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().lightLevel(state -> state.getValue(CompressorBlock.LIT) ? 13 : 0), GCStats.INTERACT_WITH_COMPRESSOR));
+    public static final Block ELECTRIC_COMPRESSOR = BLOCKS.registerWithItem(Constant.Block.ELECTRIC_COMPRESSOR, new ElectricGrillBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.ELECTRIC_COMPRESSOR), GCStats.INTERACT_WITH_ELECTRIC_COMPRESSOR));
+    public static final Block COAL_GENERATOR = BLOCKS.registerWithItem(Constant.Block.COAL_GENERATOR, new CoalGeneratorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().lightLevel(state -> state.getValue(CoalGeneratorBlock.LIT) ? 13 : 0), GCStats.INTERACT_WITH_COAL_GENERATOR));
+    public static final Block BASIC_SOLAR_PANEL = BLOCKS.registerWithItem(Constant.Block.BASIC_SOLAR_PANEL, SimpleMultiBlockMachineBlock.create(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.BASIC_SOLAR_PANEL), GCStats.INTERACT_WITH_BASIC_SOLAR_PANEL, MultiBlockUtil.generateSolarPanelParts(), SOLAR_PANEL_PART));
+    public static final Block ADVANCED_SOLAR_PANEL = BLOCKS.registerWithItem(Constant.Block.ADVANCED_SOLAR_PANEL, SimpleMultiBlockMachineBlock.create(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.ADVANCED_SOLAR_PANEL), GCStats.INTERACT_WITH_ADVANCED_SOLAR_PANEL, MultiBlockUtil.generateSolarPanelParts(), SOLAR_PANEL_PART));
+    public static final Block ENERGY_STORAGE_MODULE = BLOCKS.registerWithItem(Constant.Block.ENERGY_STORAGE_MODULE, new ResourceStorageBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.ENERGY_STORAGE_MODULE), GCStats.INTERACT_WITH_ENERGY_STORAGE_MODULE));
+    public static final Block ELECTRIC_FURNACE = BLOCKS.registerWithItem(Constant.Block.ELECTRIC_FURNACE, new CookingMachineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.ELECTRIC_FURNACE), GCStats.INTERACT_WITH_ELECTRIC_FURNACE));
+    public static final Block ELECTRIC_ARC_FURNACE = BLOCKS.registerWithItem(Constant.Block.ELECTRIC_ARC_FURNACE, new CookingMachineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.ELECTRIC_ARC_FURNACE), GCStats.INTERACT_WITH_ELECTRIC_ARC_FURNACE));
+    public static final Block REFINERY = BLOCKS.registerWithItem(Constant.Block.REFINERY, new RefineryBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), GCStats.INTERACT_WITH_REFINERY));
+    public static final Block FUEL_LOADER = BLOCKS.registerWithItem(Constant.Block.FUEL_LOADER, new FuelLoaderBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), GCStats.INTERACT_WITH_FUEL_LOADER));
+    public static final Block OXYGEN_COLLECTOR = BLOCKS.registerWithItem(Constant.Block.OXYGEN_COLLECTOR, new OxygenCollectorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), GCStats.INTERACT_WITH_OXYGEN_COLLECTOR));
+    public static final Block OXYGEN_SEALER = BLOCKS.registerWithItem(Constant.Block.OXYGEN_SEALER, new SimpleMachineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.OXYGEN_SEALER), GCStats.INTERACT_WITH_OXYGEN_SEALER));
+    public static final Block OXYGEN_BUBBLE_DISTRIBUTOR = BLOCKS.registerWithItem(Constant.Block.OXYGEN_BUBBLE_DISTRIBUTOR, new SimpleMachineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.OXYGEN_BUBBLE_DISTRIBUTOR), GCStats.INTERACT_WITH_OXYGEN_BUBBLE_DISTRIBUTOR));
+    public static final Block OXYGEN_DECOMPRESSOR = BLOCKS.registerWithItem(Constant.Block.OXYGEN_DECOMPRESSOR, new SimpleMachineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.OXYGEN_DECOMPRESSOR), GCStats.INTERACT_WITH_OXYGEN_DECOMPRESSOR));
+    public static final Block OXYGEN_COMPRESSOR = BLOCKS.registerWithItem(Constant.Block.OXYGEN_COMPRESSOR, new SimpleMachineBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.OXYGEN_COMPRESSOR), GCStats.INTERACT_WITH_OXYGEN_COMPRESSOR));
+    public static final Block OXYGEN_DETECTOR = BLOCKS.registerWithItem(Constant.Block.OXYGEN_DETECTOR, new OxygenDetectorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), GCStats.INTERACT_WITH_OXYGEN_DETECTOR));
+    public static final Block OXYGEN_STORAGE_MODULE = BLOCKS.registerWithItem(Constant.Block.OXYGEN_STORAGE_MODULE, new ResourceStorageBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(3.0F, 5.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), Constant.id(Constant.Block.OXYGEN_STORAGE_MODULE), GCStats.INTERACT_WITH_OXYGEN_STORAGE_MODULE));
+    public static final Block FOOD_CANNER = BLOCKS.registerWithItem(Constant.Block.FOOD_CANNER, new FoodCannerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 5.0F).sound(SoundType.METAL).mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops(), GCStats.INTERACT_WITH_FOOD_CANNER));
 
     public static final Block AIRLOCK_CONTROLLER = BLOCKS.registerWithItem(Constant.Block.AIRLOCK_CONTROLLER, new AirlockControllerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK), Constant.id(Constant.Block.AIRLOCK_CONTROLLER)));
     public static final Block AIRLOCK_FRAME = BLOCKS.registerWithItem(Constant.Block.AIRLOCK_FRAME, new Block(BlockBehaviour.Properties.ofFullCopy(AIRLOCK_CONTROLLER)));
@@ -425,7 +470,7 @@ public class GCBlocks {
         return false;
     }
 
-    private static ToIntFunction<BlockState> litBlockEmission(int i) {
-        return blockState -> blockState.getValue(BlockStateProperties.LIT) ? i : 0;
+    private static ToIntFunction<BlockState> litBlockEmission(int intensity) {
+        return blockState -> blockState.getValue(BlockStateProperties.LIT) ? intensity : 0;
     }
 }

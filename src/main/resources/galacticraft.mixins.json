@@ -21,7 +21,6 @@
     "FireworkRocketItemMixin",
     "FlowingFluidMixin",
     "ItemEntityMixin",
-    "ItemStackMixin",
     "LevelMixin",
     "LivingEntityAccessor",
     "LivingEntityMixin",
@@ -33,7 +32,9 @@
     "PlayerMixin",
     "ServerLevelMixin",
     "ServerPlayerMixin",
-    "SpiderMixin"
+    "ShearsItemMixin",
+    "SpiderMixin",
+    "SwordItemMixin"
   ],
   "client": [
     "client.AbstractClientPlayerMixin",
@@ -52,6 +53,7 @@
     "client.FogRendererMixin",
     "client.GameRendererMixin",
     "client.HumanoidModelMixin",
+    "client.ItemBlockRenderTypesMixin",
     "client.ItemInHandRendererMixin",
     "client.LevelRendererMixin",
     "client.LightningBoltMixin",

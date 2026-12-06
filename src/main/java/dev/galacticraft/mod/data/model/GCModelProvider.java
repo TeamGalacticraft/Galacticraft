@@ -42,6 +42,8 @@ import dev.galacticraft.mod.content.block.machine.FuelLoaderBlock;
 import dev.galacticraft.mod.content.block.machine.ResourceStorageBlock;
 import dev.galacticraft.mod.content.block.special.ParachestBlock;
 import dev.galacticraft.mod.content.block.special.RocketWorkbench;
+import dev.galacticraft.mod.content.block.special.WebStringBlock;
+import dev.galacticraft.mod.content.block.special.WebTorchBlock;
 import dev.galacticraft.mod.content.block.special.launchpad.AbstractLaunchPad;
 import dev.galacticraft.mod.content.item.FluidCanisterItem;
 import dev.galacticraft.mod.content.item.GCItems;
@@ -181,8 +183,12 @@ public class GCModelProvider extends FabricModelProvider {
 
         generator.createTrivialCube(GCBlocks.SEALABLE_ALUMINUM_WIRE);
         generator.createTrivialCube(GCBlocks.HEAVY_SEALABLE_ALUMINUM_WIRE);
+        for (Block pipe : GCBlocks.SEALABLE_FLUID_PIPES.values()) {
+            generator.createTrivialCube(pipe);
+        }
         createLaunchPadBlock(GCBlocks.FUELING_PAD, generator);
         createLaunchPadBlock(GCBlocks.ROCKET_LAUNCH_PAD, generator);
+        this.createMagneticCraftingTable(generator);
         this.createRocketWorkbench(generator);
         generator.createNonTemplateModelBlock(GCBlocks.FALLEN_METEOR);
 
@@ -282,6 +288,8 @@ public class GCModelProvider extends FabricModelProvider {
 
         // MISC WORLD GEN
         this.createCavernousVines(generator);
+        createWebString(generator, GCBlocks.WEB_STRING);
+        createWebTorch(generator, GCBlocks.WEB_TORCH);
         this.createMoonShrubs(generator);
         this.createMoonWeed(generator);
         this.createMoonTangle(generator);
@@ -516,6 +524,31 @@ public class GCModelProvider extends FabricModelProvider {
         generator.skipAutoItemBlock(block);
     }
 
+    private static void createWebString(BlockModelGenerators generator, Block webString) {
+        ResourceLocation topModel = ModelLocationUtils.getModelLocation(GCBlocks.WEB_STRING, "_top");
+        ResourceLocation middleModel = ModelLocationUtils.getModelLocation(GCBlocks.WEB_STRING, "_middle");
+        ResourceLocation bottomModel = ModelLocationUtils.getModelLocation(GCBlocks.WEB_STRING, "_bottom");
+        ResourceLocation topBottomModel = ModelLocationUtils.getModelLocation(GCBlocks.WEB_STRING, "_top_bottom");
+
+        generator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(webString).with(PropertyDispatch.property(WebStringBlock.WebStringPart.WEB_STRING_PART)
+                .select(WebStringBlock.WebStringPart.TOP, Variant.variant().with(VariantProperties.MODEL, topModel))
+                .select(WebStringBlock.WebStringPart.MIDDLE, Variant.variant().with(VariantProperties.MODEL, middleModel))
+                .select(WebStringBlock.WebStringPart.BOTTOM, Variant.variant().with(VariantProperties.MODEL, bottomModel))
+                .select(WebStringBlock.WebStringPart.TOP_BOTTOM, Variant.variant().with(VariantProperties.MODEL, topBottomModel))
+        ));
+        generator.createSimpleFlatItemModel(webString, "_middle");
+    }
+
+    private static void createWebTorch(BlockModelGenerators generator, Block webTorch) {
+        ResourceLocation normalModel = ModelLocationUtils.getModelLocation(GCBlocks.WEB_TORCH);
+        ResourceLocation topModel = ModelLocationUtils.getModelLocation(GCBlocks.WEB_TORCH, "_top");
+
+        generator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(webTorch).with(PropertyDispatch.property(WebTorchBlock.TOP)
+                .generate(i -> Variant.variant().with(VariantProperties.MODEL, i ? topModel : normalModel))
+        ));
+        generator.createSimpleFlatItemModel(webTorch);
+    }
+
     private static void createWalkway(BlockModelGenerators generator, Block walkway, ResourceLocation pipeModel, ResourceLocation centerModel) {
         createWalkway(generator, walkway, pipeModel, centerModel, Constant.id("block/walkway"));
     }
@@ -612,6 +645,16 @@ public class GCModelProvider extends FabricModelProvider {
                 .build()
         );
 
+    }
+
+    private void createMagneticCraftingTable(BlockModelGenerators generator) {
+        var block = GCBlocks.MAGNETIC_CRAFTING_TABLE;
+        ResourceLocation model = ModelTemplates.CUBE_BOTTOM_TOP.create(block, TextureMapping.cubeBottomTop(block), generator.modelOutput);
+
+        generator.blockStateOutput.accept(
+                MultiVariantGenerator.multiVariant(block, Variant.variant().with(VariantProperties.MODEL, model))
+                        .with(generator.createColumnWithFacing())
+        );
     }
 
     private void createRocketWorkbench(BlockModelGenerators generator) {

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "web_string_part=bottom": {
+      "model": "galacticraft:block/web_string_bottom"
+    },
+    "web_string_part=middle": {
+      "model": "galacticraft:block/web_string_middle"
+    },
+    "web_string_part=top": {
+      "model": "galacticraft:block/web_string_top"
+    },
+    "web_string_part=top_bottom": {
+      "model": "galacticraft:block/web_string_top_bottom"
+    }
+  }
+}
