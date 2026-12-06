@@ -25,14 +25,21 @@ package dev.galacticraft.mod.network.c2s;
 import dev.galacticraft.impl.network.c2s.C2SPayload;
 import dev.galacticraft.mod.Constant;
 import dev.galacticraft.mod.content.entity.vehicle.RocketEntity;
+import dev.galacticraft.mod.screen.RocketMenu;
 import io.netty.buffer.ByteBuf;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public record OpenRocketPayload() implements C2SPayload {
     public static final OpenRocketPayload INSTANCE = new OpenRocketPayload();
@@ -42,23 +49,44 @@ public record OpenRocketPayload() implements C2SPayload {
 
     @Override
     public void handle(ServerPlayNetworking.@NotNull Context context) {
-        var player = context.player();
+        ServerPlayer player = context.player();
         var menu = player.containerMenu;
-        ItemStack carried = menu.getCarried();
 
-        if (!(player.getVehicle() instanceof RocketEntity rocket)) return;
+        if (player.getVehicle() instanceof RocketEntity rocket) {
+            ItemStack carried = menu.getCarried().copy();
 
-        // Return the cursor stack before opening the new menu.
-        if (!carried.isEmpty()) {
             menu.setCarried(ItemStack.EMPTY);
-            player.getInventory().placeItemBackInInventory(carried);
+            player.openMenu(new RocketMenuProvider(rocket, carried));
         }
-
-        player.openMenu(rocket);
     }
 
     @Override
     public @NotNull Type<? extends CustomPacketPayload> type() {
         return TYPE;
+    }
+
+    private record RocketMenuProvider(RocketEntity rocket, ItemStack carried) implements ExtendedScreenHandlerFactory<Integer> {
+
+        @Override
+        public @Nullable AbstractContainerMenu createMenu(int syncId, Inventory inventory, Player player) {
+            var menu = new RocketMenu(syncId, inventory, player, rocket);
+            menu.setCarried(carried);
+            return menu;
+        }
+
+        @Override
+        public Integer getScreenOpeningData(ServerPlayer serverPlayer) {
+            return rocket.getId();
+        }
+
+        @Override
+        public Component getDisplayName() {
+            return Component.empty();
+        }
+
+        @Override
+        public boolean shouldCloseCurrentScreen() {
+            return false;
+        }
     }
 }

@@ -23,10 +23,11 @@
 package dev.galacticraft.impl.internal.client.tabs;
 
 import dev.galacticraft.api.client.tabs.InventoryTabRegistry;
+import dev.galacticraft.mod.network.c2s.OpenVanillaInventoryPayload;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.network.protocol.game.ServerboundContainerClosePacket;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.InventoryMenu;
@@ -48,11 +49,15 @@ public class InventoryTabRegistryImpl implements InventoryTabRegistry {
 
             if (player == null) return;
 
-            // Send a close packet for the current GC menu, then switch the client back to its inventory menu.
             if (player.containerMenu != player.inventoryMenu) {
-                player.connection.send(new ServerboundContainerClosePacket(player.containerMenu.containerId));
+                ItemStack carried = player.containerMenu.getCarried().copy();
+
+                ClientPlayNetworking.send(OpenVanillaInventoryPayload.INSTANCE);
+
+                player.inventoryMenu.setCarried(carried);
                 player.containerMenu = player.inventoryMenu;
             }
+
             mc.setScreen(new InventoryScreen(player));
         }, player -> true, InventoryMenu.class);
     }
