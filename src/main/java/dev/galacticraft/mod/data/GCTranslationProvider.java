@@ -1396,6 +1396,7 @@ public class GCTranslationProvider extends TranslationProvider {
         this.stat(GCStats.INTERACT_WITH_OXYGEN_DETECTOR, "Interactions with Oxygen Detector");
         this.stat(GCStats.INTERACT_WITH_OXYGEN_STORAGE_MODULE, "Interactions with Oxygen Storage Module");
         this.stat(GCStats.INTERACT_WITH_FOOD_CANNER, "Interactions with Food Canner");
+        this.stat(GCStats.INTERACT_WITH_AIRLOCK_CONTROLLER, "Interactions with Airlock Controller");
     }
 
     protected void generateAdvancementsTranslations() {

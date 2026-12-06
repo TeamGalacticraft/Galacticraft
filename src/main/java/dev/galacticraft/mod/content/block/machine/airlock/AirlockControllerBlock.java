@@ -61,6 +61,9 @@ public class AirlockControllerBlock extends SimpleMachineBlock {
                     ResourceKey.codec(Registries.BLOCK_ENTITY_TYPE)
                             .fieldOf("factory")
                             .forGetter(block -> block.blockEntityTypeKey),
+                    ResourceLocation.CODEC
+                            .optionalFieldOf("interact_stat", null)
+                            .forGetter(block -> block.interactStat),
                     Codec.BOOL
                             .optionalFieldOf("structure_managed", false)
                             .forGetter(block -> block.structureManagedByDefault)
@@ -69,32 +72,27 @@ public class AirlockControllerBlock extends SimpleMachineBlock {
     private final ResourceKey<BlockEntityType<?>> blockEntityTypeKey;
     private final boolean structureManagedByDefault;
 
-    public AirlockControllerBlock(Properties properties, ResourceLocation blockEntityType) {
-        this(
-                properties,
-                ResourceKey.create(Registries.BLOCK_ENTITY_TYPE, blockEntityType),
-                false
-        );
-    }
-
     public AirlockControllerBlock(
             Properties properties,
             ResourceLocation blockEntityType,
+            @Nullable ResourceLocation interactStat,
             boolean structureManagedByDefault
     ) {
         this(
                 properties,
                 ResourceKey.create(Registries.BLOCK_ENTITY_TYPE, blockEntityType),
+                interactStat,
                 structureManagedByDefault
         );
     }
 
-    public AirlockControllerBlock(
+    protected AirlockControllerBlock(
             Properties properties,
             ResourceKey<BlockEntityType<?>> blockEntityTypeKey,
+            @Nullable ResourceLocation interactStat,
             boolean structureManagedByDefault
     ) {
-        super(properties, blockEntityTypeKey);
+        super(properties, blockEntityTypeKey, interactStat);
 
         this.blockEntityTypeKey = blockEntityTypeKey;
         this.structureManagedByDefault = structureManagedByDefault;
