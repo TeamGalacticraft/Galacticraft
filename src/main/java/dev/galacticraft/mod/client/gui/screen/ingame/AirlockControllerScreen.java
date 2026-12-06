@@ -49,11 +49,11 @@ import org.jetbrains.annotations.NotNull;
 
 public class AirlockControllerScreen extends MachineScreen<AirlockControllerBlockEntity, AirlockControllerMenu> {
 
-    private static final int PROXIMITY_FIELD_Y = 45;
-    private static final int KEYCARD_FIELD_Y = 65;
+    private static final int PROXIMITY_FIELD_Y = 50;
+    private static final int KEYCARD_FIELD_Y = 70;
     private static final int STATUS_LABEL_X = 90;
-    private static final int STATUS_LABEL_Y = 15;
-    private static final int ACCESS_BTN_Y = 25;
+    private static final int STATUS_LABEL_Y = 18;
+    private static final int ACCESS_BTN_Y = 29;
 
     private static final ResourceLocation MACHINELIB_PANELS =
             ResourceLocation.fromNamespaceAndPath("machinelib", "textures/gui/machine_panels.png");
@@ -94,7 +94,6 @@ public class AirlockControllerScreen extends MachineScreen<AirlockControllerBloc
     private static final int STRUCTURE_KEYCARD_Y = 89;
 
     private static final int IMAGE_HEIGHT = 176;
-    private static final int TITLE_LABEL_X = 90;
 
     private static final int PROXIMITY_MIN = 0;
     private static final int PROXIMITY_MAX = 5;
@@ -111,14 +110,12 @@ public class AirlockControllerScreen extends MachineScreen<AirlockControllerBloc
 
     public AirlockControllerScreen(AirlockControllerMenu menu, Inventory inventory, Component title) {
         super(menu, title, Constant.AirlockController.SCREEN_TEXTURE);
+        this.imageHeight = IMAGE_HEIGHT;
     }
 
     @Override
     protected void init() {
         super.init();
-
-        this.imageHeight = IMAGE_HEIGHT;
-        this.titleLabelX = TITLE_LABEL_X;
 
         this.proximityField = new EditBox(this.font, 0, 0, FIELD_WIDTH, FIELD_HEIGHT, Component.empty());
         this.proximityField.setValue(String.valueOf(this.menu.proximityOpen));
@@ -565,19 +562,6 @@ public class AirlockControllerScreen extends MachineScreen<AirlockControllerBloc
 
         ClientPlayNetworking.send(new AirlockSetKeycardOpenSecondsPayload((byte) seconds));
         this.playButtonSound();
-    }
-
-    @Override
-    protected void drawTitle(@NotNull GuiGraphics graphics) {
-        drawCenteredString(
-                graphics,
-                this.font,
-                this.title,
-                this.titleLabelX,
-                this.titleLabelY,
-                0xFF404040,
-                false
-        );
     }
 
     public void drawCenteredString(

@@ -53,7 +53,7 @@ public class AirlockControllerMenu extends MachineMenu<AirlockControllerBlockEnt
     }
 
     public AirlockControllerMenu(int syncId, Inventory inventory, BlockPos pos) {
-        super(GCMenuTypes.AIRLOCK_CONTROLLER_MENU, syncId, inventory, pos, 8, 89);
+        super(GCMenuTypes.AIRLOCK_CONTROLLER_MENU, syncId, inventory, pos, 8, 94);
     }
 
     @Override
