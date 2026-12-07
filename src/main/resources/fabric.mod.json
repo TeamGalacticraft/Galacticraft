@@ -136,15 +136,15 @@
       }
     },
     {
-      "name": "AlexIIL",
-      "contact": {
-        "homepage": "https://github.com/AlexIIL"
-      }
-    },
-    {
       "name": "Jamiscus",
       "contact": {
         "homepage": "https://github.com/Jamiscus"
+      }
+    },
+    {
+      "name": "AlexIIL",
+      "contact": {
+        "homepage": "https://github.com/AlexIIL"
       }
     },
     {
@@ -172,27 +172,15 @@
       }
     },
     {
-      "name": "emsar69",
-      "contact": {
-        "homepage": "https://github.com/emsar69"
-      }
-    },
-    {
       "name": "MaverXka",
       "contact": {
         "homepage": "https://github.com/MaverXka"
       }
     },
     {
-      "name": "Dragon-Seeker",
+      "name": "emsar69",
       "contact": {
-        "homepage": "https://github.com/Dragon-Seeker"
-      }
-    },
-    {
-      "name": "LeMayday",
-      "contact": {
-        "homepage": "https://github.com/LeMayday"
+        "homepage": "https://github.com/emsar69"
       }
     },
     {
@@ -208,15 +196,21 @@
       }
     },
     {
-      "name": "christopherweinhardt",
+      "name": "ScottRox",
       "contact": {
-        "homepage": "https://github.com/christopherweinhardt"
+        "homepage": "https://github.com/ScottRox"
       }
     },
     {
-      "name": "JunePrimavera",
+      "name": "LeMayday",
       "contact": {
-        "homepage": "https://github.com/JunePrimavera"
+        "homepage": "https://github.com/LeMayday"
+      }
+    },
+    {
+      "name": "Dragon-Seeker",
+      "contact": {
+        "homepage": "https://github.com/Dragon-Seeker"
       }
     },
     {
@@ -226,33 +220,21 @@
       }
     },
     {
-      "name": "benreid24",
-      "contact": {
-        "homepage": "https://github.com/benreid24"
-      }
-    },
-    {
       "name": "claude",
       "contact": {
         "homepage": "https://github.com/claude"
       }
     },
     {
-      "name": "thackerdynasty",
+      "name": "Zurfo",
       "contact": {
-        "homepage": "https://github.com/thackerdynasty"
+        "homepage": "https://github.com/Zurfo"
       }
     },
     {
-      "name": "IMS212",
+      "name": "Geolykt",
       "contact": {
-        "homepage": "https://github.com/IMS212"
-      }
-    },
-    {
-      "name": "CoderFroty",
-      "contact": {
-        "homepage": "https://github.com/CoderFroty"
+        "homepage": "https://github.com/Geolykt"
       }
     },
     {
@@ -268,27 +250,21 @@
       }
     },
     {
-      "name": "marquito73",
-      "contact": {
-        "homepage": "https://github.com/marquito73"
-      }
-    },
-    {
-      "name": "Geolykt",
-      "contact": {
-        "homepage": "https://github.com/Geolykt"
-      }
-    },
-    {
-      "name": "Codetoil",
-      "contact": {
-        "homepage": "https://github.com/Codetoil"
-      }
-    },
-    {
       "name": "Domza64",
       "contact": {
         "homepage": "https://github.com/Domza64"
+      }
+    },
+    {
+      "name": "GalacticraftDev",
+      "contact": {
+        "homepage": "https://github.com/GalacticraftDev"
+      }
+    },
+    {
+      "name": "IMS212",
+      "contact": {
+        "homepage": "https://github.com/IMS212"
       }
     },
     {
@@ -298,15 +274,45 @@
       }
     },
     {
-      "name": "ScottRox",
+      "name": "Codetoil",
       "contact": {
-        "homepage": "https://github.com/ScottRox"
+        "homepage": "https://github.com/Codetoil"
       }
     },
     {
-      "name": "GalacticraftDev",
+      "name": "CoderFroty",
       "contact": {
-        "homepage": "https://github.com/GalacticraftDev"
+        "homepage": "https://github.com/CoderFroty"
+      }
+    },
+    {
+      "name": "christopherweinhardt",
+      "contact": {
+        "homepage": "https://github.com/christopherweinhardt"
+      }
+    },
+    {
+      "name": "thackerdynasty",
+      "contact": {
+        "homepage": "https://github.com/thackerdynasty"
+      }
+    },
+    {
+      "name": "JunePrimavera",
+      "contact": {
+        "homepage": "https://github.com/JunePrimavera"
+      }
+    },
+    {
+      "name": "benreid24",
+      "contact": {
+        "homepage": "https://github.com/benreid24"
+      }
+    },
+    {
+      "name": "marquito73",
+      "contact": {
+        "homepage": "https://github.com/marquito73"
       }
     }
   ],
