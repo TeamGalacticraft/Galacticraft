@@ -20,11 +20,11 @@
  * SOFTWARE.
  */
 
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
 import groovy.json.JsonOutput
 import groovy.json.JsonParserType
 import groovy.json.JsonSlurper
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 
 // Build Info
 val isCi = (System.getenv("CI") ?: "false") == "true"
