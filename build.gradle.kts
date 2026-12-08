@@ -22,6 +22,9 @@
 
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import groovy.json.JsonOutput
+import groovy.json.JsonParserType
+import groovy.json.JsonSlurper
 
 // Build Info
 val isCi = (System.getenv("CI") ?: "false") == "true"
@@ -293,10 +296,20 @@ tasks.processResources {
 
     // Minify json resources (https://stackoverflow.com/a/41029113)
     doLast {
-        val jsonSlurper = groovy.json.JsonSlurper().setType(groovy.json.JsonParserType.LAX)
+        val jsonSlurper = JsonSlurper().setType(JsonParserType.LAX)
         fileTree(mapOf("dir" to outputs.files.asPath, "includes" to listOf("**/*.json", "**/*.mcmeta"))).forEach {
-            groovy.json.JsonOutput.toJson(jsonSlurper.parse(it))
+            JsonOutput.toJson(jsonSlurper.parse(it))
         }
+
+        val fabricModJson = outputs.files.asPath + "/fabric.mod.json"
+        val source = jsonSlurper.parse(file(fabricModJson)) as Map<*, *>
+        val contributors = jsonSlurper.parse(file("contributors.json")) as Map<*, *>
+
+        // Merge the list of contributors into the output fabric.mod.json file
+        val merged = source + contributors
+        file(fabricModJson).writeText(
+            JsonOutput.prettyPrint(JsonOutput.toJson(merged))
+        )
     }
 }
 
