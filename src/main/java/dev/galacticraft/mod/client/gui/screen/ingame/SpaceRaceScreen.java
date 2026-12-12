@@ -26,7 +26,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import dev.galacticraft.impl.network.c2s.FlagDataPayload;
 import dev.galacticraft.impl.network.c2s.TeamNamePayload;
 import dev.galacticraft.mod.Constant;
-import dev.galacticraft.mod.Galacticraft;
+import dev.galacticraft.mod.GalacticraftClient;
 import dev.galacticraft.mod.util.Translations;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.ByteBufAllocator;
@@ -177,7 +177,7 @@ public class SpaceRaceScreen extends Screen {
         int maxWidth = (int) (this.width - (getXMargins() * 1.5D));
         int maxHeight = (int) (this.height - (getYMargins() * 1.5D));
 
-        if (Galacticraft.CONFIG.disableSpaceRaceScreenAnimation()) {
+        if (GalacticraftClient.CONFIG.disableSpaceRaceScreenAnimation()) {
             this.animationCompleted = true;
             this.backgroundWidth = maxWidth;
             this.backgroundHeight = maxHeight;

@@ -37,7 +37,7 @@ import dev.galacticraft.api.universe.galaxy.Galaxy;
 import dev.galacticraft.api.universe.position.CelestialPosition;
 import dev.galacticraft.impl.universe.celestialbody.type.SatelliteType;
 import dev.galacticraft.impl.universe.position.config.SatelliteConfig;
-import dev.galacticraft.mod.Galacticraft;
+import dev.galacticraft.mod.GalacticraftClient;
 import dev.galacticraft.mod.client.util.Graphics;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -167,7 +167,7 @@ public class CelestialScreen extends Screen implements ClientSatelliteAccessor.S
 
     protected float getZoomAdvanced() {
         float scale;
-        if (!Galacticraft.CONFIG.disableCelestialMapAnimations() && this.ticksTotalF < 30.0F) {
+        if (!GalacticraftClient.CONFIG.disableCelestialMapAnimations() && this.ticksTotalF < 30.0F) {
             scale = Mth.clamp(this.ticksTotalF / 30.0F, 0.0F, 1.0F);
             return Mth.lerp(Mth.sqrt(scale), -0.75F, 0.0F);
         }
@@ -175,7 +175,7 @@ public class CelestialScreen extends Screen implements ClientSatelliteAccessor.S
         if (this.selectedBody == null || this.selectionState != EnumSelection.ZOOMED) {
             if (this.doneZooming) return this.zoom;
 
-            if (Galacticraft.CONFIG.disableCelestialMapAnimations()) {
+            if (GalacticraftClient.CONFIG.disableCelestialMapAnimations()) {
                 this.zoom = this.preSelectZoom;
                 this.ticksSinceUnselectionF = -1.0F;
                 this.doneZooming = true;
@@ -193,7 +193,7 @@ public class CelestialScreen extends Screen implements ClientSatelliteAccessor.S
         }
 
         if (!this.doneZooming) {
-            if (Galacticraft.CONFIG.disableCelestialMapAnimations()) {
+            if (GalacticraftClient.CONFIG.disableCelestialMapAnimations()) {
                 this.doneZooming = true;
                 return 12.0F + this.planetZoom;
             }
@@ -211,7 +211,7 @@ public class CelestialScreen extends Screen implements ClientSatelliteAccessor.S
     protected Vec2 getTranslationAdvanced(float delta) {
         if (this.selectedBody == null) {
             if (this.ticksSinceUnselectionF > 0.0F) {
-                if (Galacticraft.CONFIG.disableCelestialMapAnimations()) {
+                if (GalacticraftClient.CONFIG.disableCelestialMapAnimations()) {
                     this.ticksSinceUnselectionF = 0.0F;
                     return this.preSelectPosition;
                 }
@@ -242,7 +242,7 @@ public class CelestialScreen extends Screen implements ClientSatelliteAccessor.S
 
         Vector3f celestialBodyPosition = this.getCelestialBodyPosition(this.selectedBody, delta);
 
-        if (Galacticraft.CONFIG.disableCelestialMapAnimations()) {
+        if (GalacticraftClient.CONFIG.disableCelestialMapAnimations()) {
             return new Vec2(celestialBodyPosition.x(), celestialBodyPosition.y());
         }
 
@@ -487,7 +487,7 @@ public class CelestialScreen extends Screen implements ClientSatelliteAccessor.S
             float scale = 0.0F;
             int size = 0;
             int color = 0;
-            float colMod = Galacticraft.CONFIG.disableCelestialMapAnimations() || (this.getZoomAdvanced() >= 4.9F) ? 1.0F : (Mth.sin(this.ticksSinceSelectionF * 0.5F) * 0.5F + 0.5F);
+            float colMod = GalacticraftClient.CONFIG.disableCelestialMapAnimations() || (this.getZoomAdvanced() >= 4.9F) ? 1.0F : (Mth.sin(this.ticksSinceSelectionF * 0.5F) * 0.5F + 0.5F);
             switch (this.selectionState) {
                 case SELECTED -> {
                     scale = 1.0F / 15.0F;
@@ -495,7 +495,7 @@ public class CelestialScreen extends Screen implements ClientSatelliteAccessor.S
                     color = FastColor.ARGB32.color((int) (255.0F * colMod), 255, 255, 0);
                 }
                 case ZOOMED -> {
-                    if (Galacticraft.CONFIG.disableCelestialMapAnimations()) {
+                    if (GalacticraftClient.CONFIG.disableCelestialMapAnimations()) {
                         scale = 0.6F / (this.zoom + 1.0F + this.planetZoom);
                     } else {
                         scale = Math.max(0.6F, 15.0F / this.ticksSinceSelectionF) / (this.zoom + 1.0F - this.planetZoom);
@@ -518,7 +518,7 @@ public class CelestialScreen extends Screen implements ClientSatelliteAccessor.S
         assert this.minecraft != null;
         assert this.minecraft.level != null;
 
-        boolean disabled = Galacticraft.CONFIG.disableCelestialMapAnimations();
+        boolean disabled = GalacticraftClient.CONFIG.disableCelestialMapAnimations();
         long time = disabled ? 0L : this.minecraft.level.getGameTime();
         float partialTick = disabled ? 0.0F : delta;
 
@@ -654,7 +654,7 @@ public class CelestialScreen extends Screen implements ClientSatelliteAccessor.S
         if (this.isGrandchildBody(body)) {
             boolean selected = body == this.selectedBody || (body.parentValue(this.celestialBodies) == this.selectedBody && this.selectionState != EnumSelection.SELECTED);
 
-            boolean ready = Galacticraft.CONFIG.disableCelestialMapAnimations() || this.lastSelectedBody != null || this.ticksSinceSelectionF > 35.0F;
+            boolean ready = GalacticraftClient.CONFIG.disableCelestialMapAnimations() || this.lastSelectedBody != null || this.ticksSinceSelectionF > 35.0F;
 
             boolean isSibling = this.getSiblings(this.selectedBody).contains(body);
             boolean isPossible = (!this.isSatellite(body) || ((Satellite) body.type()).ownershipData(body.config()).canAccess(Objects.requireNonNull(this.minecraft).player));
@@ -662,7 +662,7 @@ public class CelestialScreen extends Screen implements ClientSatelliteAccessor.S
             if ((!selected && !isSibling) || !isPossible) {
                 alpha = 0.0F;
             } else if (this.isZoomed() && (!selected || !ready) && !isSibling) {
-                if (Galacticraft.CONFIG.disableCelestialMapAnimations()) {
+                if (GalacticraftClient.CONFIG.disableCelestialMapAnimations()) {
                     alpha = 1.0F;
                 } else {
                     alpha = Mth.clamp((this.ticksSinceSelectionF - 30.0F) / 15.0F, 0.0F, 1.0F);
@@ -677,7 +677,7 @@ public class CelestialScreen extends Screen implements ClientSatelliteAccessor.S
                 if (this.lastSelectedBody != null || isChildSelected) {
                     alpha = 0.0F;
                 } else {
-                    if (Galacticraft.CONFIG.disableCelestialMapAnimations()) {
+                    if (GalacticraftClient.CONFIG.disableCelestialMapAnimations()) {
                         alpha = 0.0F;
                     } else {
                         alpha = 1.0F - Math.min(this.ticksSinceSelectionF / 25.0F, 1.0F);
