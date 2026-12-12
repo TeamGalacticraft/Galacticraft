@@ -39,7 +39,7 @@ public class ClientConfigImpl implements ClientConfig {
 
     private boolean hideAlphaWarning = false;
     private boolean enableCreativeGearInv = true;
-    private boolean squareCannedFood = false;
+    private boolean squareCannedFood = true;
     private boolean disableSpaceRaceScreenAnimation = false;
     private boolean disableRocketShake = false;
     private boolean disableInvalidOxygenFlashing = false;

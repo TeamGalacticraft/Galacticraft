@@ -158,7 +158,7 @@ public class ConfigScreen implements ConfigScreenFactory<Screen> {
                 clientConfig.squareCannedFood())
                 .setTooltip(tooltipSingular.apply(Translations.Config.SQUARE_CANNED_FOOD))
                 .setSaveConsumer(clientConfig::setSquareCannedFood)
-                .setDefaultValue(false)
+                .setDefaultValue(true)
                 .build()
         );
 
