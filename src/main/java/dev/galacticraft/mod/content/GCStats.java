@@ -59,7 +59,7 @@ public class GCStats {
     public static final ResourceLocation INTERACT_WITH_OXYGEN_DETECTOR = register("interact_with_oxygen_detector", StatFormatter.DEFAULT);
     public static final ResourceLocation INTERACT_WITH_OXYGEN_STORAGE_MODULE = register("interact_with_oxygen_storage_module", StatFormatter.DEFAULT);
     public static final ResourceLocation INTERACT_WITH_FOOD_CANNER = register("interact_with_food_canner", StatFormatter.DEFAULT);
-    // TODO: Airlock Controllers
+    public static final ResourceLocation INTERACT_WITH_AIRLOCK_CONTROLLER = register("interact_with_airlock_controller", StatFormatter.DEFAULT);
 
     public static ResourceLocation register(String id, StatFormatter formatter) {
         ResourceLocation resourceLocation = Constant.id(id);
