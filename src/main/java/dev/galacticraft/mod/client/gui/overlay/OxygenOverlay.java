@@ -27,7 +27,7 @@ import dev.galacticraft.api.gas.Gases;
 import dev.galacticraft.machinelib.api.util.StorageHelper;
 import dev.galacticraft.machinelib.client.api.util.GraphicsUtil;
 import dev.galacticraft.mod.Constant;
-import dev.galacticraft.mod.Galacticraft;
+import dev.galacticraft.mod.GalacticraftClient;
 import dev.galacticraft.mod.content.entity.vehicle.LanderEntity;
 import dev.galacticraft.mod.util.Translations;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
@@ -98,7 +98,7 @@ public class OxygenOverlay {
                         graphics.pose().translate(-offset, 0.0F, 0.0F);
 
                         int alpha;
-                        if (Galacticraft.CONFIG.disableInvalidOxygenFlashing()) {
+                        if (GalacticraftClient.CONFIG.disableInvalidOxygenFlashing()) {
                             alpha = 205;
                         } else {
                             alpha = (int) (200 * (Math.sin(tickCount) * 0.5F + 0.5F)) + 5;

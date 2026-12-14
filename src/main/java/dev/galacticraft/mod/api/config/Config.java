@@ -25,8 +25,6 @@ package dev.galacticraft.mod.api.config;
 import java.util.List;
 
 public interface Config {
-    boolean isAlphaWarningHidden();
-
     boolean isDebugLogEnabled();
 
     long wireTransferLimit();
@@ -73,8 +71,6 @@ public interface Config {
 
     long foodCannerEnergyConsumptionRate();
 
-    boolean squareCannedFood();
-
     long fluidCanisterCapacity();
 
     long smallOxygenTankCapacity();
@@ -100,16 +96,6 @@ public interface Config {
     double bossHealthMultiplier();
 
     boolean enableGcHouston();
-
-    boolean enableCreativeGearInv();
-
-    boolean disableSpaceRaceScreenAnimation();
-
-    boolean disableRocketShake();
-
-    boolean disableInvalidOxygenFlashing();
-
-    boolean disableCelestialMapAnimations();
 
     boolean enableSpaceStationCreation();
 
