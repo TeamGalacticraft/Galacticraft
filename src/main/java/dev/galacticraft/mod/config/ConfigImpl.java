@@ -76,7 +76,6 @@ public class ConfigImpl implements Config {
     private float meteorSpawnMultiplier = 1.0f;
     private double bossHealthMultiplier = 1.0;
     private boolean enableGcHouston = true;
-    private boolean enableCreativeGearInv = true;
     private boolean enableSpaceStationCreation = true;
 
     private List<String> disabledCelestialScreenDimensions = new ArrayList<>();
