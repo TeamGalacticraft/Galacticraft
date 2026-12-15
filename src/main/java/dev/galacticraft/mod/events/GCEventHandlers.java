@@ -22,11 +22,13 @@
 
 package dev.galacticraft.mod.events;
 
+import dev.galacticraft.api.accessor.SatelliteAccessor;
 import dev.galacticraft.api.registry.AcidTransformItemRegistry;
 import dev.galacticraft.api.registry.ExtinguishableBlockRegistry;
 import dev.galacticraft.api.universe.celestialbody.CelestialBody;
 import dev.galacticraft.api.universe.celestialbody.landable.Landable;
 import dev.galacticraft.api.universe.celestialbody.landable.teleporter.CelestialTeleporter;
+import dev.galacticraft.impl.network.s2c.AddSatellitePayload;
 import dev.galacticraft.impl.network.s2c.GearInvPayload;
 import dev.galacticraft.mod.Constant;
 import dev.galacticraft.mod.Galacticraft;
@@ -42,6 +44,7 @@ import dev.galacticraft.mod.network.c2s.CapeSelectionPayload;
 import dev.galacticraft.mod.network.s2c.FootprintRemovedPacket;
 import dev.galacticraft.mod.util.Translations;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
@@ -67,10 +70,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.Collection;
+
 public class GCEventHandlers {
     public static void init() {
         GCSleepEventHandlers.init();
         GCInteractionEventHandlers.init();
+
+        ServerPlayerEvents.JOIN.register(GCEventHandlers::syncGalacticraftData);
 
         ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register(GCEventHandlers::onPlayerChangeWorld);
         ServerTickEvents.END_WORLD_TICK.register(GCEventHandlers::onWorldTick);
@@ -89,6 +96,28 @@ public class GCEventHandlers {
 
         ServerLifecycleEvents.SERVER_STOPPED.register(GCConfigUtil::clearServer);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> PipeNetworkImpl.clearDisplayedFluids());
+    }
+
+    private static void syncGalacticraftData(ServerPlayer player) {
+        Container inventory = player.galacticraft$getGearInv();
+        ItemStack[] stacks = new ItemStack[inventory.getContainerSize()];
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            stacks[i] = inventory.getItem(i);
+        }
+        GearInvPayload gearInvPayload = new GearInvPayload(player.getId(), stacks);
+
+        Collection<ServerPlayer> tracking = PlayerLookup.tracking(player);
+        if (!tracking.contains(player)) {
+            ServerPlayNetworking.send(player, gearInvPayload);
+        }
+        for (ServerPlayer remote : tracking) {
+            ServerPlayNetworking.send(remote, gearInvPayload);
+        }
+
+        // Sync the list of satellites with new players
+        ((SatelliteAccessor) player.server).galacticraft$getSatellites().forEach((id, satellite) -> {
+            ServerPlayNetworking.send(player, new AddSatellitePayload(satellite.config(), false));
+        });
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
@@ -152,7 +181,7 @@ public class GCEventHandlers {
                 );
     }
 
-    public static void onPlayerChangeWorld(ServerPlayer player, ServerLevel origin, ServerLevel destination) {
+    private static void onPlayerChangeWorld(ServerPlayer player, ServerLevel origin, ServerLevel destination) {
         // Send gear inventory to player
         Container inv = player.galacticraft$getGearInv();
         ItemStack[] stacks = new ItemStack[inv.getContainerSize()];
@@ -164,7 +193,7 @@ public class GCEventHandlers {
         ServerPlayNetworking.send(player, packet);
     }
 
-    public static void onWorldTick(ServerLevel level) {
+    private static void onWorldTick(ServerLevel level) {
         FootprintManager footprintManager = level.galacticraft$getFootprintManager();
         if (!footprintManager.footprintBlockChanges.isEmpty()) {
             for (GlobalPos targetPoint : footprintManager.footprintBlockChanges) {
@@ -181,7 +210,7 @@ public class GCEventHandlers {
         level.galacticraft$getSealerManager().tick();
     }
 
-    public static void onServerTick(MinecraftServer server) {
+    private static void onServerTick(MinecraftServer server) {
         // throw meteors around players
         PlayerLookup.all(server).forEach(player -> {
             ServerLevel level = player.serverLevel();
