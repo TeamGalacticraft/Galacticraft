@@ -733,6 +733,7 @@
   "config.galacticraft.server_side_dimension": "Server Side Dimension Config",
   "config.galacticraft.title": "Galacticraft Config",
   "config.waila.plugin_galacticraft": "Galacticraft",
+  "config.waila.plugin_galacticraft.fuel_level.enabled": "Show Fuel Tank Levels",
   "config.waila.plugin_galacticraft.oxygen_level.enabled": "Show Oxygen Tank Levels",
   "death.attack.crash_landing": "%s came in too hot",
   "death.attack.meteor_strike": "%s was struck by a meteor",

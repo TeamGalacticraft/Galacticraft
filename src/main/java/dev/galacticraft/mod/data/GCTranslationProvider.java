@@ -1326,6 +1326,7 @@ public class GCTranslationProvider extends TranslationProvider {
 
     protected void generateWailaTranslations() {
         this.add(Waila.PLUGIN_GALACTICRAFT, "Galacticraft");
+        this.add(Waila.SHOW_FUEL_LEVEL, "Show Fuel Tank Levels");
         this.add(Waila.SHOW_OXYGEN_LEVEL, "Show Oxygen Tank Levels");
         this.add(Waila.OXYGEN_TANK_LABEL, "O₂ Tank %s");
     }
