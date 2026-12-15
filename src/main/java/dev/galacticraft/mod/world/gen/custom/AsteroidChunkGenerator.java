@@ -31,7 +31,7 @@ import dev.galacticraft.api.perlin.generator.Gradient;
 import dev.galacticraft.api.vector.BlockVec3;
 import dev.galacticraft.mod.content.GCBlocks;
 import dev.galacticraft.mod.world.gen.base.MapGenAbandonedBase;
-import net.minecraft.client.Minecraft;
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
@@ -486,19 +486,9 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
 
     @Override
     public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState noiseConfig, StructureManager structureAccessor, ChunkAccess chunk) {
-        CompletableFuture<ChunkAccess> future = new CompletableFuture<>();
-
-        Minecraft.getInstance().submit(() -> {
-            try {
-                // This operation will now run on Minecraft's main thread
-                ChunkAccess result = generateChunkData(blender, noiseConfig, structureAccessor, chunk);
-                future.complete(result);
-            } catch (Exception e) {
-                future.completeExceptionally(e);
-            }
-        });
-
-        return future;
+        return CompletableFuture.supplyAsync(Util.wrapThreadWithTaskName("asteroid_fill_noise",
+                () -> generateChunkData(blender, noiseConfig, structureAccessor, chunk)
+        ), Util.backgroundExecutor());
     }
 
     public void resetBase() {
@@ -563,7 +553,7 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
         return 1.0F - n / 1073741824.0F;
     }
 
-    public void addAsteroid(int x, int y, int z, int size, int core) {
+    public synchronized void addAsteroid(int x, int y, int z, int size, int core) {
         AsteroidData coords = new AsteroidData(x, y, z, size, core);
         if (!this.asteroids.contains(coords)) {
             if (this.dataNotLoaded) {
@@ -576,7 +566,7 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
         }
     }
 
-    private void addToNBT(CompoundTag nbt, AsteroidData coords) {
+    private synchronized void addToNBT(CompoundTag nbt, AsteroidData coords) {
         ListTag coordList = nbt.getList("coords", 10);
         CompoundTag tag = new CompoundTag();
         coords.writeToNBT(tag);
@@ -588,8 +578,7 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
         this.setData(dataFile, datafile);
     }
 
-
-    private void writeToNBT(CompoundTag nbt) {
+    private synchronized void writeToNBT(CompoundTag nbt) {
         ListTag coordList = new ListTag();
         for (AsteroidData coords : this.asteroids) {
             CompoundTag tag = new CompoundTag();
