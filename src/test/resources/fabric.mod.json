@@ -43,9 +43,10 @@
       "dev.galacticraft.mod.gametest.machine.RefineryTestSuite",
       "dev.galacticraft.mod.gametest.ExtinguishableTestSuite",
       "dev.galacticraft.mod.gametest.MagneticCraftingTableTestSuite",
+      "dev.galacticraft.mod.gametest.RocketTestSuite",
       "dev.galacticraft.mod.gametest.PipeTestSuite",
       "dev.galacticraft.mod.gametest.WireTestSuite",
-      "dev.galacticraft.mod.gametest.RocketTestSuite"
+      "dev.galacticraft.mod.gametest.ReloadNetworkTestSuite"
     ]
   },
   "custom": {
