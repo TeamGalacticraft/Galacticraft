@@ -34,7 +34,9 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import team.reborn.energy.api.EnergyStorage;
@@ -55,8 +57,8 @@ public class ReloadNetworkTestSuite implements GalacticraftGameTest {
 
     @GameTest(template = EMPTY_STRUCTURE)
     public void wirePlaneLoadTest(GameTestHelper context) {
-        List<BlockPos> plane = new ArrayList<>();
-        for (int x = 0; x < 4; x++) for (int z = 0; z < 4; z++) plane.add(new BlockPos(x, 1, z));
+        List<BlockPos> plane = BlockPos.betweenClosedStream(1, 1, 1, 4, 4, 1)
+                .map(BlockPos::immutable).toList();
         place(context, plane, GCBlocks.ALUMINUM_WIRE);
         this.loadAndCheckWires(context, List.of(plane));
     }
@@ -111,7 +113,7 @@ public class ReloadNetworkTestSuite implements GalacticraftGameTest {
         for (List<BlockPos> group : groups) {
             WireNetwork network = null;
             for (BlockPos pos : group) {
-                Wire wire = (Wire) context.getBlockEntity(pos);
+                Wire wire = context.getBlockEntity(pos);
                 // Networks are built when they are needed, so a group may not have one yet
                 WireNetwork wireNetwork = wire.getNetwork();
                 if (wireNetwork == null) {
@@ -132,18 +134,21 @@ public class ReloadNetworkTestSuite implements GalacticraftGameTest {
         context.succeed();
     }
 
-    private static List<BlockPos> line(int z, int length) {
-        List<BlockPos> line = new ArrayList<>();
-        for (int x = 0; x < length; x++) line.add(new BlockPos(x, 1, z));
+    private static List<BlockPos> line(int y, int length) {
+        List<BlockPos> line = new ArrayList<>(length);
+        for (int x = 0; x < length; x++) {
+            line.add(new BlockPos(x, y, 1));
+        }
         return line;
     }
 
     private static void place(GameTestHelper context, List<BlockPos> positions, Block block) {
+        // Use a player to place the pipes/wires (against the wall
+        // of the test structure) so that they connect properly
+        Player player = context.makeMockPlayer(GameType.DEFAULT_MODE);
+        ItemStack stack = new ItemStack(block);
         for (BlockPos pos : positions) {
-            context.setBlock(pos, block);
-            // Like a player placing it, so it knows its connections
-            BlockPos absolute = context.absolutePos(pos);
-            block.setPlacedBy(context.getLevel(), absolute, context.getLevel().getBlockState(absolute), null, ItemStack.EMPTY);
+            context.placeAt(player, stack, pos.north(), Direction.SOUTH);
         }
     }
 
