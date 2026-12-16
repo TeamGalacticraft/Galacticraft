@@ -46,7 +46,7 @@
       "dev.galacticraft.mod.gametest.RocketTestSuite",
       "dev.galacticraft.mod.gametest.PipeTestSuite",
       "dev.galacticraft.mod.gametest.WireTestSuite",
-      "dev.galacticraft.mod.gametest.NetworkLoadTestSuite"
+      "dev.galacticraft.mod.gametest.ReloadNetworkTestSuite"
     ]
   },
   "custom": {

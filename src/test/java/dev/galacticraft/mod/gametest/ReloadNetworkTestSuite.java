@@ -45,7 +45,7 @@ import java.util.List;
 /**
  * Tests that wire and pipe networks are built correctly when a chunk with them is loaded.
  */
-public class NetworkLoadTestSuite implements GalacticraftGameTest {
+public class ReloadNetworkTestSuite implements GalacticraftGameTest {
     @GameTest(template = EMPTY_STRUCTURE)
     public void wireLineLoadTest(GameTestHelper context) {
         List<BlockPos> line = line(1, 6);
