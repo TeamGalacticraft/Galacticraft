@@ -83,12 +83,14 @@ public interface Translations {
         String JEI_XP = "gui.jei.category.smelting.experience";
         String EMI_TIME = "emi.cooking.time";
         String EMI_XP = "emi.cooking.experience";
+        String ELECTRIC_ARC_FURNACE_BONUS_CHANCE = ELECTRIC_ARC_FURNACE + ".bonus_chance";
     }
 
     interface Waila {
-        String OXYGEN_TANK_LABEL = "tooltip.galacticraft.waila_oxygen_tank";
         String PLUGIN_GALACTICRAFT = "config.waila.plugin_galacticraft";
+        String SHOW_FUEL_LEVEL = "config.waila.plugin_galacticraft.fuel_level.enabled";
         String SHOW_OXYGEN_LEVEL = "config.waila.plugin_galacticraft.oxygen_level.enabled";
+        String OXYGEN_TANK_LABEL = "tooltip.galacticraft.waila_oxygen_tank";
     }
 
     interface BannerPattern {
@@ -220,6 +222,7 @@ public interface Translations {
         String OXYGEN_SEALER_ENERGY_CONSUMPTION_RATE = "config.galacticraft.energy.machines.oxygen_sealer_energy_consumption_rate";
         String OXYGEN_SEALER_OXYGEN_CONSUMPTION_RATE = "config.galacticraft.energy.machines.oxygen_sealer_oxygen_consumption_rate";
         String MAX_SEALING_POWER = "config.galacticraft.machines.max_sealing_power";
+        String OXYGEN_BUBBLE_DISTRIBUTOR_ENERGY_CONSUMPTION_RATE = "config.galacticraft.energy.machines.oxygen_bubble_distributor_energy_consumption_rate";
         String REFINERY_ENERGY_CONSUMPTION_RATE = "config.galacticraft.energy.machines.refinery_energy_consumption_rate";
         String FUEL_LOADER_ENERGY_CONSUMPTION_RATE = "config.galacticraft.energy.machines.fuel_loader_energy_consumption_rate";
         String FOOD_CANNER_ENERGY_CONSUMPTION_RATE = "config.galacticraft.energy.machines.food_canner_energy_consumption_rate";
@@ -239,6 +242,14 @@ public interface Translations {
         String METEOR_SPAWN_MULTIPLIER = "config.galacticraft.difficulty.meteor_spawn_multiplier";
         String BOSS_HEALTH_MODIFIER = "config.galacticraft.difficulty.dungeon_boss_health_multiplier";
         String BOSS_HEALTH_MODIFIER_DESC = "config.galacticraft.difficulty.dungeon_boss_health_multiplier.desc";
+
+        String ACCESSIBILITY = "config.galacticraft.accessibility";
+        String REDUCED_MOTIONS = "config.galacticraft.accessibility.reduced_motions";
+        String DISABLE_SPACE_RACE_SCREEN_ANIMATION = "config.galacticraft.accessibility.reduced_motions.disable_space_race_screen_animation";
+        String DISABLE_ROCKET_SHAKE = "config.galacticraft.accessibility.reduced_motions.disable_rocket_shake";
+        String DISABLE_INVALID_OXYGEN_FLASHING = "config.galacticraft.accessibility.reduced_motions.disable_invalid_oxygen_flashing";
+        String DISABLE_CELESTIAL_MAP_ANIMATIONS = "config.galacticraft.accessibility.reduced_motions.disable_celestial_map_animations";
+
         String ENABLE_SPACE_STATION_CREATION = "config.galacticraft.enable_space_station_creation";
 
         String DISABLED_DIMENSIONS = "config.galacticraft.disabled_dimensions";

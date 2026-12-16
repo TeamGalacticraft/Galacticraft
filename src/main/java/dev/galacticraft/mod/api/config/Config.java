@@ -65,6 +65,8 @@ public interface Config {
 
     long maxSealingPower();
 
+    long oxygenBubbleDistributorEnergyConsumptionRate();
+
     long refineryEnergyConsumptionRate();
 
     long fuelLoaderEnergyConsumptionRate();
@@ -100,6 +102,14 @@ public interface Config {
     boolean enableGcHouston();
 
     boolean enableCreativeGearInv();
+
+    boolean disableSpaceRaceScreenAnimation();
+
+    boolean disableRocketShake();
+
+    boolean disableInvalidOxygenFlashing();
+
+    boolean disableCelestialMapAnimations();
 
     boolean enableSpaceStationCreation();
 

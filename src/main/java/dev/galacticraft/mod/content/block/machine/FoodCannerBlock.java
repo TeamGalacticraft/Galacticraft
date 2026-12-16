@@ -28,6 +28,7 @@ import dev.galacticraft.mod.Constant;
 import dev.galacticraft.mod.content.item.CannedFoodItem;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -36,14 +37,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
 public class FoodCannerBlock extends SimpleMachineBlock {
     public static final BooleanProperty CAN = BooleanProperty.create("can");
 
-    public FoodCannerBlock(Properties settings) {
-        super(settings, Constant.id(Constant.Block.FOOD_CANNER));
+    public FoodCannerBlock(Properties settings, @Nullable ResourceLocation interactStat) {
+        super(settings, Constant.id(Constant.Block.FOOD_CANNER), interactStat);
         this.registerDefaultState(super.defaultBlockState().setValue(CAN, false));
     }
 

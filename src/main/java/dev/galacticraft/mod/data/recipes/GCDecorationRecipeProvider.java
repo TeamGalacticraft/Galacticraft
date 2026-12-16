@@ -25,6 +25,7 @@ package dev.galacticraft.mod.data.recipes;
 import dev.galacticraft.mod.Constant;
 import dev.galacticraft.mod.api.data.recipe.GCCookingRecipeBuilder;
 import dev.galacticraft.mod.api.data.recipe.GCShapedRecipeBuilder;
+import dev.galacticraft.mod.api.data.recipe.GCShapelessRecipeBuilder;
 import dev.galacticraft.mod.content.GCBlocks;
 import dev.galacticraft.mod.content.item.GCItems;
 import dev.galacticraft.mod.data.model.GCBlockFamilies;
@@ -99,6 +100,13 @@ public class GCDecorationRecipeProvider extends FabricRecipeProvider {
                 .pattern("IGI")
                 .pattern("III")
                 .unlockedBy(getHasName(GCItems.GLOWSTONE_TORCH), has(GCItems.GLOWSTONE_TORCH))
+                .emiDefaultRecipe(true)
+                .save(output);
+
+        GCShapelessRecipeBuilder.crafting(RecipeCategory.DECORATIONS, GCBlocks.WEB_TORCH)
+                .requires(GCBlocks.WEB_STRING)
+                .requires(GCItems.GLOWSTONE_TORCH)
+                .unlockedBy(getHasName(GCBlocks.WEB_STRING), has(GCBlocks.WEB_STRING))
                 .emiDefaultRecipe(true)
                 .save(output);
 

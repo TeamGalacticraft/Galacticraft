@@ -83,7 +83,7 @@ public class OxygenBubbleDistributorBlockEntity extends MachineBlockEntity {
             ),
             MachineEnergyStorage.spec(
                     Galacticraft.CONFIG.machineEnergyStorageSize(),
-                    Galacticraft.CONFIG.oxygenCollectorEnergyConsumptionRate() * 2,
+                    Galacticraft.CONFIG.oxygenBubbleDistributorEnergyConsumptionRate() * 2,
                     0
             ),
             MachineFluidStorage.spec(
@@ -109,7 +109,7 @@ public class OxygenBubbleDistributorBlockEntity extends MachineBlockEntity {
     @Override
     public void setLevel(Level level) {
         super.setLevel(level);
-        this.oxygenWorld = level.getDefaultBreathable();
+        this.oxygenWorld = level.galacticraft$getDefaultBreathable();
     }
 
     @Override
@@ -127,7 +127,7 @@ public class OxygenBubbleDistributorBlockEntity extends MachineBlockEntity {
         profiler.push("transaction");
         MachineStatus status;
         try {
-            if (this.energyStorage().canExtract(Galacticraft.CONFIG.oxygenCollectorEnergyConsumptionRate())) { //todo: config
+            if (this.energyStorage().canExtract(Galacticraft.CONFIG.oxygenBubbleDistributorEnergyConsumptionRate())) {
                 profiler.push("bubble");
                 if (this.size > this.targetSize) {
                     this.setSize(Math.max(this.size - 0.1F, this.targetSize));
@@ -143,7 +143,7 @@ public class OxygenBubbleDistributorBlockEntity extends MachineBlockEntity {
 
                 if (slot.canExtract(oxygenRequired)) {
                     slot.extract(oxygenRequired);
-                    this.energyStorage().extract(Galacticraft.CONFIG.oxygenCollectorEnergyConsumptionRate());
+                    this.energyStorage().extract(Galacticraft.CONFIG.oxygenBubbleDistributorEnergyConsumptionRate());
                     if (this.size < this.targetSize) {
                         this.setSize(this.size + 0.05D);
                     }
@@ -224,9 +224,9 @@ public class OxygenBubbleDistributorBlockEntity extends MachineBlockEntity {
             for (int y = this.getBlockPos().getY() - radius; y <= this.getBlockPos().getY() + radius; y++) {
                 for (int z = this.getBlockPos().getZ() - radius; z <= this.getBlockPos().getZ() + radius; z++) {
                     if (this.getDistanceFromDistributor(x, y, z) <= bubbleR2) {
-                        this.level.setBreathable(pos.set(x, y, z), oxygenated);
+                        this.level.galacticraft$setBreathable(pos.set(x, y, z), oxygenated);
                     } else {
-                        this.level.setBreathable(pos.set(x, y, z), this.oxygenWorld);
+                        this.level.galacticraft$setBreathable(pos.set(x, y, z), this.oxygenWorld);
                     }
                 }
             }

@@ -37,8 +37,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 public abstract class MultiBlockMachineBlock extends SimpleMachineBlock implements MultiBlockBase {
-    protected MultiBlockMachineBlock(Properties settings, ResourceLocation factory) {
-        super(settings, factory);
+    protected MultiBlockMachineBlock(Properties settings, ResourceLocation factory, @Nullable ResourceLocation interactStat) {
+        super(settings, factory, interactStat);
     }
 
     @Override

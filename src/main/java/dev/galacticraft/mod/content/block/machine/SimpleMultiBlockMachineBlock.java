@@ -32,6 +32,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
 
 import java.util.List;
@@ -43,12 +44,12 @@ public class SimpleMultiBlockMachineBlock extends MultiBlockMachineBlock {
     /**
      * Note: BlockEntity of the partBlock must implement {@link MultiBlockPart}
      */
-    public static SimpleMultiBlockMachineBlock create(Properties properties, ResourceLocation type, List<BlockPos> parts, Block partBlock) {
-        return new SimpleMultiBlockMachineBlock(properties, type, parts, partBlock);
+    public static SimpleMultiBlockMachineBlock create(Properties properties, ResourceLocation type, @Nullable ResourceLocation interactStat, List<BlockPos> parts, Block partBlock) {
+        return new SimpleMultiBlockMachineBlock(properties, type, interactStat, parts, partBlock);
     }
 
-    protected SimpleMultiBlockMachineBlock(Properties properties, ResourceLocation factory, List<BlockPos> parts, Block partBlock) {
-        super(properties, factory);
+    protected SimpleMultiBlockMachineBlock(Properties properties, ResourceLocation factory, @Nullable ResourceLocation interactStat, List<BlockPos> parts, Block partBlock) {
+        super(properties, factory, interactStat);
         this.parts = parts;
         this.partState = partBlock.defaultBlockState();
     }

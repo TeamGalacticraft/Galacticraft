@@ -2,7 +2,7 @@
 import json, os, sys, time, urllib.request, urllib.error
 
 OWNER_REPO = "TeamGalacticraft/Galacticraft"
-MOD_JSON_PATH = "src/main/resources/fabric.mod.json"
+CONTRIBUTORS_PATH = "contributors.json"
 ETAG_PATH = "build/contributors.etag"
 
 API_BASE = f"https://api.github.com/repos/{OWNER_REPO}"
@@ -114,12 +114,12 @@ def write_etag(new_etag: str | None):
         f.write(new_etag)
 
 def main():
-    # ensure fabric.mod.json exists
-    if not os.path.exists(MOD_JSON_PATH):
-        print(f"fabric.mod.json not found at {MOD_JSON_PATH}", file=sys.stderr)
+    # ensure contributors.json exists
+    if not os.path.exists(CONTRIBUTORS_PATH):
+        print(f"File not found: {CONTRIBUTORS_PATH}", file=sys.stderr)
         sys.exit(1)
 
-    with open(MOD_JSON_PATH, "r", encoding="utf-8") as f:
+    with open(CONTRIBUTORS_PATH, "r", encoding="utf-8") as f:
         root = json.load(f)
 
     existing = read_existing(root)
@@ -144,14 +144,17 @@ def main():
     # when new_contrib and existing are the same up to reordering
     if set(contributions.keys()) == set(existing):
         prev_count = float("inf")
+        prev_contrib = None
         for contrib in existing:
             count = contributions.get(contrib, 0)
             if count > prev_count:
                 # We have found a pair of contributors who are not
                 # in decreasing order, so we should update the
                 # contributors to use the order in new_contrib
+                print(f"{prev_contrib} and {contrib} are not in decreasing order, with {prev_count} and {count} commits respectively.")
                 break
             prev_count = count
+            prev_contrib = contrib
         else:
             # Don't update if the only changes in the order are
             # between contributors with the same number of contributions
@@ -159,11 +162,11 @@ def main():
             return
 
     root["contributors"] = new_contrib
-    with open(MOD_JSON_PATH, "w", encoding="utf-8") as f:
+    with open(CONTRIBUTORS_PATH, "w", encoding="utf-8") as f:
         json.dump(root, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
-    print(f"Updated contributors in fabric.mod.json ({len(new_contrib)})")
+    print(f"Updated {CONTRIBUTORS_PATH} file ({len(new_contrib)} contributors)")
 
 if __name__ == "__main__":
     main()
