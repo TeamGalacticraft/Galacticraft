@@ -85,7 +85,7 @@ public final class Freefall {
      * {@return whether the entity is floating freely, with nothing close enough to hold on to}
      */
     public static boolean isInFreefall(Entity entity) {
-        if (!hasZeroGravity(entity.level()) || entity.onGround() || entity.isPassenger() || entity.isInWater() || entity.isInLava()) {
+        if (!hasZeroGravity(entity.level()) || entity.onGround() || entity.isPassenger() || entity.isInLiquid()) {
             return false;
         }
         if (entity instanceof Player player && (player.getAbilities().flying || player.isSpectator())) {
