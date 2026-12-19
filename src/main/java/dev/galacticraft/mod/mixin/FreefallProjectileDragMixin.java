@@ -34,9 +34,9 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
  * Arrows and thrown projectiles keep their momentum in freefall.
  */
 @Mixin({AbstractArrow.class, ThrowableProjectile.class})
-public abstract class FreefallProjectileDragMixin {
+abstract class FreefallProjectileDragMixin {
     @ModifyConstant(method = "tick", constant = @Constant(floatValue = 0.99F))
-    private float gc$noDragInFreefall(float drag) {
+    private float galacticraft$noDragInFreefall(float drag) {
         return Freefall.isInFreefall((Entity) (Object) this) ? 1.0F : drag;
     }
 }

@@ -32,9 +32,9 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
  * Falling blocks keep their momentum in freefall.
  */
 @Mixin(FallingBlockEntity.class)
-public abstract class FreefallFallingBlockEntityMixin {
+abstract class FreefallFallingBlockEntityMixin {
     @ModifyConstant(method = "tick", constant = @Constant(doubleValue = 0.98))
-    private double gc$noDragInFreefall(double drag) {
+    private double galacticraft$noDragInFreefall(double drag) {
         return Freefall.isInFreefall((FallingBlockEntity) (Object) this) ? 1.0 : drag;
     }
 }

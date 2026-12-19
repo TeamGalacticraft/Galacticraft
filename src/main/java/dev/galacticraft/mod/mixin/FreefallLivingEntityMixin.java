@@ -26,10 +26,8 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.galacticraft.mod.content.entity.Freefall;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -41,7 +39,12 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LivingEntity.class)
-public abstract class FreefallLivingEntityMixin extends Entity {
+abstract class FreefallLivingEntityMixin extends Entity {
+    @SuppressWarnings("ConstantConditions")
+    FreefallLivingEntityMixin() {
+        super(null, null);
+    }
+
     @Shadow
     protected boolean jumping;
 
@@ -56,12 +59,8 @@ public abstract class FreefallLivingEntityMixin extends Entity {
     @Unique
     private int galacticraft$pushOffTicks = 0;
 
-    public FreefallLivingEntityMixin(EntityType<?> type, Level level) {
-        super(type, level);
-    }
-
     @Inject(method = "jumpFromGround", at = @At("HEAD"), cancellable = true)
-    private void gc$pushOffInsteadOfJumping(CallbackInfo ci) {
+    private void galacticraft$pushOffInsteadOfJumping(CallbackInfo ci) {
         // With barely any gravity, a normal jump would launch the player into space
         if ((Object) this instanceof Player && Freefall.hasZeroGravity(this.level())) {
             ci.cancel();
@@ -69,7 +68,7 @@ public abstract class FreefallLivingEntityMixin extends Entity {
     }
 
     @Inject(method = "travel", at = @At("HEAD"))
-    private void gc$freefallControls(Vec3 movementInput, CallbackInfo ci) {
+    private void galacticraft$freefallControls(Vec3 movementInput, CallbackInfo ci) {
         this.galacticraft$inFreefall = this.isControlledByLocalInstance() && Freefall.isInFreefall(this);
         if (!((Object) this instanceof Player player) || !this.isControlledByLocalInstance() || !Freefall.hasZeroGravity(this.level())) {
             this.galacticraft$pushOffTicks = 0;
@@ -101,17 +100,17 @@ public abstract class FreefallLivingEntityMixin extends Entity {
     }
 
     @ModifyConstant(method = "travel", constant = {@Constant(floatValue = 0.91F), @Constant(floatValue = 0.98F)})
-    private float gc$noDragInFreefall(float drag) {
+    private float galacticraft$noDragInFreefall(float drag) {
         return this.galacticraft$inFreefall ? 1.0F : drag;
     }
 
     @ModifyReturnValue(method = "getFrictionInfluencedSpeed", at = @At("RETURN"))
-    private float gc$driftInFreefall(float speed) {
+    private float galacticraft$driftInFreefall(float speed) {
         return this.galacticraft$inFreefall ? Freefall.MOVEMENT_ACCELERATION : speed;
     }
 
     @Inject(method = "travel", at = @At("RETURN"))
-    private void gc$limitFreefallSpeed(Vec3 movementInput, CallbackInfo ci) {
+    private void galacticraft$limitFreefallSpeed(Vec3 movementInput, CallbackInfo ci) {
         if (this.galacticraft$inFreefall) {
             double max = (Object) this instanceof Player ? Freefall.MAX_PLAYER_SPEED : Freefall.MAX_ENTITY_SPEED;
             Vec3 movement = this.getDeltaMovement();

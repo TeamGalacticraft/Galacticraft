@@ -34,14 +34,14 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
  * Items and experience orbs keep their momentum in freefall.
  */
 @Mixin({ItemEntity.class, ExperienceOrb.class})
-public abstract class FreefallDragMixin {
+abstract class FreefallDragMixin {
     @ModifyConstant(method = "tick", constant = @Constant(floatValue = 0.98F))
-    private float gc$noFloatDragInFreefall(float drag) {
+    private float galacticraft$noDragInFreefallFloat(float drag) {
         return Freefall.isInFreefall((Entity) (Object) this) ? 1.0F : drag;
     }
 
     @ModifyConstant(method = "tick", constant = @Constant(doubleValue = 0.98))
-    private double gc$noDoubleDragInFreefall(double drag) {
+    private double galacticraft$noDragInFreefallDouble(double drag) {
         return Freefall.isInFreefall((Entity) (Object) this) ? 1.0 : drag;
     }
 }
