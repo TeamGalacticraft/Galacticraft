@@ -20,25 +20,17 @@
  * SOFTWARE.
  */
 
-package dev.galacticraft.impl.internal.mixin.client;
+package dev.galacticraft.mod.mixin.client;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import dev.galacticraft.mod.content.entity.vehicle.RocketEntity;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.particle.Particle;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(InventoryScreen.class)
-abstract class InventoryScreenMixin {
-    @ModifyExpressionValue(
-        method = {"init", "containerTick"},
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;hasInfiniteItems()Z"
-        )
-    )
-    private boolean galacticraft$hasInfiniteItems(boolean result) {
-        return result && !(Minecraft.getInstance().player.getVehicle() instanceof RocketEntity);
-    }
+@Mixin(Particle.class)
+interface ParticleAccessor {
+    @Accessor("gravity")
+    float galacticraft$getGravityStrength();
+
+    @Accessor("gravity")
+    void galacticraft$setGravityStrength(float gravityStrength);
 }

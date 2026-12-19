@@ -23,15 +23,8 @@
   ],
   "client": [
     "client.AbstractClientPlayerEntityMixin",
-    "client.AbstractContainerScreenMixin",
-    "client.ClientLevelMixin",
     "client.ClientPlayNetworkHandlerMixin",
-    "client.FogRendererMixin",
-    "client.InventoryScreenMixin",
-    "client.LevelRendererMixin",
     "client.MinecraftClientMixin",
-    "client.ParticleAccessor",
-    "client.ParticleManagerMixin",
     "client.SoundEngineMixin",
     "client.SoundManagerAccessor"
   ],
