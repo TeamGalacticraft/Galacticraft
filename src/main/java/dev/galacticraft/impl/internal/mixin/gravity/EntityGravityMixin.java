@@ -24,6 +24,7 @@ package dev.galacticraft.impl.internal.mixin.gravity;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import dev.galacticraft.api.universe.celestialbody.CelestialBody;
+import dev.galacticraft.mod.content.entity.Freefall;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
@@ -38,6 +39,10 @@ abstract class EntityGravityMixin {
 
     @ModifyExpressionValue(method = "getGravity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;getDefaultGravity()D"))
     private double galacticraft$replaceGravity(double original) {
+        if (Freefall.isInFreefall((Entity) (Object) this)) {
+            return 0.0;
+        }
+
         Holder<CelestialBody<?, ?>> holder = this.level.galacticraft$getCelestialBody();
         return (holder != null ? holder.value().gravity() : 1.0d) * original;
     }
