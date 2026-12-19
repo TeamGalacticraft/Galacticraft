@@ -29,6 +29,7 @@ import dev.galacticraft.mod.content.block.entity.machine.CompressorBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -40,13 +41,14 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class CompressorBlock extends MachineBlock {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
-    private static final MapCodec<CompressorBlock> CODEC = simpleCodec(CompressorBlock::new);
+    private static final MapCodec<CompressorBlock> CODEC = baseBlockCodec(CompressorBlock::new);
 
-    public CompressorBlock(Properties settings) {
-        super(settings);
+    public CompressorBlock(Properties settings, @Nullable ResourceLocation interactStat) {
+        super(settings, interactStat);
         this.registerDefaultState(super.defaultBlockState().setValue(LIT, false));
     }
 

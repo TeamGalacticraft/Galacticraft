@@ -33,6 +33,9 @@ jobs:
 
       - name: Initialize build environment
         run: ./gradlew
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Spotless check
         run: ./gradlew spotlessCheck

@@ -86,9 +86,6 @@ public enum FuelLevelProvider implements IEntityComponentProvider {
         }
 
         int fluidColor = FluidVariantRendering.getColor(variant);
-        if (fluidColor == -1) {
-            fluidColor = 0xFFFFFFFF;
-        }
 
         MutableComponent name = FluidVariantAttributes.getName(variant).copy();
         tooltip.setLine(FluidData.ID.withSuffix("." + BuiltInRegistries.FLUID.getKey(fluid).toLanguageKey()),

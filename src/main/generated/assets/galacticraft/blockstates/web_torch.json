@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "top=false": {
+      "model": "galacticraft:block/web_torch"
+    },
+    "top=true": {
+      "model": "galacticraft:block/web_torch_top"
+    }
+  }
+}

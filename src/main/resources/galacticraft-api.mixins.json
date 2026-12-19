@@ -7,7 +7,6 @@
     "LevelTimeAccessMixin",
     "MinecraftServerMixin",
     "gear.LivingEntityMixin",
-    "gear.PlayerListMixin",
     "gear.ServerPlayerMixin",
     "gear.TamableAnimalMixin",
     "gravity.EntityGravityMixin",
@@ -24,15 +23,8 @@
   ],
   "client": [
     "client.AbstractClientPlayerEntityMixin",
-    "client.AbstractContainerScreenMixin",
-    "client.ClientLevelMixin",
     "client.ClientPlayNetworkHandlerMixin",
-    "client.FogRendererMixin",
-    "client.InventoryScreenMixin",
-    "client.LevelRendererMixin",
     "client.MinecraftClientMixin",
-    "client.ParticleAccessor",
-    "client.ParticleManagerMixin",
     "client.SoundEngineMixin",
     "client.SoundManagerAccessor"
   ],

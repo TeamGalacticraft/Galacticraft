@@ -22,13 +22,24 @@
 
 package dev.galacticraft.mod.mixin.client;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import dev.galacticraft.mod.Constant;
 import dev.galacticraft.mod.accessor.GCLevelAccessor;
+import dev.galacticraft.mod.api.dimension.GalacticDimensionEffects;
+import dev.galacticraft.mod.content.entity.vehicle.RocketEntity;
 import dev.galacticraft.mod.misc.footprint.FootprintManager;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.DimensionSpecialEffects;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -36,16 +47,51 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ClientLevel.class)
 @Environment(EnvType.CLIENT)
-public abstract class ClientLevelMixin implements GCLevelAccessor {
-    private final @Unique FootprintManager footprintManager = new FootprintManager();
-
-    @Inject(method = "tickTime", at = @At("RETURN"))
-    private void update(CallbackInfo ci) {
-        ((Level) (Object) this).updateSkyBrightness();
+abstract class ClientLevelMixin extends Level implements GCLevelAccessor {
+    @SuppressWarnings("ConstantConditions")
+    private ClientLevelMixin() {
+        super(null, null, null, null, null, false, false, 0, 0);
     }
+
+    @Shadow
+    @Final
+    private DimensionSpecialEffects effects;
+
+    @Shadow
+    @Final
+    private Minecraft minecraft;
+
+    @Unique
+    private final FootprintManager galacticraft$footprintManager = new FootprintManager();
 
     @Override
     public FootprintManager galacticraft$getFootprintManager() {
-        return footprintManager;
+        return this.galacticraft$footprintManager;
+    }
+
+    @Inject(method = "tickTime", at = @At("RETURN"))
+    private void galacticraft$update(CallbackInfo ci) {
+        this.updateSkyBrightness();
+    }
+
+    @ModifyReturnValue(method = "getSkyColor", at = @At("RETURN"))
+    private Vec3 galacticraft$getDimensionSkyColor(Vec3 original, Vec3 pos, float partialTick) {
+        if (effects instanceof GalacticDimensionEffects gcEffects) {
+            return gcEffects.getSkyColor((ClientLevel) (Object) this, partialTick);
+        } else if (pos.y() > Constant.OVERWORLD_SKYPROVIDER_STARTHEIGHT && this.dimension() == Level.OVERWORLD) {
+            float heightOffset = ((float) (pos.y()) - Constant.OVERWORLD_SKYPROVIDER_STARTHEIGHT) / 200.0F;
+            heightOffset = Math.max(1.0F - 0.75F * Mth.sqrt(heightOffset), 0.0F);
+            return original.scale(heightOffset);
+        }
+        return original;
+    }
+
+    @ModifyReturnValue(method = "getSkyFlashTime", at = @At("RETURN"))
+    private int galacticraft$hideLightningFlash(int original) {
+        Player player = this.minecraft.player;
+        if (player.getVehicle() instanceof RocketEntity && player.getVehicle().getY() > Constant.CLOUD_LIMIT) {
+            return 0;
+        }
+        return original;
     }
 }

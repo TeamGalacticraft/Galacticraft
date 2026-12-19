@@ -23,8 +23,11 @@
 package dev.galacticraft.mod.mixin.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.galacticraft.mod.Constant;
+import dev.galacticraft.mod.api.dimension.GalacticDimensionEffects;
 import dev.galacticraft.mod.client.render.dimension.OverworldRenderer;
 import dev.galacticraft.mod.content.entity.vehicle.RocketEntity;
 import dev.galacticraft.mod.tag.GCFluidTags;
@@ -32,6 +35,7 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.FogRenderer;
+import net.minecraft.util.CubicSampler;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FogType;
@@ -45,13 +49,26 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FogRenderer.class)
-public class FogRendererMixin {
-    @Shadow private static float fogRed;
-    @Shadow private static float fogGreen;
-    @Shadow private static float fogBlue;
+abstract class FogRendererMixin {
+    @Shadow
+    private static float fogRed;
+    @Shadow
+    private static float fogGreen;
+    @Shadow
+    private static float fogBlue;
+
+    @WrapOperation(method = "setupColor", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/CubicSampler;gaussianSampleVec3(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/util/CubicSampler$Vec3Fetcher;)Lnet/minecraft/world/phys/Vec3;"))
+    private static Vec3 galacticraft$setDimensionColor(Vec3 cameraPos, CubicSampler.Vec3Fetcher fetcher, Operation<Vec3> original, Camera activeRenderInfo, float partialTicks, ClientLevel level) {
+        if (level.effects() instanceof GalacticDimensionEffects gcEffects) {
+            return gcEffects.getFogColor(level, partialTicks, cameraPos, fetcher);
+        } else if (4.0F * cameraPos.y() > Constant.OVERWORLD_SKYPROVIDER_STARTHEIGHT && level.dimension() == Level.OVERWORLD) {
+            return OverworldRenderer.getFogColor(level, partialTicks, cameraPos.scale(4.9).subtract(2.0, 45.0, 2.0));
+        }
+        return original.call(cameraPos, fetcher);
+    }
 
     @Inject(method = "setupColor", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;clearColor(FFFF)V", remap = false, ordinal = 1))
-    private static void gc$setupColor(Camera camera, float partialTicks, ClientLevel clientLevel, int renderDistanceChunks, float bossColorModifier, CallbackInfo ci) {
+    private static void galacticraft$setupColor(Camera camera, float partialTicks, ClientLevel clientLevel, int renderDistanceChunks, float bossColorModifier, CallbackInfo ci) {
         Player player = Minecraft.getInstance().player;
         if (player != null && player.getVehicle() instanceof RocketEntity && player.getY() > Constant.OVERWORLD_SKYPROVIDER_STARTHEIGHT && clientLevel.dimension() == Level.OVERWORLD) {
             Vec3 vec3 = OverworldRenderer.getFogColor(clientLevel, partialTicks, camera.getPosition());
@@ -62,7 +79,7 @@ public class FogRendererMixin {
     }
 
     @ModifyExpressionValue(method = "setupColor", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;getLookVector()Lorg/joml/Vector3f;"))
-    private static Vector3f gc$getSunriseColor(Vector3f original, @Local ClientLevel clientLevel) {
+    private static Vector3f galacticraft$getSunriseColor(Vector3f original, @Local(argsOnly = true) ClientLevel clientLevel) {
         Player player = Minecraft.getInstance().player;
         if (player != null && player.getVehicle() instanceof RocketEntity && player.getY() > Constant.OVERWORLD_SKYPROVIDER_STARTHEIGHT && clientLevel.dimension() == Level.OVERWORLD) {
             return original.zero();
@@ -71,7 +88,7 @@ public class FogRendererMixin {
     }
 
     @Inject(method = "setupColor", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/FogRenderer;getPriorityFogFunction(Lnet/minecraft/world/entity/Entity;F)Lnet/minecraft/client/renderer/FogRenderer$MobEffectFogFunction;"))
-    private static void gc$setupFluidFog(Camera camera, float partialTicks, ClientLevel clientLevel, int renderDistanceChunks, float bossColorModifier, CallbackInfo ci) {
+    private static void galacticraft$setupFluidFog(Camera camera, float partialTicks, ClientLevel clientLevel, int renderDistanceChunks, float bossColorModifier, CallbackInfo ci) {
         Player player = Minecraft.getInstance().player;
         if (player.isEyeInFluid(GCFluidTags.OIL)) {
             fogRed = 0.0F;
@@ -89,7 +106,7 @@ public class FogRendererMixin {
     }
 
     @ModifyArg(method = "setupFog", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;setShaderFogStart(F)V", remap = false), index = 0)
-    private static float gc$setShaderFogStart(float start, @Local FogType fogType) {
+    private static float galacticraft$setShaderFogStart(float start, @Local FogType fogType) {
         Player player = Minecraft.getInstance().player;
         if (fogType != FogType.NONE) {
             if (player.isEyeInFluid(GCFluidTags.OIL)) {
@@ -113,7 +130,7 @@ public class FogRendererMixin {
     }
 
     @ModifyArg(method = "setupFog", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;setShaderFogEnd(F)V", remap = false), index = 0)
-    private static float gc$setShaderFogEnd(float end, @Local FogType fogType) {
+    private static float galacticraft$setShaderFogEnd(float end, @Local FogType fogType) {
         if (fogType != FogType.NONE) {
             Player player = Minecraft.getInstance().player;
             if (player.isEyeInFluid(GCFluidTags.OIL)) {

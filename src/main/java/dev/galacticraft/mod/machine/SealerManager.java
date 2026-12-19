@@ -74,7 +74,7 @@ public class SealerManager {
         if (level.isClientSide) return;
 
         // If the level is breathable oxygen sealers don't change anything
-        if (level.getDefaultBreathable()) return;
+        if (level.galacticraft$getDefaultBreathable()) return;
 
         if (level.getServer() != null && !level.getServer().isReady()) {
             Constant.LOGGER.info("World is not fully loaded, skipping sealing calculation");
@@ -116,7 +116,11 @@ public class SealerManager {
                 }
                 // If we just combined with a space that was already filled,
                 // we must be in the same space, so we don't need to continue flood fill
-                if (willAlreadySeal) break;
+                if (willAlreadySeal) {
+                    // The remaining blocks are all part of that space or walls, so this space is sealed too
+                    spaceToSeal.floodFillQueue.clear();
+                    break;
+                }
 
                 // If the space has become too large to fill, stop performing flood fill
                 if (spaceToSeal.blocksToSeal.size() > spaceToSeal.sealers.size() * MAX_SEALER_VOLUME) break;
@@ -132,13 +136,13 @@ public class SealerManager {
             for (BlockPos pos : spaceToSeal.blocksToSeal) {
                 newSealedBlocks.add(pos);
                 sealedBlocks.remove(pos);
-                level.setBreathable(pos, true);
+                level.galacticraft$setBreathable(pos, true);
             }
         }
 
         // Reset all sealed blocks from the previous update to not be breathable
         for (BlockPos pos : sealedBlocks) {
-            level.setBreathable(pos, false);
+            level.galacticraft$setBreathable(pos, false);
         }
 
         sealedBlocks = newSealedBlocks;

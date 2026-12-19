@@ -69,4 +69,22 @@ public final class OxygenSealerTestSuite extends MachineGameTest<OxygenSealerBlo
         // Another oxygen sealer check should have been performed since the torch was placed
         context.runAfterDelay(OxygenSealerBlockEntity.SEAL_CHECK_TIME * 2, () -> context.succeedWhenBlockPresent(Blocks.TORCH, torchPos));
     }
+
+    @GameTest(batch = "nonBreathable", template = EMPTY_ROOM)
+    public void twoSealersInSealedRoomTest(GameTestHelper context) {
+        // The first sealer can seal the room on its own, which must not stop the second one from being sealed
+        final var secondSealerPos = new BlockPos(3, 2, 1);
+        context.setBlock(secondSealerPos, GCBlocks.OXYGEN_SEALER.defaultBlockState());
+        OxygenSealerBlockEntity blockEntity = context.getBlockEntity(secondSealerPos);
+        blockEntity.itemStorage().slot(OxygenSealerBlockEntity.CHARGE_SLOT).set(GCItems.INFINITE_BATTERY, 1);
+        blockEntity.itemStorage().slot(OxygenSealerBlockEntity.OXYGEN_INPUT_SLOT).set(GCItems.INFINITE_OXYGEN_TANK, 1);
+        this.notExtinguishedInSealedRoomTest(context);
+    }
+
+    @GameTest(batch = "nonBreathable", template = EMPTY_ROOM, skyAccess = true)
+    public void sealableFluidPipeInWallTest(GameTestHelper context) {
+        // Replace part of a wall, the room should still be sealed
+        context.setBlock(new BlockPos(2, 5, 2), GCBlocks.SEALABLE_FLUID_PIPE.defaultBlockState());
+        this.notExtinguishedInSealedRoomTest(context);
+    }
 }

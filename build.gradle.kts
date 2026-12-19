@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Team Galacticraft
+ * Copyright (c) 2019-2026 Team Galacticraft
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -20,6 +20,9 @@
  * SOFTWARE.
  */
 
+import groovy.json.JsonOutput
+import groovy.json.JsonParserType
+import groovy.json.JsonSlurper
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -57,9 +60,10 @@ val objVersion               = project.property("obj.version").toString()
 plugins {
     java
     `maven-publish`
+    checkstyle
     id("fabric-loom") version("1.13.6")
     id("com.diffplug.spotless") version("7.0.4")
-    id("org.ajoberstar.grgit") version("5.3.2")
+    id("org.ajoberstar.grgit") version("5.3.3")
     id("dev.galacticraft.mojarn") version("0.6.1+19")
 }
 
@@ -166,11 +170,13 @@ loom {
 
 repositories {
     mavenLocal()
-    maven("http://5.161.199.182/repository/maven-releases/") {
-        isAllowInsecureProtocol = true
-        // https://maven.galacticraft.net/repository/maven-releases
+    maven("https://maven.pkg.github.com/teamgalacticraft/*") {
         content {
             includeGroup("dev.galacticraft")
+        }
+        credentials {
+            username = providers.gradleProperty("gpr.user").getOrNull() ?: System.getenv("GITHUB_ACTOR")
+            password = providers.gradleProperty("gpr.key").getOrNull() ?: System.getenv("GITHUB_TOKEN")
         }
     }
     maven("https://mvn.devos.one/snapshots/") {
@@ -248,7 +254,7 @@ dependencies {
     include(implementation("de.javagl:obj:$objVersion")) {}
 
     "core"("dev.galacticraft:dynamicdimensions-fabric:$dynamicdimensionsVersion")
-    "core"("dev.galacticraft:MachineLib:$machineLibVersion")
+    "core"("dev.galacticraft:machinelib:$machineLibVersion")
     "core"("lol.bai:badpackets:fabric-$badpacketsVersion")
 
     // Optional Dependencies
@@ -291,10 +297,20 @@ tasks.processResources {
 
     // Minify json resources (https://stackoverflow.com/a/41029113)
     doLast {
-        val jsonSlurper = groovy.json.JsonSlurper().setType(groovy.json.JsonParserType.LAX)
+        val jsonSlurper = JsonSlurper().setType(JsonParserType.LAX)
         fileTree(mapOf("dir" to outputs.files.asPath, "includes" to listOf("**/*.json", "**/*.mcmeta"))).forEach {
-            groovy.json.JsonOutput.toJson(jsonSlurper.parse(it))
+            JsonOutput.toJson(jsonSlurper.parse(it))
         }
+
+        val fabricModJson = outputs.files.asPath + "/fabric.mod.json"
+        val source = jsonSlurper.parse(file(fabricModJson)) as Map<*, *>
+        val contributors = jsonSlurper.parse(file("contributors.json")) as Map<*, *>
+
+        // Merge the list of contributors into the output fabric.mod.json file
+        val merged = source + contributors
+        file(fabricModJson).writeText(
+            JsonOutput.prettyPrint(JsonOutput.toJson(merged))
+        )
     }
 }
 
@@ -341,6 +357,11 @@ spotless {
         trimTrailingWhitespace()
         removeUnusedImports()
         importOrder("", "java", "\\#")
+    }
+
+    format("miscLicenses") {
+        target("src/**/*-info.java", "tools/**/*.java", "build.gradle.kts")
+        licenseHeader(processLicenseHeader(rootProject.file("LICENSE")), "/\\*\\*|///|@|(open )?module|package|import")
     }
 }
 

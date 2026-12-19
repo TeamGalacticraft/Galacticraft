@@ -27,6 +27,7 @@ import dev.galacticraft.api.gas.Gases;
 import dev.galacticraft.machinelib.api.util.StorageHelper;
 import dev.galacticraft.machinelib.client.api.util.GraphicsUtil;
 import dev.galacticraft.mod.Constant;
+import dev.galacticraft.mod.Galacticraft;
 import dev.galacticraft.mod.content.entity.vehicle.LanderEntity;
 import dev.galacticraft.mod.util.Translations;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
@@ -52,7 +53,7 @@ public class OxygenOverlay {
                 return;
             }
 
-            boolean nonBreathable = !mc.level.getDefaultBreathable();
+            boolean nonBreathable = !mc.level.galacticraft$getDefaultBreathable();
             boolean hasMaskAndGear = mc.player.galacticraft$hasMaskAndGear();
             if (nonBreathable || hasMaskAndGear) {
                 boolean hasOxygen = false;
@@ -77,7 +78,7 @@ public class OxygenOverlay {
                     GraphicsUtil.drawCapacitor(graphics, x, y, capacity, amount, true);
                 }
 
-                if (nonBreathable && !((hasMaskAndGear && hasOxygen) || mc.level.isBreathable(mc.player.blockPosition().above()))) {
+                if (nonBreathable && !((hasMaskAndGear && hasOxygen) || mc.level.galacticraft$isBreathable(mc.player.blockPosition().above()))) {
                     final Window scaledresolution = mc.getWindow();
                     final int width = scaledresolution.getGuiScaledWidth();
                     final int height = scaledresolution.getGuiScaledHeight();
@@ -96,7 +97,12 @@ public class OxygenOverlay {
                     if (mc.player.isAlive()) {
                         graphics.pose().translate(-offset, 0.0F, 0.0F);
 
-                        final int alpha = (int) (200 * (Math.sin(tickCount) * 0.5F + 0.5F)) + 5;
+                        int alpha;
+                        if (Galacticraft.CONFIG.disableInvalidOxygenFlashing()) {
+                            alpha = 205;
+                        } else {
+                            alpha = (int) (200 * (Math.sin(tickCount) * 0.5F + 0.5F)) + 5;
+                        }
                         graphics.drawString(mc.font, INVALID_SETUP, width / 4 - mc.font.width(INVALID_SETUP) / 2, height / 8,
                                 FastColor.ARGB32.color(alpha, alpha, alpha, alpha), false);
                     }
