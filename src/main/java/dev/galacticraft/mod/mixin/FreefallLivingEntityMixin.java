@@ -114,11 +114,10 @@ abstract class FreefallLivingEntityMixin extends Entity {
         if (this.galacticraft$inFreefall) {
             double max = (Object) this instanceof Player ? Freefall.MAX_PLAYER_SPEED : Freefall.MAX_ENTITY_SPEED;
             Vec3 movement = this.getDeltaMovement();
-            this.setDeltaMovement(
-                    Mth.clamp(movement.x, -max, max),
-                    Mth.clamp(movement.y, -max, max),
-                    Mth.clamp(movement.z, -max, max)
-            );
+            double magnitude = movement.length();
+            if (magnitude > max) {
+                this.setDeltaMovement(movement.scale(max / magnitude));
+            }
         }
         this.galacticraft$inFreefall = false;
     }

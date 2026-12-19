@@ -49,11 +49,11 @@ public final class Freefall {
      */
     public static final double WALL_CLIMB_ACCELERATION = 0.015;
     /**
-     * The maximum speed of a floating player along each axis.
+     * The maximum speed of a floating player.
      */
     public static final double MAX_PLAYER_SPEED = 0.7;
     /**
-     * The maximum speed of other floating living entities along each axis, as nothing slows them down.
+     * The maximum speed of other floating living entities, as nothing slows them down.
      */
     public static final double MAX_ENTITY_SPEED = 10.0;
     /**
