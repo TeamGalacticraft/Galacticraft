@@ -83,7 +83,7 @@ public interface StreamCodecs {
         );
     }
 
-    public static <T> StreamCodec<RegistryFriendlyByteBuf, ResourceKey<T>> ofResourceKey(ResourceKey<? extends Registry<T>> registryKey) {
+    static <T> StreamCodec<RegistryFriendlyByteBuf, ResourceKey<T>> ofResourceKey(ResourceKey<? extends Registry<T>> registryKey) {
         return StreamCodec.of(
                 (buf, key) -> buf.writeResourceLocation(key.location()),
                 buf -> ResourceKey.create(registryKey, buf.readResourceLocation())

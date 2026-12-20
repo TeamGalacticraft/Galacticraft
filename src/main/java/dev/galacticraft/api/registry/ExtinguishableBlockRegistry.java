@@ -109,5 +109,5 @@ public interface ExtinguishableBlockRegistry extends Block2ObjectMap<Extinguisha
         }
     }
 
-    public record Context(Level level, BlockPos pos, BlockState state) {}
+    record Context(Level level, BlockPos pos, BlockState state) {}
 }

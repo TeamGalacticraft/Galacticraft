@@ -98,7 +98,7 @@ public class ClientCannedFoodTooltip implements ClientTooltipComponent {
     }
 
     @Environment(EnvType.CLIENT)
-    private static enum Texture {
+    private enum Texture {
         BLOCKED_SLOT(ResourceLocation.withDefaultNamespace("container/bundle/blocked_slot"), 18, 20),
         SLOT(ResourceLocation.withDefaultNamespace("container/bundle/slot"), 18, 20);
 
@@ -106,7 +106,7 @@ public class ClientCannedFoodTooltip implements ClientTooltipComponent {
         public final int w;
         public final int h;
 
-        private Texture(final ResourceLocation resourceLocation, final int j, final int k) {
+        Texture(final ResourceLocation resourceLocation, final int j, final int k) {
             this.sprite = resourceLocation;
             this.w = j;
             this.h = k;

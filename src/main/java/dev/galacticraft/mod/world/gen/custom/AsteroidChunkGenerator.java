@@ -365,11 +365,11 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
         }
     }
 
-    private final int getTerrainHeightFor(float yMod, int asteroidY, int asteroidSize) {
+    private int getTerrainHeightFor(float yMod, int asteroidY, int asteroidSize) {
         return (int) (asteroidY - asteroidSize / 4 + yMod * 1.5F);
     }
 
-    private final int getTerrainHeightAt(int x, int z, float[] yModArray, int xMin, int zMin, int zSize, int asteroidY, int asteroidSize) {
+    private int getTerrainHeightAt(int x, int z, float[] yModArray, int xMin, int zMin, int zSize, int asteroidY, int asteroidSize) {
         final int index = (x - xMin) * zSize - zMin;
         if (index < yModArray.length && index >= 0) {
             final float yMod = yModArray[index];
@@ -528,7 +528,7 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
         return 1.0F - n / 1073741824.0F;
     }
 
-    private final void setOtherAxisFrequency(float frequency) {
+    private void setOtherAxisFrequency(float frequency) {
         this.asteroidSkewX.frequencyY = frequency;
         this.asteroidSkewX.frequencyZ = frequency;
 

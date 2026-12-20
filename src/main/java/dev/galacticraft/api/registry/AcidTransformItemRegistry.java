@@ -109,5 +109,5 @@ public interface AcidTransformItemRegistry extends Item2ObjectMap<AcidTransformI
         }
     }
 
-    public record Context(ItemEntity itemEntity, ItemStack itemStack) {}
+    record Context(ItemEntity itemEntity, ItemStack itemStack) {}
 }

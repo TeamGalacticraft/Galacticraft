@@ -28,7 +28,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 
 public interface Accessory {
-    default public Holder<SoundEvent> getEquipSound() {
+    default Holder<SoundEvent> getEquipSound() {
         return SoundEvents.ARMOR_EQUIP_GENERIC;
     }
 
