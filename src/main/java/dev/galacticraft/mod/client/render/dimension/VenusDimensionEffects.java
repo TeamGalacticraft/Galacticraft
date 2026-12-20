@@ -151,6 +151,6 @@ public class VenusDimensionEffects extends GalacticDimensionEffects {
 
     public int getSoundInterval(float rainStrength) {
         int result = 80 - (int) (rainStrength * 88F);
-        return result > 0 ? result : 0;
+        return Math.max(result, 0);
     }
 }

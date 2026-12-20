@@ -24,6 +24,7 @@ package dev.galacticraft.mod.client.render.dimension.star.data;
 
 import dev.galacticraft.mod.Constant;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -117,6 +118,6 @@ public class Planet3DData extends CelestialBody {
      * @param opacity Value between 0.0 (fully transparent) and 1.0 (fully opaque)
      */
     public void setOpacity(float opacity) {
-        this.opacity = Math.max(0.0f, Math.min(1.0f, opacity)); // Clamp between 0 and 1
+        this.opacity = Mth.clamp(opacity, 0.0f, 1.0f);
     }
 }

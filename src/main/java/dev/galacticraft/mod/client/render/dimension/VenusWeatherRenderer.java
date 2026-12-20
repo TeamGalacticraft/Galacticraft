@@ -93,22 +93,9 @@ public class VenusWeatherRenderer implements DimensionRenderingRegistry.WeatherR
                 for (int x = px - r; x <= px + r; ++x) {
                     mutablePos.set(x, camY, z);
                     int yHeight = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) + 4 - (int) (4.8F * strength);
-                    int y = py - r;
-                    int ymax = py + r;
-
-                    if (y < yHeight) {
-                        y = yHeight;
-                    }
-
-                    if (ymax < yHeight) {
-                        ymax = yHeight;
-                    }
-
-                    int yBase = yHeight;
-
-                    if (yHeight < py) {
-                        yBase = py;
-                    }
+                    int y = Math.max(py - r, yHeight);
+                    int ymax = Math.max(py + r, yHeight);
+                    int yBase = Math.max(py, yHeight);
 
                     if (y != ymax) {
                         RandomSource random = RandomSource.create(x * x * 3121L + x * 45238971L ^ z * z * 418711L + z * 13761L);
