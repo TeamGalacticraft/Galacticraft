@@ -28,9 +28,9 @@ import java.time.format.DateTimeFormatter
 
 // Build Info
 val isCi = (System.getenv("CI") ?: "false") == "true"
-val runJei = project.getProperties().getOrDefault("jei", "false").toString().toBoolean()
-val runEmi = project.getProperties().getOrDefault("emi", "false").toString().toBoolean()
-val runRei = project.getProperties().getOrDefault("rei", !runJei && !runEmi).toString().toBoolean()
+val runJei = project.properties.getOrDefault("jei", "false").toString().toBoolean()
+val runEmi = project.properties.getOrDefault("emi", "false").toString().toBoolean()
+val runRei = project.properties.getOrDefault("rei", !runJei && !runEmi).toString().toBoolean()
 
 // Minecraft, Mappings, Loader Versions
 val minecraftVersion         = project.property("minecraft.version").toString()
