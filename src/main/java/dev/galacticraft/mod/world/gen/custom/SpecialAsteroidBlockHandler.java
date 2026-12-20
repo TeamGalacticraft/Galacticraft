@@ -53,7 +53,7 @@ public class SpecialAsteroidBlockHandler {
             return this.asteroidBlocks.get(rand.nextInt(s));
         }
 
-        Double r = rand.nextDouble();
+        double r = rand.nextDouble();
         int index = (int) (s * Math.pow(r, (size + 5) * 0.05D));
         return this.asteroidBlocks.get(index);
     }

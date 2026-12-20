@@ -96,7 +96,7 @@ public enum OxygenLevelProvider implements IEntityComponentProvider {
                 }
 
                 MutableComponent label = Component.translatable(OXYGEN_TANK_LABEL, i + 1);
-                tooltip.setLine(FluidData.ID.withSuffix("." + BuiltInRegistries.FLUID.getKey(fluid).toLanguageKey() + "." + String.valueOf(i)),
+                tooltip.setLine(FluidData.ID.withSuffix("." + BuiltInRegistries.FLUID.getKey(fluid).toLanguageKey() + "." + i),
                         new PairComponent(
                                 new WrappedComponent(label),
                                 new SpriteBarComponent(ratio, sprite, 16, 16, fluidColor, Component.literal(text))

@@ -193,7 +193,7 @@ public class CryogenicChamberBlock extends BaseEntityBlock implements MultiBlock
     public InteractionResult multiBlockUseWithoutItem(BlockState baseState, Level level, BlockPos basePos, Player player) {
         if (level.isClientSide()) return InteractionResult.CONSUME;
 
-        if (baseState.getValue(OCCUPIED).booleanValue()) {
+        if (baseState.getValue(OCCUPIED)) {
             player.displayClientMessage(Component.translatable(Translations.Chat.CHAMBER_OCCUPIED), true);
         } else if (player.isCreative() || player.galacticraft$getCryogenicChamberCooldown() == 0) {
             player.galacticraft$beginCryoSleep();
