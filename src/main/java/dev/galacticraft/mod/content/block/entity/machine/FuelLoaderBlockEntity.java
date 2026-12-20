@@ -189,20 +189,18 @@ public class FuelLoaderBlockEntity extends MachineBlockEntity {
 
     @Override
     public void tickConstant(@NotNull ServerLevel level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull ProfilerFiller profiler) {
-        if (this.check.size() > 0) {
-            for (Direction direction : this.check) {
-                BlockPos launchPad = this.worldPosition.relative(direction);
-                if (this.level.getBlockState(launchPad).getBlock() == GCBlocks.ROCKET_LAUNCH_PAD) {
-                    launchPad = launchPad.offset(AbstractLaunchPad.partToCenterPos(level.getBlockState(launchPad).getValue(AbstractLaunchPad.PART)));
-                    if (this.level.getBlockState(launchPad).getBlock() instanceof AbstractLaunchPad
-                            && this.level.getBlockState(launchPad).getValue(AbstractLaunchPad.PART) == AbstractLaunchPad.Part.CENTER
-                            && this.level.getBlockEntity(launchPad) instanceof LaunchPadBlockEntity) {
-                        this.connectionPos = launchPad;
-                    }
+        for (Direction direction : this.check) {
+            BlockPos launchPad = this.worldPosition.relative(direction);
+            if (this.level.getBlockState(launchPad).getBlock() == GCBlocks.ROCKET_LAUNCH_PAD) {
+                launchPad = launchPad.offset(AbstractLaunchPad.partToCenterPos(level.getBlockState(launchPad).getValue(AbstractLaunchPad.PART)));
+                if (this.level.getBlockState(launchPad).getBlock() instanceof AbstractLaunchPad
+                        && this.level.getBlockState(launchPad).getValue(AbstractLaunchPad.PART) == AbstractLaunchPad.Part.CENTER
+                        && this.level.getBlockEntity(launchPad) instanceof LaunchPadBlockEntity) {
+                    this.connectionPos = launchPad;
                 }
             }
-            this.check.clear();
         }
+        this.check.clear();
 
         if (this.level.isLoaded(this.connectionPos) && this.level.getBlockEntity(this.connectionPos) instanceof LaunchPadBlockEntity launchPad) {
             this.linkedRocket = launchPad.getDockedEntity();

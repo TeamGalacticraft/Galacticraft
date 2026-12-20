@@ -775,7 +775,7 @@ public class RocketEntity extends AdvancedVehicle implements Rocket, IgnoreShift
         }
 
         if (getLaunchStage().ordinal() >= LaunchStage.LAUNCHED.ordinal()) {
-            if (!getPassengers().isEmpty() && getPassengers().get(0) instanceof ServerPlayer player) {
+            if (!getPassengers().isEmpty() && getPassengers().getFirst() instanceof ServerPlayer player) {
                 GCTriggers.LAUNCH_ROCKET.trigger(player);
             }
         }
@@ -848,7 +848,7 @@ public class RocketEntity extends AdvancedVehicle implements Rocket, IgnoreShift
         final double x2 = this.getX() + x1 - delta.x();
         final double z2 = this.getZ() + z1 - delta.z();
 
-        LivingEntity riddenBy = (!this.getPassengers().isEmpty() && this.getPassengers().get(0) instanceof LivingEntity le) ? le : null;
+        LivingEntity riddenBy = (!this.getPassengers().isEmpty() && this.getPassengers().getFirst() instanceof LivingEntity le) ? le : null;
 
         if (getLaunchStage() == LaunchStage.LAUNCHED) {
             EntityParticleOption particleData = new EntityParticleOption(GCParticleTypes.LAUNCH_FLAME_LAUNCHED, riddenBy == null ? null : riddenBy.getUUID());

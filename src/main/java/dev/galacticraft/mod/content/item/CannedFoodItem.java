@@ -227,7 +227,7 @@ public class CannedFoodItem extends Item {
         }
 
         NonNullList<ItemStack> nonNullList = NonNullList.create();
-        contents.forEach(nonNullList::add);
+        nonNullList.addAll(contents);
         return Optional.of(new CannedFoodTooltip(nonNullList));
     }
 

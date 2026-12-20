@@ -91,7 +91,7 @@ public class GCShapedRecipeBuilder extends GCRecipeBuilder<GCShapedRecipeBuilder
     }
 
     public GCShapedRecipeBuilder pattern(String string) {
-        if (!this.rows.isEmpty() && string.length() != this.rows.get(0).length()) {
+        if (!this.rows.isEmpty() && string.length() != this.rows.getFirst().length()) {
             throw new IllegalArgumentException("Pattern must be the same width on every line!");
         } else {
             this.rows.add(string);

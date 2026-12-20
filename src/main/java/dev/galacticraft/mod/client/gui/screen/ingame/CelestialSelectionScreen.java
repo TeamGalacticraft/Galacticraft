@@ -238,7 +238,7 @@ public class CelestialSelectionScreen extends CelestialScreen {
 
         List<CelestialBody<SatelliteConfig, SatelliteType>> satellites = this.getVisibleSatellitesForCelestialBody(celestialBody);
         if (!satellites.isEmpty()) {
-            children.add(satellites.get(0));
+            children.add(satellites.getFirst());
         }
 
         children.sort((a, b) -> Float.compare(a.position().lineScale(), b.position().lineScale()));

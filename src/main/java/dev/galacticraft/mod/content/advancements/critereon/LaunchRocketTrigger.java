@@ -45,7 +45,7 @@ public class LaunchRocketTrigger extends SimpleCriterionTrigger<LaunchRocketTrig
         this.trigger(player, conditions -> {
             if (player.getVehicle() instanceof RocketEntity rocket) {
                 if (rocket.getLaunchStage().ordinal() >= LaunchStage.LAUNCHED.ordinal()) {
-                    return player.getVehicle().getPassengers().size() >= 1 && player.getVehicle().getPassengers().get(0) instanceof ServerPlayer;
+                    return !player.getVehicle().getPassengers().isEmpty() && player.getVehicle().getPassengers().getFirst() instanceof ServerPlayer;
                 }
             }
             return false;

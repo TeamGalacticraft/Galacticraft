@@ -213,7 +213,7 @@ public class SkeletonBoss extends AbstractBossEntity implements RangedAttackMob,
         if (!this.getPassengers().isEmpty() && this.throwTimer == 0) {
             this.postThrowDelay = 20;
 
-            this.thrownEntity = this.getPassengers().get(0);
+            this.thrownEntity = this.getPassengers().getFirst();
 
             if (!this.level().isClientSide) {
                 this.ejectPassengers();

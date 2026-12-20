@@ -747,14 +747,12 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
 
 
     private void readFromNBT(CompoundTag nbt) {
-        ListTag coordList = nbt.getList("coords", 10);
-        if (coordList.size() > 0) {
-            for (int j = 0; j < coordList.size(); j++) {
-                CompoundTag tag1 = coordList.getCompound(j);
+        ListTag coordList = nbt.getList("coords", CompoundTag.TAG_COMPOUND);
+        for (int j = 0; j < coordList.size(); j++) {
+            CompoundTag tag1 = coordList.getCompound(j);
 
-                if (tag1 != null) {
-                    this.asteroids.add(AsteroidData.readFromNBT(tag1));
-                }
+            if (!tag1.isEmpty()) {
+                this.asteroids.add(AsteroidData.readFromNBT(tag1));
             }
         }
     }

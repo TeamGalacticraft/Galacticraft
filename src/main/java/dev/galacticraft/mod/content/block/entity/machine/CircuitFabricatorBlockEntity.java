@@ -190,8 +190,8 @@ public class CircuitFabricatorBlockEntity extends RecipeMachineBlockEntity<Recip
         ItemResourceSlot input = this.itemStorage().slot(INPUT_SLOT);
         input.extractOne();
 
-        if (input.isEmpty() && remainder.size() > 0) {
-            ItemStack itemStack = remainder.get(0);
+        if (input.isEmpty() && !remainder.isEmpty()) {
+            ItemStack itemStack = remainder.getFirst();
             if (!itemStack.isEmpty()) {
                 input.insert(itemStack.getItem(), itemStack.getComponentsPatch(), itemStack.getCount());
             }

@@ -276,7 +276,7 @@ public class SpaceRaceScreen extends Screen {
         if (paths.isEmpty()) {
             return;
         }
-        File file = paths.get(0).toFile();
+        File file = paths.getFirst().toFile();
         NativeImage image;
         assert file.exists();
         try (FileInputStream fileInputStream = new FileInputStream(file)) {

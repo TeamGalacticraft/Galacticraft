@@ -65,7 +65,7 @@ public class DungeonStart extends EntranceCrater {
 
                 next = next.getNextPiece(this, rand);
             }
-            if (attachedComponents.size() >= 3 && attachedComponents.get(attachedComponents.size() - 1) instanceof RoomTreasure
+            if (attachedComponents.size() >= 3 && attachedComponents.getLast() instanceof RoomTreasure
                     && attachedComponents.get(attachedComponents.size() - 3) instanceof RoomBoss) {
                 validAttempt = true;
             }
