@@ -220,7 +220,7 @@ public class CelestialScreen extends Screen implements ClientSatelliteAccessor.S
                 if (f0 >= 0.999999F) {
                     this.ticksSinceUnselectionF = 0.0F;
                 }
-                return this.lerpVec2(f0, this.position, this.preSelectPosition);
+                return lerpVec2(f0, this.position, this.preSelectPosition);
             }
 
             return new Vec2(this.position.x + this.translationX, this.position.y + this.translationY);
@@ -246,7 +246,7 @@ public class CelestialScreen extends Screen implements ClientSatelliteAccessor.S
             return new Vec2(celestialBodyPosition.x(), celestialBodyPosition.y());
         }
 
-        return this.lerpVec2(Mth.clamp((this.ticksSinceSelectionF - 18.0F) / 7.5F, 0.0F, 1.0F), this.position, new Vec2(celestialBodyPosition.x(), celestialBodyPosition.y()));
+        return lerpVec2(Mth.clamp((this.ticksSinceSelectionF - 18.0F) / 7.5F, 0.0F, 1.0F), this.position, new Vec2(celestialBodyPosition.x(), celestialBodyPosition.y()));
     }
 
     @Override

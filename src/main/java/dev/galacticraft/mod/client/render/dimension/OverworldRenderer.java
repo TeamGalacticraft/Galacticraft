@@ -74,7 +74,7 @@ public class OverworldRenderer extends SpaceSkyRenderer {
         poseStack.mulPose(matrix4f);
         Tesselator tesselator = Tesselator.getInstance();
 
-        final Vec3 skyColor = this.getFogColor(this.minecraft.level, partialTicks, camera.getPosition());
+        final Vec3 skyColor = getFogColor(this.minecraft.level, partialTicks, camera.getPosition());
         float x = (float) skyColor.x;
         float y = (float) skyColor.y;
         float z = (float) skyColor.z;
