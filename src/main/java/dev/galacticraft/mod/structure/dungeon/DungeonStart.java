@@ -72,12 +72,12 @@ public class DungeonStart extends EntranceCrater {
             attempts++;
         }
 
-        Constant.LOGGER.debug("Dungeon generation took " + attempts + " attempt(s)");
+        Constant.LOGGER.debug("Dungeon generation took {} attempt(s)", attempts);
 
         if (!validAttempt) {
             int xPos = this.boundingBox.minX() + (this.boundingBox.maxX() - this.boundingBox.minX()) / 2;
             int zPos = this.boundingBox.minZ() + (this.boundingBox.maxZ() - this.boundingBox.minZ()) / 2;
-            System.err.println("Could not find valid dungeon layout! This is a bug, please report it, including your world seed (/seed) and dungeon location (" + xPos + ", " + zPos + ")");
+            Constant.LOGGER.error("Could not find valid dungeon layout! This is a bug, please report it, including your world seed (/seed) and dungeon location ({}, {})", xPos, zPos);
         }
 
         super.addChildren(componentIn, listIn, rand);

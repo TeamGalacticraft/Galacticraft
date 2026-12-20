@@ -24,6 +24,7 @@ package dev.galacticraft.mod.structure.dungeon;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.galacticraft.mod.Constant;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
@@ -88,7 +89,7 @@ public class DungeonConfiguration {
             this.bossRoom = BuiltInRegistries.STRUCTURE_PIECE.get(ResourceLocation.tryParse(tagCompound.getString("bossRoom")));
             this.treasureRoom = BuiltInRegistries.STRUCTURE_PIECE.get(ResourceLocation.tryParse(tagCompound.getString("treasureRoom")));
         } catch (Exception e) {
-            System.err.println("Failed to read dungeon configuration from NBT");
+            Constant.LOGGER.error("Failed to read dungeon configuration from NBT");
             e.printStackTrace();
         }
     }

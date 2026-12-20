@@ -116,7 +116,7 @@ public class GCCookingRecipeBuilder extends GCRecipeBuilder<GCCookingRecipeBuild
 
     private void ensureValid(ResourceLocation resourceLocation) {
         if (this.criteria.isEmpty()) {
-            throw new IllegalStateException("No way of obtaining recipe " + String.valueOf(resourceLocation));
+            throw new IllegalStateException("No way of obtaining recipe " + resourceLocation);
         }
     }
 }
