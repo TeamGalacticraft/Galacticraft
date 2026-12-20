@@ -295,14 +295,14 @@ public class GCGearRecipeProvider extends FabricRecipeProvider {
         titaniumSmithing(output, RecipeCategory.TOOLS, GCItems.DESH_HOE, GCItems.TITANIUM_HOE);
         titaniumSmithing(output, RecipeCategory.TOOLS, GCItems.DESH_SHOVEL, GCItems.TITANIUM_SHOVEL);
 
-        GCShapedRecipeBuilder.crafting(RecipeCategory.MISC, GCItems.TITANTIUM_UPGRADE_SMITHING_TEMPLATE, 2)
+        GCShapedRecipeBuilder.crafting(RecipeCategory.MISC, GCItems.TITANIUM_UPGRADE_SMITHING_TEMPLATE, 2)
                 .define('D', ConventionalItemTags.DIAMOND_GEMS)
-                .define('T', GCItems.TITANTIUM_UPGRADE_SMITHING_TEMPLATE)
+                .define('T', GCItems.TITANIUM_UPGRADE_SMITHING_TEMPLATE)
                 .define('A', GCItemTags.ASTEROID_ROCKS)
                 .pattern("DTD")
                 .pattern("DAD")
                 .pattern("DDD")
-                .unlockedBy(getHasName(GCItems.TITANTIUM_UPGRADE_SMITHING_TEMPLATE), has(GCItems.TITANTIUM_UPGRADE_SMITHING_TEMPLATE))
+                .unlockedBy(getHasName(GCItems.TITANIUM_UPGRADE_SMITHING_TEMPLATE), has(GCItems.TITANIUM_UPGRADE_SMITHING_TEMPLATE))
                 .save(output);
 
         // Other Items
@@ -343,7 +343,7 @@ public class GCGearRecipeProvider extends FabricRecipeProvider {
         ResourceLocation resourceLocation = RecipeBuilder.getDefaultRecipeId(result).withSuffix("_smithing");
 
         SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(GCItems.TITANTIUM_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(input), Ingredient.of(GCItems.COMPRESSED_TITANIUM), category, result
+                        Ingredient.of(GCItems.TITANIUM_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(input), Ingredient.of(GCItems.COMPRESSED_TITANIUM), category, result
                 )
                 .unlocks(getHasName(GCItems.COMPRESSED_TITANIUM), has(GCItems.COMPRESSED_TITANIUM))
                 .save(output, resourceLocation);

@@ -466,7 +466,7 @@ public class GCCreativeModeTabs {
                 output.accept(ASTRO_MINER_SCHEMATIC);
 
                 // SMITHING TEMPLATES
-                output.accept(TITANTIUM_UPGRADE_SMITHING_TEMPLATE);
+                output.accept(TITANIUM_UPGRADE_SMITHING_TEMPLATE);
 
                 // TOOLS + WEAPONS
                 output.accept(HEAVY_DUTY_SWORD);

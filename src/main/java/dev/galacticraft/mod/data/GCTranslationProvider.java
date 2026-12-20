@@ -534,7 +534,7 @@ public class GCTranslationProvider extends TranslationProvider {
         this.add(Items.FLUID_CANISTER_FILLED, "%s Canister");
 
         // SMITHING TEMPLATES
-        this.item(GCItems.TITANTIUM_UPGRADE_SMITHING_TEMPLATE, "Smithing Template");
+        this.item(GCItems.TITANIUM_UPGRADE_SMITHING_TEMPLATE, "Smithing Template");
 
         // BATTERIES
         this.item(GCItems.BATTERY, "Battery");
