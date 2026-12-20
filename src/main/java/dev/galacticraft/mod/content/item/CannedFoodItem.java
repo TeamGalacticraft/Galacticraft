@@ -427,7 +427,7 @@ public class CannedFoodItem extends Item {
     }
 
     private static String stripControlCodes(String input) {
-        return input.replaceAll("]", "").replaceAll("\\[", "");
+        return input.replace("[", "").replace("]", "");
     }
 
     public static FoodProperties getCanFoodProperties(ItemStack stack, Player player) {

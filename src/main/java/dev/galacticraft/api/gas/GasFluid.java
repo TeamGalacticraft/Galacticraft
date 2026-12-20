@@ -73,16 +73,17 @@ public final class GasFluid extends Fluid implements FluidVariantAttributeHandle
 
     private GasFluid(@NotNull Component name, @NotNull ResourceLocation texture, @NotNull String symbol, int tint, @NotNull Object2IntFunction<FluidVariant> luminance, @NotNull Object2IntFunction<FluidVariant> viscosity, @NotNull Optional<SoundEvent> fillSound, @NotNull Optional<SoundEvent> emptySound) {
         this.name = name;
-        this.symbol = symbol.replaceAll("0", "₀")
-                .replaceAll("1", "₁")
-                .replaceAll("2", "₂")
-                .replaceAll("3", "₃")
-                .replaceAll("4", "₄")
-                .replaceAll("5", "₅")
-                .replaceAll("6", "₆")
-                .replaceAll("7", "₇")
-                .replaceAll("8", "₈")
-                .replaceAll("9", "₉");
+        this.symbol = symbol
+                .replace("0", "₀")
+                .replace("1", "₁")
+                .replace("2", "₂")
+                .replace("3", "₃")
+                .replace("4", "₄")
+                .replace("5", "₅")
+                .replace("6", "₆")
+                .replace("7", "₇")
+                .replace("8", "₈")
+                .replace("9", "₉");
         this.texture = texture;
         this.tint = tint;
         this.luminance = luminance;
