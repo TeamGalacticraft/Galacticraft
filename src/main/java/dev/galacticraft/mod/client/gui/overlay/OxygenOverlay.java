@@ -43,6 +43,7 @@ import net.minecraft.world.Container;
 
 public class OxygenOverlay {
     private static long tickCount;
+    private static WarningLevel warningLevel = WarningLevel.NONE;
     private static final Component WARNING_TEXT = Component.translatable(Translations.Ui.OXYGEN_WARNING);
     private static final Component INVALID_SETUP = Component.translatable(Translations.Ui.OXYGEN_SETUP_INVALID);
 
@@ -78,7 +79,17 @@ public class OxygenOverlay {
                     GraphicsUtil.drawCapacitor(graphics, x, y, capacity, amount, true);
                 }
 
-                if (nonBreathable && !((hasMaskAndGear && hasOxygen) || mc.level.galacticraft$isBreathable(mc.player.blockPosition().above()))) {
+                if (mc.player.isAlive()) {
+                    if (nonBreathable && !((hasMaskAndGear && hasOxygen) || mc.level.galacticraft$isBreathable(mc.player.blockPosition().above()))) {
+                        warningLevel = WarningLevel.FULL;
+                    } else if (nonBreathable && (!hasMaskAndGear || !hasOxygen)) {
+                        warningLevel = WarningLevel.REDUCED;
+                    } else {
+                        warningLevel = WarningLevel.NONE;
+                    }
+                }
+
+                if (warningLevel == WarningLevel.FULL) {
                     final Window scaledResolution = mc.getWindow();
                     final int width = scaledResolution.getGuiScaledWidth();
                     final int height = scaledResolution.getGuiScaledHeight();
@@ -94,21 +105,19 @@ public class OxygenOverlay {
                     graphics.drawString(mc.font, WARNING_TEXT, 0, topY, FastColor.ARGB32.color(255, 255, 0, 0), false);
                     graphics.blit(Constant.ScreenTexture.WARNING_SIGN, textWidth + 3, topY, 0.0F, 0.0F, 7, 7, 8, 8);
 
-                    if (mc.player.isAlive()) {
-                        graphics.pose().translate(-offset, 0.0F, 0.0F);
+                    graphics.pose().translate(-offset, 0.0F, 0.0F);
 
-                        int alpha;
-                        if (Galacticraft.CONFIG.disableInvalidOxygenFlashing()) {
-                            alpha = 205;
-                        } else {
-                            alpha = (int) (200 * (Math.sin(tickCount) * 0.5F + 0.5F)) + 5;
-                        }
-                        graphics.drawString(mc.font, INVALID_SETUP, width / 4 - mc.font.width(INVALID_SETUP) / 2, height / 8,
-                                FastColor.ARGB32.color(alpha, alpha, alpha, alpha), false);
+                    int alpha;
+                    if (Galacticraft.CONFIG.disableInvalidOxygenFlashing()) {
+                        alpha = 205;
+                    } else {
+                        alpha = (int) (200 * (Math.sin(tickCount) * 0.5F + 0.5F)) + 5;
                     }
+                    graphics.drawString(mc.font, INVALID_SETUP, width / 4 - mc.font.width(INVALID_SETUP) / 2, height / 8,
+                            FastColor.ARGB32.color(alpha, alpha, alpha, alpha), false);
 
                     graphics.pose().popPose();
-                } else if (nonBreathable && (!hasMaskAndGear || !hasOxygen)) {
+                } else if (warningLevel == WarningLevel.REDUCED) {
                     // Less obtrusive warning for if the player currently has oxygen, but has an invalid oxygen setup
                     graphics.pose().pushPose();
                     graphics.pose().scale(2.0F, 2.0F, 0.0F);
@@ -123,5 +132,11 @@ public class OxygenOverlay {
 
     public static void clientTick() {
         tickCount++;
+    }
+
+    private enum WarningLevel {
+        FULL,
+        REDUCED,
+        NONE
     }
 }
