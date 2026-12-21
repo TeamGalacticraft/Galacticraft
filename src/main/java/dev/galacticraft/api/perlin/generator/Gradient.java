@@ -33,11 +33,11 @@ public class Gradient extends NoiseModule {
     private final float offsetY;
     private final float offsetZ;
     private final int numOctaves;
-    private final float persistance;
+    private final float persistence;
 
     public Gradient(long seed, int nOctaves, float p) {
         this.numOctaves = nOctaves;
-        this.persistance = p;
+        this.persistence = p;
         final Random rand = new Random(seed);
         this.offsetX = rand.nextFloat() / 2 + 0.01F;
         this.offsetY = rand.nextFloat() / 2 + 0.01F;
@@ -53,7 +53,7 @@ public class Gradient extends NoiseModule {
         for (int n = 0; n < this.numOctaves; n++) {
             val += this.noiseGen.noise2d(i + this.offsetX, this.offsetY) * curAmplitude;
             i *= 2;
-            curAmplitude *= this.persistance;
+            curAmplitude *= this.persistence;
         }
         return val;
     }
@@ -72,7 +72,7 @@ public class Gradient extends NoiseModule {
             val += this.noiseGen.noise2d(i + this.offsetX, j + this.offsetY) * curAmplitude;
             i *= 2;
             j *= 2;
-            curAmplitude *= this.persistance;
+            curAmplitude *= this.persistence;
         }
         return val;
     }
@@ -93,7 +93,7 @@ public class Gradient extends NoiseModule {
             i *= 2;
             j *= 2;
             k *= 2;
-            curAmplitude *= this.persistance;
+            curAmplitude *= this.persistence;
         }
         return val;
     }

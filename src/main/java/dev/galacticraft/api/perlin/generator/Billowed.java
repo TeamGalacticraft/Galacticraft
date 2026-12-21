@@ -33,11 +33,11 @@ public class Billowed extends NoiseModule {
     private final float offsetY;
     private final float offsetZ;
     private final int numOctaves;
-    private final float persistance;
+    private final float persistence;
 
     public Billowed(long seed, int nOctaves, float p) {
         this.numOctaves = nOctaves;
-        this.persistance = p;
+        this.persistence = p;
         final Random rand = new Random(seed);
         this.offsetX = rand.nextFloat() / 2 + 0.01F;
         this.offsetY = rand.nextFloat() / 2 + 0.01F;
@@ -53,7 +53,7 @@ public class Billowed extends NoiseModule {
         for (int n = 0; n < this.numOctaves; n++) {
             val += Math.abs(this.noiseGen.noise2d(i + this.offsetX, this.offsetY) * curAmplitude);
             i *= 2;
-            curAmplitude *= this.persistance;
+            curAmplitude *= this.persistence;
         }
         return val;
     }
@@ -63,7 +63,7 @@ public class Billowed extends NoiseModule {
         i *= this.frequencyX;
         j *= this.frequencyY;
         if (this.numOctaves == 2) {
-            return Math.abs(this.noiseGen.noise2d(i + this.offsetX, j + this.offsetY) * this.amplitude) + Math.abs(this.noiseGen.noise2d(i + i + this.offsetX, j + j + this.offsetY) * this.amplitude * this.persistance);
+            return Math.abs(this.noiseGen.noise2d(i + this.offsetX, j + this.offsetY) * this.amplitude) + Math.abs(this.noiseGen.noise2d(i + i + this.offsetX, j + j + this.offsetY) * this.amplitude * this.persistence);
         }
 
         float val = 0;
@@ -72,7 +72,7 @@ public class Billowed extends NoiseModule {
             val += Math.abs(this.noiseGen.noise2d(i + this.offsetX, j + this.offsetY) * curAmplitude);
             i += i;
             j += j;
-            curAmplitude *= this.persistance;
+            curAmplitude *= this.persistence;
         }
         return val;
     }

@@ -82,7 +82,7 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
     private int largeCount = 0;
     private final Random rand;
     private final NoiseModule asteroidDensity;
-    private final NoiseModule asteroidTurbulance;
+    private final NoiseModule asteroidTurbulence;
     private final ResourceKey<Level> dimensionKey;
 
     private final NoiseModule asteroidSkewX;
@@ -144,9 +144,9 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
         this.asteroidDensity.setFrequency(.009F);
         this.asteroidDensity.amplitude = 0.6F;
 
-        this.asteroidTurbulance = new Gradient(this.rand.nextLong(), 1, 0.2F);
-        this.asteroidTurbulance.setFrequency(.08F);
-        this.asteroidTurbulance.amplitude = 0.5F;
+        this.asteroidTurbulence = new Gradient(this.rand.nextLong(), 1, 0.2F);
+        this.asteroidTurbulence.setFrequency(.08F);
+        this.asteroidTurbulence.amplitude = 0.5F;
 
         this.asteroidSkewX = new Gradient(this.rand.nextLong(), 1, 1);
         this.asteroidSkewX.amplitude = AsteroidChunkGenerator.MAX_ASTEROID_SKEW;
@@ -336,7 +336,7 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
                     distanceY *= distanceY;
                     float distance = dSizeX + distanceY / sizeY + dSizeZ;
                     float distanceAbove = distance;
-                    distance += this.asteroidTurbulance.getNoise(xx, y, zz);
+                    distance += this.asteroidTurbulence.getNoise(xx, y, zz);
 
                     if (distance <= 1) {
                         int index = indexBase | y;
