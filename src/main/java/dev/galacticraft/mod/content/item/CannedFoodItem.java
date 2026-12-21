@@ -57,6 +57,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -111,6 +112,11 @@ public class CannedFoodItem extends Item {
 
         if (oldState.getBlock() instanceof CannedFoodBlock) {
             newState = newState.setValue(CannedFoodBlock.COUNT, oldState.getValue(CannedFoodBlock.COUNT) + 1);
+        }
+
+        CollisionContext collisionContext = player == null ? CollisionContext.empty() : CollisionContext.of(player);
+        if (!context.getLevel().isUnobstructed(newState, pos, collisionContext)) {
+            return InteractionResult.FAIL;
         }
 
         if (newState != oldState) {
