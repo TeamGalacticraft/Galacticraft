@@ -98,11 +98,11 @@ public class RoomTreasure extends SizedPiece {
 //                            worldIn.setBlock(blockpos, GCBlocks.treasureChestTier1.getDefaultState().withProperty(BlockTier1TreasureChest.FACING, this.getDirection().getOpposite()), Block.UPDATE_CLIENTS);
 //                            TileEntityTreasureChest treasureChest = (TileEntityTreasureChest) worldIn.getTileEntity(blockpos);
 //                            if (treasureChest != null) {
-//                                ResourceLocation chesttype = TABLE_TIER_1_DUNGEON;
+//                                ResourceLocation chestType = TABLE_TIER_1_DUNGEON;
 //                                if (worldIn.provider instanceof IGalacticraftWorldProvider) {
-//                                    chesttype = ((IGalacticraftWorldProvider) worldIn.provider).getDungeonChestType();
+//                                    chestType = ((IGalacticraftWorldProvider) worldIn.provider).getDungeonChestType();
 //                                }
-//                                treasureChest.setLootTable(chesttype, random.nextLong());
+//                                treasureChest.setLootTable(chestType, random.nextLong());
 //                            }
                         }
                     } else {

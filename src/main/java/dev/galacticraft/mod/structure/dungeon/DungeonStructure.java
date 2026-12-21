@@ -70,8 +70,8 @@ public class DungeonStructure extends Structure {
 
         while (!list.isEmpty()) {
             int i = worldgenRandom.nextInt(list.size());
-            StructurePiece structurecomponent = list.remove(i);
-            structurecomponent.addChildren(startPiece, collector, worldgenRandom);
+            StructurePiece structureComponent = list.remove(i);
+            structureComponent.addChildren(startPiece, collector, worldgenRandom);
         }
 
 //        IglooPieces.addPieces(context.structureTemplateManager(), blockPos, rotation, collector, worldgenRandom);

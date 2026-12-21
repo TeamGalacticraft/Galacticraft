@@ -560,7 +560,7 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
                 this.loadAsteroidSavedData();
             }
             if (!this.asteroids.contains(coords)) {
-                this.addToNBT(this.datafile.datacompound, coords);
+                this.addToNBT(this.datafile.dataCompound, coords);
                 this.asteroids.add(coords);
             }
         }
@@ -604,12 +604,12 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
         public int asteroidYArray;
         public int asteroidZArray;
 
-        public AsteroidData(float[] sizeYArray2, int xMin, int zMin, int xmax, int zmax, int zSize, int size, int asteroidX, int asteroidY, int asteroidZ) {
+        public AsteroidData(float[] sizeYArray2, int xMin, int zMin, int xMax, int zMax, int zSize, int size, int asteroidX, int asteroidY, int asteroidZ) {
             this.sizeYArray = sizeYArray2.clone();
             this.xMinArray = xMin;
             this.zMinArray = zMin;
-            this.xMax = xmax;
-            this.zMax = zmax;
+            this.xMax = xMax;
+            this.zMax = zMax;
             this.zSizeArray = zSize;
             this.asteroidSizeArray = size;
             this.asteroidXArray = asteroidX;
@@ -711,10 +711,10 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
                 }
             }
             this.datafile = new AsteroidSaveData("");
-            this.writeToNBT(this.datafile.datacompound);
+            this.writeToNBT(this.datafile.dataCompound);
             this.setData(dataFile, this.datafile);
         } else {
-            this.readFromNBT(this.datafile.datacompound);
+            this.readFromNBT(this.datafile.dataCompound);
         }
 
         this.dataNotLoaded = false;
@@ -723,7 +723,7 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
 
     public void setData(Path filePath, AsteroidSaveData data) {
         try {
-            NbtIo.write(data.datacompound, filePath);
+            NbtIo.write(data.dataCompound, filePath);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -738,7 +738,7 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
                 throw new RuntimeException(e);
             }
             AsteroidSaveData saveData = new AsteroidSaveData("");
-            saveData.datacompound = tag;
+            saveData.dataCompound = tag;
             return saveData;
         } else {
             return null;

@@ -60,11 +60,11 @@ public class RoomChest extends RoomEmpty {
         ChestBlockEntity chest = (ChestBlockEntity) worldIn.getBlockEntity(blockpos);
 
         if (chest != null) {
-            ResourceKey<LootTable> chesttype = RoomTreasure.MOONCHEST;
+            ResourceKey<LootTable> chestType = RoomTreasure.MOONCHEST;
 //                if (worldIn.provider instanceof IGalacticraftWorldProvider) {
-//                    chesttype = ((IGalacticraftWorldProvider) worldIn.provider).getDungeonChestType();
+//                    chestType = ((IGalacticraftWorldProvider) worldIn.provider).getDungeonChestType();
 //                }
-            chest.setLootTable(chesttype, rand.nextLong());
+            chest.setLootTable(chestType, rand.nextLong());
         }
 
 //        }

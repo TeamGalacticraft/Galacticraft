@@ -79,9 +79,9 @@ public class OxygenOverlay {
                 }
 
                 if (nonBreathable && !((hasMaskAndGear && hasOxygen) || mc.level.galacticraft$isBreathable(mc.player.blockPosition().above()))) {
-                    final Window scaledresolution = mc.getWindow();
-                    final int width = scaledresolution.getGuiScaledWidth();
-                    final int height = scaledresolution.getGuiScaledHeight();
+                    final Window scaledResolution = mc.getWindow();
+                    final int width = scaledResolution.getGuiScaledWidth();
+                    final int height = scaledResolution.getGuiScaledHeight();
                     final int textWidth = mc.font.width(WARNING_TEXT);
                     final int topY = height / 8 - 16;
                     final float offset = 0.25F * (float) (width - 2 * textWidth + 2);

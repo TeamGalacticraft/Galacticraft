@@ -83,7 +83,7 @@ public class MachineSound extends AbstractTickableSoundInstance {
             case RUNNING:
                 break;
         }
-        this.modulateSoundforTransition();
+        this.modulateSoundForTransition();
     }
 
     protected void setPosition() {
@@ -101,7 +101,7 @@ public class MachineSound extends AbstractTickableSoundInstance {
         return true;
     }
 
-    protected void modulateSoundforTransition() {
+    protected void modulateSoundForTransition() {
         float normTick = switch (transitionState) {
             case STARTING -> (float) this.transitionTick / this.startTransitionTicks;
             case ENDING -> 1.0F - ((float) this.transitionTick / this.endTransitionTicks);

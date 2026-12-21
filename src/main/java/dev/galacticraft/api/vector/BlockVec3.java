@@ -111,31 +111,31 @@ public class BlockVec3 implements Cloneable {
             return null;
         }
 
-        int chunkx = this.x >> 4;
-        int chunkz = this.z >> 4;
+        int chunkX = this.x >> 4;
+        int chunkZ = this.z >> 4;
         try {
             if (!world.isClientSide()) {
-                if (BlockVec3.chunkCacheX_Client == chunkx && BlockVec3.chunkCacheZ_Client == chunkz && BlockVec3.chunkCacheDim_Client == world.dimension() && BlockVec3.chunkCached_Client != null) {
+                if (BlockVec3.chunkCacheX_Client == chunkX && BlockVec3.chunkCacheZ_Client == chunkZ && BlockVec3.chunkCacheDim_Client == world.dimension() && BlockVec3.chunkCached_Client != null) {
                     return BlockVec3.chunkCached_Client.getBlockState(new BlockPos(this.x & 15, this.y, this.z & 15));
                 } else {
-                    final ChunkAccess chunk = world.getChunk(chunkx, chunkz);
+                    final ChunkAccess chunk = world.getChunk(chunkX, chunkZ);
                     BlockVec3.chunkCached_Client = chunk;
                     BlockVec3.chunkCacheDim_Client = world.dimension();
-                    BlockVec3.chunkCacheX_Client = chunkx;
-                    BlockVec3.chunkCacheZ_Client = chunkz;
+                    BlockVec3.chunkCacheX_Client = chunkX;
+                    BlockVec3.chunkCacheZ_Client = chunkZ;
                     return chunk.getBlockState(new BlockPos(this.x & 15, this.y, this.z & 15));
                 }
             } else {
                 // In a typical inner loop, 80% of the time consecutive calls to
                 // this will be within the same chunk
-                if (BlockVec3.chunkCacheX == chunkx && BlockVec3.chunkCacheZ == chunkz && BlockVec3.chunkCacheDim == world.dimension() && BlockVec3.chunkCached instanceof LevelChunk) {
+                if (BlockVec3.chunkCacheX == chunkX && BlockVec3.chunkCacheZ == chunkZ && BlockVec3.chunkCacheDim == world.dimension() && BlockVec3.chunkCached instanceof LevelChunk) {
                     return BlockVec3.chunkCached.getBlockState(new BlockPos(this.x & 15, this.y, this.z & 15));
                 } else {
-                    final ChunkAccess chunk = world.getChunk(chunkx, chunkz);
+                    final ChunkAccess chunk = world.getChunk(chunkX, chunkZ);
                     BlockVec3.chunkCached = chunk;
                     BlockVec3.chunkCacheDim = world.dimension();
-                    BlockVec3.chunkCacheX = chunkx;
-                    BlockVec3.chunkCacheZ = chunkz;
+                    BlockVec3.chunkCacheX = chunkX;
+                    BlockVec3.chunkCacheZ = chunkZ;
                     return chunk.getBlockState(new BlockPos(this.x & 15, this.y, this.z & 15));
                 }
             }
@@ -161,32 +161,32 @@ public class BlockVec3 implements Cloneable {
             return null;
         }
 
-        int chunkx = this.x >> 4;
-        int chunkz = this.z >> 4;
+        int chunkX = this.x >> 4;
+        int chunkZ = this.z >> 4;
         try {
-            if (world.isLoaded(new BlockPos(chunkx, this.y, chunkz))) {
+            if (world.isLoaded(new BlockPos(chunkX, this.y, chunkZ))) {
                 if (!world.isClientSide()) {
-                    if (BlockVec3.chunkCacheX_Client == chunkx && BlockVec3.chunkCacheZ_Client == chunkz && BlockVec3.chunkCacheDim_Client == world.dimension() && BlockVec3.chunkCached_Client != null) {
+                    if (BlockVec3.chunkCacheX_Client == chunkX && BlockVec3.chunkCacheZ_Client == chunkZ && BlockVec3.chunkCacheDim_Client == world.dimension() && BlockVec3.chunkCached_Client != null) {
                         return BlockVec3.chunkCached_Client.getBlockState(new BlockPos(this.x & 15, this.y, this.z & 15));
                     } else {
-                        final ChunkAccess chunk = world.getChunk(chunkx, chunkz);
+                        final ChunkAccess chunk = world.getChunk(chunkX, chunkZ);
                         BlockVec3.chunkCached_Client = chunk;
                         BlockVec3.chunkCacheDim_Client = world.dimension();
-                        BlockVec3.chunkCacheX_Client = chunkx;
-                        BlockVec3.chunkCacheZ_Client = chunkz;
+                        BlockVec3.chunkCacheX_Client = chunkX;
+                        BlockVec3.chunkCacheZ_Client = chunkZ;
                         return chunk.getBlockState(new BlockPos(this.x & 15, this.y, this.z & 15));
                     }
                 } else {
                     // In a typical inner loop, 80% of the time consecutive calls to
                     // this will be within the same chunk
-                    if (BlockVec3.chunkCacheX == chunkx && BlockVec3.chunkCacheZ == chunkz && BlockVec3.chunkCacheDim == world.dimension() && BlockVec3.chunkCached instanceof LevelChunk) {
+                    if (BlockVec3.chunkCacheX == chunkX && BlockVec3.chunkCacheZ == chunkZ && BlockVec3.chunkCacheDim == world.dimension() && BlockVec3.chunkCached instanceof LevelChunk) {
                         return BlockVec3.chunkCached.getBlockState(new BlockPos(this.x & 15, this.y, this.z & 15));
                     } else {
-                        final ChunkAccess chunk = world.getChunk(chunkx, chunkz);
+                        final ChunkAccess chunk = world.getChunk(chunkX, chunkZ);
                         BlockVec3.chunkCached = chunk;
                         BlockVec3.chunkCacheDim = world.dimension();
-                        BlockVec3.chunkCacheX = chunkx;
-                        BlockVec3.chunkCacheZ = chunkz;
+                        BlockVec3.chunkCacheX = chunkX;
+                        BlockVec3.chunkCacheZ = chunkZ;
                         return chunk.getBlockState(new BlockPos(this.x & 15, this.y, this.z & 15));
                     }
                 }
@@ -221,32 +221,32 @@ public class BlockVec3 implements Cloneable {
             return null;
         }
 
-        int chunkx = this.x >> 4;
-        int chunkz = this.z >> 4;
+        int chunkX = this.x >> 4;
+        int chunkZ = this.z >> 4;
         try {
-            if (world.isLoaded(new BlockPos(chunkx, this.y, chunkz))) {
+            if (world.isLoaded(new BlockPos(chunkX, this.y, chunkZ))) {
                 if (!world.isClientSide()) {
-                    if (BlockVec3.chunkCacheX_Client == chunkx && BlockVec3.chunkCacheZ_Client == chunkz && BlockVec3.chunkCacheDim_Client == world.dimension() && BlockVec3.chunkCached_Client != null) {
+                    if (BlockVec3.chunkCacheX_Client == chunkX && BlockVec3.chunkCacheZ_Client == chunkZ && BlockVec3.chunkCacheDim_Client == world.dimension() && BlockVec3.chunkCached_Client != null) {
                         return BlockVec3.chunkCached_Client.getBlockState(new BlockPos(this.x & 15, this.y, this.z & 15));
                     } else {
-                        final ChunkAccess chunk = world.getChunk(chunkx, chunkz);
+                        final ChunkAccess chunk = world.getChunk(chunkX, chunkZ);
                         BlockVec3.chunkCached_Client = chunk;
                         BlockVec3.chunkCacheDim_Client = world.dimension();
-                        BlockVec3.chunkCacheX_Client = chunkx;
-                        BlockVec3.chunkCacheZ_Client = chunkz;
+                        BlockVec3.chunkCacheX_Client = chunkX;
+                        BlockVec3.chunkCacheZ_Client = chunkZ;
                         return chunk.getBlockState(new BlockPos(this.x & 15, this.y, this.z & 15));
                     }
                 } else {
                     // In a typical inner loop, 80% of the time consecutive calls to
                     // this will be within the same chunk
-                    if (BlockVec3.chunkCacheX == chunkx && BlockVec3.chunkCacheZ == chunkz && BlockVec3.chunkCacheDim == world.dimension() && BlockVec3.chunkCached instanceof LevelChunk) {
+                    if (BlockVec3.chunkCacheX == chunkX && BlockVec3.chunkCacheZ == chunkZ && BlockVec3.chunkCacheDim == world.dimension() && BlockVec3.chunkCached instanceof LevelChunk) {
                         return BlockVec3.chunkCached.getBlockState(new BlockPos(this.x & 15, this.y, this.z & 15));
                     } else {
-                        final ChunkAccess chunk = world.getChunk(chunkx, chunkz);
+                        final ChunkAccess chunk = world.getChunk(chunkX, chunkZ);
                         BlockVec3.chunkCached = chunk;
                         BlockVec3.chunkCacheDim = world.dimension();
-                        BlockVec3.chunkCacheX = chunkx;
-                        BlockVec3.chunkCacheZ = chunkz;
+                        BlockVec3.chunkCacheX = chunkX;
+                        BlockVec3.chunkCacheZ = chunkZ;
                         return chunk.getBlockState(new BlockPos(this.x & 15, this.y, this.z & 15));
                     }
                 }
@@ -587,10 +587,10 @@ public class BlockVec3 implements Cloneable {
     }
 
     public BlockEntity getTileEntityForce(Level world) {
-        int chunkx = this.x >> 4;
-        int chunkz = this.z >> 4;
+        int chunkX = this.x >> 4;
+        int chunkZ = this.z >> 4;
 
-        ChunkAccess chunk = world.getChunk(chunkx, chunkz);
+        ChunkAccess chunk = world.getChunk(chunkX, chunkZ);
         return chunk.getBlockEntity(new BlockPos(this.x & 15, this.y, this.z & 15));
     }
 

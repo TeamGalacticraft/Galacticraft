@@ -94,10 +94,10 @@ public class VenusWeatherRenderer implements DimensionRenderingRegistry.WeatherR
                     mutablePos.set(x, camY, z);
                     int yHeight = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) + 4 - (int) (4.8F * strength);
                     int y = Math.max(py - r, yHeight);
-                    int ymax = Math.max(py + r, yHeight);
+                    int yMax = Math.max(py + r, yHeight);
                     int yBase = Math.max(py, yHeight);
 
-                    if (y != ymax) {
+                    if (y != yMax) {
                         RandomSource random = RandomSource.create(x * x * 3121L + x * 45238971L ^ z * z * 418711L + z * 13761L);
 
                         if (drawFlag != 0) {
@@ -133,10 +133,10 @@ public class VenusWeatherRenderer implements DimensionRenderingRegistry.WeatherR
                         int light = LevelRenderer.getLightColor(level, mutablePos);
                         double xc = x + 0.5D;
                         double zc = z + 0.5D;
-                        buffer.addVertex((float) (xc - camX - dx), (float) (ymax - yo - camY), (float) (zc - camZ - dz)).setUv(0.0F, (float) y * 0.25F + vOff).setColor(1.0F, 1.0F, 1.0F, alpha).setLight(light)
-                                .addVertex((float) (xc - camX + dx), (float) (ymax - yo - camY), (float) (zc - camZ + dz)).setUv(1.0F, (float) y * 0.25F + vOff).setColor(1.0F, 1.0F, 1.0F, alpha).setLight(light)
-                                .addVertex((float) (xc - camX + dx), (float) (y - yo - camY), (float) (zc - camZ + dz)).setUv(1.0F, (float) ymax * 0.25F + vOff).setColor(1.0F, 1.0F, 1.0F, alpha).setLight(light)
-                                .addVertex((float) (xc - camX - dx), (float) (y - yo - camY), (float) (zc - camZ - dz)).setUv(0.0F, (float) ymax * 0.25F + vOff).setColor(1.0F, 1.0F, 1.0F, alpha).setLight(light);
+                        buffer.addVertex((float) (xc - camX - dx), (float) (yMax - yo - camY), (float) (zc - camZ - dz)).setUv(0.0F, (float) y * 0.25F + vOff).setColor(1.0F, 1.0F, 1.0F, alpha).setLight(light)
+                                .addVertex((float) (xc - camX + dx), (float) (yMax - yo - camY), (float) (zc - camZ + dz)).setUv(1.0F, (float) y * 0.25F + vOff).setColor(1.0F, 1.0F, 1.0F, alpha).setLight(light)
+                                .addVertex((float) (xc - camX + dx), (float) (y - yo - camY), (float) (zc - camZ + dz)).setUv(1.0F, (float) yMax * 0.25F + vOff).setColor(1.0F, 1.0F, 1.0F, alpha).setLight(light)
+                                .addVertex((float) (xc - camX - dx), (float) (y - yo - camY), (float) (zc - camZ - dz)).setUv(0.0F, (float) yMax * 0.25F + vOff).setColor(1.0F, 1.0F, 1.0F, alpha).setLight(light);
                     }
                 }
             }

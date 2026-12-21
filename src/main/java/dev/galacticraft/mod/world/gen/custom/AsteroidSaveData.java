@@ -30,15 +30,15 @@ public class AsteroidSaveData extends SavedData {
 
     public static final String saveDataID = "dimensions/galacticraft/asteroid/data";
 
-    public CompoundTag datacompound;
+    public CompoundTag dataCompound;
 
     public AsteroidSaveData(String s) {
         super();
-        this.datacompound = new CompoundTag();
+        this.dataCompound = new CompoundTag();
     }
 
     public void readFromNBT(CompoundTag nbt) {
-        this.datacompound = nbt.getCompound("asteroids");
+        this.dataCompound = nbt.getCompound("asteroids");
     }
 
     public static AsteroidSaveData load(CompoundTag compound) {
@@ -48,7 +48,7 @@ public class AsteroidSaveData extends SavedData {
 
     @Override
     public CompoundTag save(CompoundTag nbt, HolderLookup.Provider registryLookup) {
-        nbt.put("asteroids", this.datacompound);
+        nbt.put("asteroids", this.dataCompound);
         return nbt;
     }
 }

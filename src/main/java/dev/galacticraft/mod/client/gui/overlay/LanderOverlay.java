@@ -41,9 +41,9 @@ public class LanderOverlay {
     public static void onRenderHud(GuiGraphics graphics, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         if (!mc.options.hideGui && mc.player.getVehicle() instanceof LanderEntity lander) {
-            final Window scaledresolution = mc.getWindow();
-            final int width = scaledresolution.getGuiScaledWidth();
-            final int height = scaledresolution.getGuiScaledHeight();
+            final Window scaledResolution = mc.getWindow();
+            final int width = scaledResolution.getGuiScaledWidth();
+            final int height = scaledResolution.getGuiScaledHeight();
             final double motionY = lander.getDeltaMovement().y();
 
             if (motionY < -1.5) {
