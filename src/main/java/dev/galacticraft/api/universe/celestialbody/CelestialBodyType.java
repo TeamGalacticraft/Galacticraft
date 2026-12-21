@@ -115,7 +115,7 @@ public abstract class CelestialBodyType<C extends CelestialBodyConfig> {
      *
      * @param config the celestial body configuration to be queried
      * @return the registry key of the {@link Level} this celestial body is linked to
-     * @see GasComposition#breathable() to see the requirements for a celestial body to be considered breatheable
+     * @see GasComposition#breathable() to see the requirements for a celestial body to be considered breathable
      */
     public abstract @NotNull GasComposition atmosphere(C config);
 

@@ -94,7 +94,7 @@ public class Buggy extends GCVehicle implements ContainerListener, ControllableE
             this.speed += this.accel / 20D;
             this.shouldClimb = true;
         }
-        if (down) { // Deccelerate
+        if (down) { // Decelerate
             this.speed -= this.accel / 20D;
             this.shouldClimb = true;
         }

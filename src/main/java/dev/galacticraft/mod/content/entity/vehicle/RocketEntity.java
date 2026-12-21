@@ -227,7 +227,7 @@ public class RocketEntity extends AdvancedVehicle implements Rocket, IgnoreShift
     }
 
     @Override
-    protected boolean canRide(Entity ridable) {
+    protected boolean canRide(Entity rideable) {
         return false;
     }
 

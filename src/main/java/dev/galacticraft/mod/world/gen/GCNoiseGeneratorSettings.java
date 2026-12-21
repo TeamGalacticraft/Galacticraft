@@ -37,7 +37,7 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * This class describes how terrain should be shaped based on the given density fuctions
+ * This class describes how terrain should be shaped based on the given density functions
  */
 public class GCNoiseGeneratorSettings {
     public static final ResourceKey<NoiseGeneratorSettings> MOON = key("moon");

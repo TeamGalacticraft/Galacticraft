@@ -218,7 +218,7 @@ public interface Constant {
         String RAW_TITANIUM_BLOCK = "raw_titanium_block";
         String RAW_LEAD_BLOCK = "raw_lead_block";
 
-        // Decorative BLocks
+        // Decorative Blocks
         String ALUMINUM_DECORATION = "aluminum_decoration";
         String BRONZE_DECORATION = "bronze_decoration";
         String COPPER_DECORATION = "copper_decoration";
@@ -320,7 +320,7 @@ public interface Constant {
         String TERRAFORMER = "terraformer";
         String DECONSTRUCTOR = "deconstructor";
         String WATER_ELECTROLYZER = "water_electrolyzer";
-        String METHANE_SYNTHESIZIER = "methane_synthesizer";
+        String METHANE_SYNTHESIZER = "methane_synthesizer";
         String GAS_LIQUEFIER = "gas_liquefier";
 
         // Glass fluid pipes
