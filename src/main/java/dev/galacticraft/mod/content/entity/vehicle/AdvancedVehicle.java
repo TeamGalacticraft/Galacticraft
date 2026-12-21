@@ -27,7 +27,7 @@ import net.minecraft.world.level.Level;
 import org.joml.Quaternionf;
 
 /**
- * A entity that's rotation is represented via a quaternion.
+ * An entity that's rotation is represented via a quaternion.
  */
 public abstract class AdvancedVehicle extends GCVehicle {
 

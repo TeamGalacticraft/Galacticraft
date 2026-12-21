@@ -31,7 +31,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import java.util.function.Function;
 
 /**
- * A unbaked model that's designed to not be attached to a block, useful for entity rendering.
+ * An unbaked model that's designed to not be attached to a block, useful for entity rendering.
  */
 public interface GCUnbakedModel {
     GCModelType getType();
