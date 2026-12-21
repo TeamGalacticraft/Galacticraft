@@ -22,25 +22,26 @@
 
 package dev.galacticraft.mod.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import dev.galacticraft.mod.content.entity.Freefall;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.Constant;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 /**
  * Items and experience orbs keep their momentum in freefall.
  */
 @Mixin({ItemEntity.class, ExperienceOrb.class})
 abstract class FreefallDragMixin {
-    @ModifyConstant(method = "tick", constant = @Constant(floatValue = 0.98F))
+    @ModifyExpressionValue(method = "tick", at = @At(value = "CONSTANT", args = "floatValue=0.98F"))
     private float galacticraft$noDragInFreefallFloat(float drag) {
         return Freefall.isInFreefall((Entity) (Object) this) ? 1.0F : drag;
     }
 
-    @ModifyConstant(method = "tick", constant = @Constant(doubleValue = 0.98))
+    @ModifyArg(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/phys/Vec3;multiply(DDD)Lnet/minecraft/world/phys/Vec3;", ordinal = 0), index = 1)
     private double galacticraft$noDragInFreefallDouble(double drag) {
         return Freefall.isInFreefall((Entity) (Object) this) ? 1.0 : drag;
     }

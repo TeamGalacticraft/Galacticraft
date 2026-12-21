@@ -25,15 +25,15 @@ package dev.galacticraft.mod.mixin;
 import dev.galacticraft.mod.content.entity.Freefall;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.Constant;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 /**
  * Falling blocks keep their momentum in freefall.
  */
 @Mixin(FallingBlockEntity.class)
 abstract class FreefallFallingBlockEntityMixin {
-    @ModifyConstant(method = "tick", constant = @Constant(doubleValue = 0.98))
+    @ModifyArg(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/phys/Vec3;scale(D)Lnet/minecraft/world/phys/Vec3;"))
     private double galacticraft$noDragInFreefall(double drag) {
         return Freefall.isInFreefall((FallingBlockEntity) (Object) this) ? 1.0 : drag;
     }

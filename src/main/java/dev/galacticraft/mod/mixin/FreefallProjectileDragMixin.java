@@ -22,20 +22,20 @@
 
 package dev.galacticraft.mod.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import dev.galacticraft.mod.content.entity.Freefall;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.Constant;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * Arrows and thrown projectiles keep their momentum in freefall.
  */
 @Mixin({AbstractArrow.class, ThrowableProjectile.class})
 abstract class FreefallProjectileDragMixin {
-    @ModifyConstant(method = "tick", constant = @Constant(floatValue = 0.99F))
+    @ModifyExpressionValue(method = "tick", at = @At(value = "CONSTANT", args = "floatValue=0.99F"))
     private float galacticraft$noDragInFreefall(float drag) {
         return Freefall.isInFreefall((Entity) (Object) this) ? 1.0F : drag;
     }
