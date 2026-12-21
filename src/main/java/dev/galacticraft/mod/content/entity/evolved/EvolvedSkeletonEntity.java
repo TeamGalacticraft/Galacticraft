@@ -24,7 +24,6 @@ package dev.galacticraft.mod.content.entity.evolved;
 
 import dev.galacticraft.mod.Constant;
 import dev.galacticraft.mod.mixin.AbstractSkeletonEntityAccessor;
-import dev.galacticraft.mod.world.biome.GCBiomes;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
@@ -70,11 +69,6 @@ public class EvolvedSkeletonEntity extends Skeleton {
                 this.goalSelector.addGoal(4, meleeAttackGoal);
             }
         }
-    }
-
-    @Override
-    protected boolean isSunBurnTick() {
-        return super.isSunBurnTick() && this.level().getBiome(this.blockPosition()).is(GCBiomes.Moon.BASALTIC_MARE);
     }
 
     @Override
