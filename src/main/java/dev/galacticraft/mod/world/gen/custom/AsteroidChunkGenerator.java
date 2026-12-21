@@ -28,7 +28,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.galacticraft.api.perlin.NoiseModule;
 import dev.galacticraft.api.perlin.generator.Billowed;
 import dev.galacticraft.api.perlin.generator.Gradient;
-import dev.galacticraft.api.vector.BlockVec3;
 import dev.galacticraft.mod.content.GCBlocks;
 import dev.galacticraft.mod.world.gen.base.MapGenAbandonedBase;
 import net.minecraft.Util;
@@ -42,6 +41,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.NoiseColumn;
@@ -60,6 +60,7 @@ import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.storage.DimensionDataStorage;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -122,7 +123,8 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
 
     private static final int NOISE_OFFSET_SIZE = 256;
 
-    private static HashSet<BlockVec3> chunksDone = new HashSet<>();
+    // TODO: chunksDone is not persisted or cleared, which seems like a smell
+    private static final HashSet<ChunkPos> chunksDone = new HashSet<>();
     private int largeAsteroidsLastChunkX;
     private int largeAsteroidsLastChunkZ;
     private final MapGenAbandonedBase dungeonGenerator = new MapGenAbandonedBase();
@@ -385,14 +387,16 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
 
     @Override
     public void applyCarvers(WorldGenRegion region, long seed, RandomState randomState, BiomeManager biomeManager, StructureManager structureManager, ChunkAccess chunkAccess, GenerationStep.Carving carving) {
-        int chunkX = chunkAccess.getPos().x;
-        int chunkZ = chunkAccess.getPos().z;
-
-        int x = chunkX << 4;
-        int z = chunkZ << 4;
-        if (!AsteroidChunkGenerator.chunksDone.add(new BlockVec3(x, 0, z))) {
+        ChunkPos chunkPos = chunkAccess.getPos();
+        if (!AsteroidChunkGenerator.chunksDone.add(chunkPos)) {
             return;
         }
+
+        int chunkX = chunkPos.x;
+        int chunkZ = chunkPos.z;
+
+        int x = chunkPos.getMinBlockX();
+        int z = chunkPos.getMaxBlockZ();
 
 //        BlockFalling.fallInstantly = true;
 //        this.world.getBiome(new BlockPos(x + 16, 0, z + 16));
@@ -617,21 +621,21 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
             this.asteroidZArray = asteroidZ;
         }
 
-        protected BlockVec3 centre;
+        protected BlockPos centre;
         protected int sizeAndLandedFlag = 15;
         protected int coreAndSpawnedFlag = -2;
 
         public AsteroidData(int x, int y, int z) {
-            this.centre = new BlockVec3(x, y, z);
+            this.centre = new BlockPos(x, y, z);
         }
 
         public AsteroidData(int x, int y, int z, int size, int core) {
-            this.centre = new BlockVec3(x, y, z);
+            this.centre = new BlockPos(x, y, z);
             this.sizeAndLandedFlag = size;
             this.coreAndSpawnedFlag = core;
         }
 
-        public AsteroidData(BlockVec3 bv) {
+        public AsteroidData(BlockPos bv) {
             this.centre = bv;
         }
 
@@ -646,23 +650,21 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
 
         @Override
         public boolean equals(Object o) {
-            if (o instanceof AsteroidData) {
-                BlockVec3 vector = ((AsteroidData) o).centre;
-                return this.centre.x == vector.x && this.centre.y == vector.y && this.centre.z == vector.z;
+            if (o instanceof AsteroidData asteroidData) {
+                return this.centre.equals(asteroidData.centre);
             }
 
-            if (o instanceof BlockVec3) {
-                BlockVec3 vector = (BlockVec3) o;
-                return this.centre.x == vector.x && this.centre.y == vector.y && this.centre.z == vector.z;
+            if (o instanceof BlockPos pos) {
+                return this.centre.equals(pos);
             }
 
             return false;
         }
 
         public CompoundTag writeToNBT(CompoundTag tag) {
-            tag.putInt("x", this.centre.x);
-            tag.putInt("y", this.centre.y);
-            tag.putInt("z", this.centre.z);
+            tag.putInt("x", this.centre.getX());
+            tag.putInt("y", this.centre.getY());
+            tag.putInt("z", this.centre.getZ());
             tag.putInt("coreAndFlag", this.coreAndSpawnedFlag);
             tag.putInt("sizeAndFlag", this.sizeAndLandedFlag);
 
@@ -670,12 +672,12 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
         }
 
         public static AsteroidData readFromNBT(CompoundTag tag) {
-            BlockVec3 tempVector = new BlockVec3();
-            tempVector.x = tag.getInt("x");
-            tempVector.y = tag.getInt("y");
-            tempVector.z = tag.getInt("z");
+            int x = tag.getInt("x");
+            int y = tag.getInt("y");
+            int z = tag.getInt("z");
+            BlockPos pos = new BlockPos(x, y, z);
 
-            AsteroidData roid = new AsteroidData(tempVector);
+            AsteroidData roid = new AsteroidData(pos);
             if (tag.hasUUID("coreAndFlag")) {
                 roid.coreAndSpawnedFlag = tag.getInt("coreAndFlag");
             }
@@ -757,7 +759,7 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
         }
     }
 
-    public BlockVec3 isLargeAsteroidAt(int x0, int z0) {
+    public @Nullable BlockPos isLargeAsteroidAt(int x0, int z0) {
         int xToCheck;
         int zToCheck;
         for (int i0 = 0; i0 <= 32; i0++) {
@@ -766,28 +768,28 @@ public class AsteroidChunkGenerator extends ChunkGenerator {
                 zToCheck = (z0 >> 4) + i1;
 
                 if (isLargeAsteroidAt0(xToCheck * 16, zToCheck * 16)) {
-                    return new BlockVec3(xToCheck * 16, 0, zToCheck * 16);
+                    return new BlockPos(xToCheck * 16, 0, zToCheck * 16);
                 }
 
                 xToCheck = (x0 >> 4) + i0;
                 zToCheck = (z0 >> 4) - i1;
 
                 if (isLargeAsteroidAt0(xToCheck * 16, zToCheck * 16)) {
-                    return new BlockVec3(xToCheck * 16, 0, zToCheck * 16);
+                    return new BlockPos(xToCheck * 16, 0, zToCheck * 16);
                 }
 
                 xToCheck = (x0 >> 4) - i0;
                 zToCheck = (z0 >> 4) + i1;
 
                 if (isLargeAsteroidAt0(xToCheck * 16, zToCheck * 16)) {
-                    return new BlockVec3(xToCheck * 16, 0, zToCheck * 16);
+                    return new BlockPos(xToCheck * 16, 0, zToCheck * 16);
                 }
 
                 xToCheck = (x0 >> 4) - i0;
                 zToCheck = (z0 >> 4) - i1;
 
                 if (isLargeAsteroidAt0(xToCheck * 16, zToCheck * 16)) {
-                    return new BlockVec3(xToCheck * 16, 0, zToCheck * 16);
+                    return new BlockPos(xToCheck * 16, 0, zToCheck * 16);
                 }
             }
         }
