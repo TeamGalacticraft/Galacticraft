@@ -63,7 +63,6 @@ plugins {
     checkstyle
     id("fabric-loom") version("1.13.6")
     id("com.diffplug.spotless") version("7.0.4")
-    id("org.ajoberstar.grgit") version("5.3.3")
     id("dev.galacticraft.mojarn") version("0.6.1+19")
 }
 
@@ -95,10 +94,19 @@ version = buildString {
     if (env.containsKey("GITHUB_RUN_NUMBER")) {
         append(env["GITHUB_RUN_NUMBER"])
     } else {
-        val grgit = extensions.findByType<org.ajoberstar.grgit.Grgit>()
-        if (grgit?.head() != null) {
-            append(grgit.head().id.substring(0, 8))
-            if (!grgit.status().isClean) {
+        val commitHash = providers.exec {
+            commandLine("git", "rev-parse", "--short=8", "HEAD")
+            isIgnoreExitValue = true
+        }.standardOutput.asText.get().trim()
+
+        if (commitHash.isNotEmpty()) {
+            val hasUnstagedChanges = providers.exec {
+                commandLine("git", "diff-index", "--quiet", "HEAD")
+                isIgnoreExitValue = true
+            }.result.get().exitValue != 0
+
+            append(commitHash)
+            if (hasUnstagedChanges) {
                 append("-dirty")
             }
         } else {

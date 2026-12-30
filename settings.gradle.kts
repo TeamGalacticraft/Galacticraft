@@ -26,7 +26,6 @@ pluginManagement {
             }
         }
         gradlePluginPortal()
-        mavenCentral()
     }
 }
 
